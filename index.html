@@ -1,950 +1,1322 @@
 <!DOCTYPE html>
-<html lang="id" class="scroll-smooth">
+<html lang="id">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>South Campus University Expo 2027</title>
-    
-    <meta name="description" content="South Campus University Expo 2027 by Ikatan Mahasiswa Alumni SMAN 1 Lareh Sago Halaban">
-    <meta name="theme-color" content="#0d47a1">
-
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;800&display=swap" rel="stylesheet">
-    
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <title>SOUNIX 2027 - South Campus University Expo</title>
+    <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
-    
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    fontFamily: { sans: ['Poppins', 'sans-serif'] },
-                    colors: {
-                        sounix: {
-                            blue: '#1e88e5',
-                            dark: '#0d47a1',
-                            gold: '#fbc02d',
-                            light: '#90caf9'
-                        }
-                    }
-                }
-            }
-        }
-    </script>
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@10/swiper-bundle.min.css" />
-    
+    <!-- Google Fonts: Fredoka (Tema Edukasi Ceria) & Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <!-- JsBarcode for Real Barcode Generation -->
+    <script src="https://cdn.jsdelivr.net/npm/jsbarcode@3.11.6/dist/JsBarcode.all.min.js"></script>
+    <!-- jsPDF & AutoTable for PDF Export (A4, Margin 3-3-3-3, Times New Roman) -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.8.2/jspdf.plugin.autotable.min.js"></script>
+
     <style>
+        /* Tema Visual: Bean's World Adventure (Biru Langit, Hijau Hutan, Kuning-Oranye Emas, Gelap Malam) */
+        :root {
+            --adv-sky: #38BDF8;
+            --adv-sky-deep: #0284C7;
+            --adv-forest-dark: #0B161E;
+            --adv-forest: #134E4A;
+            --adv-green: #4ADE80;
+            --adv-lime: #A3E635;
+            --adv-gold: #FACC15;
+            --adv-orange: #F97316;
+            --adv-plum: #581C47;
+        }
+
         body {
-            background-color: #0d47a1;
-            background-image: url('https://upload.wikimedia.org/wikipedia/commons/thumb/1/1d/Pagaruyung_Palace_-_2.jpg/1200px-Pagaruyung_Palace_-_2.jpg');
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(180deg, #38BDF8 0%, #BAE6FD 50%, #E0F2FE 100%);
+            background-attachment: fixed;
+            overflow-x: hidden;
+        }
+
+        .font-display {
+            font-family: 'Fredoka', sans-serif;
+        }
+
+        /* Background Banner Foto souca.jpg dengan Nuansa Langit Cerah */
+        .souca-banner-bg {
+            background-image:
+                linear-gradient(180deg, rgba(14, 165, 233, 0.45) 0%, rgba(56, 189, 248, 0.35) 50%, rgba(186, 230, 253, 0.92) 100%),
+                url('souca.jpg');
+            background-size: cover;
+            background-position: center;
+            position: relative;
+        }
+
+        /* Efek Teks Judul 3D Ala "BEAN'S WORLD ADVENTURE" */
+        .text-3d-adventure {
+            background: linear-gradient(180deg, #FEF08A 0%, #FACC15 55%, #F97316 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            filter: drop-shadow(0px 4px 0px #581C47) drop-shadow(0px 7px 0px #2E1025) drop-shadow(0px 12px 20px rgba(0, 0, 0, 0.55));
+            letter-spacing: 0.5px;
+        }
+
+        .text-3d-adventure-sub {
+            color: #A3E635;
+            text-shadow:
+                0px 3px 0 #14532D,
+                0px 6px 0 #052E16,
+                0px 10px 18px rgba(0, 0, 0, 0.5);
+        }
+
+        /* Tombol 3D Chunky Ala Game Petualangan */
+        .btn-adv-gold {
+            background: linear-gradient(180deg, #FDE047 0%, #F59E0B 100%);
+            color: #3B122A;
+            border: 3px solid #581C47;
+            box-shadow: 0 5px 0 #581C47, 0 10px 20px rgba(0, 0, 0, 0.35);
+            transition: transform 0.12s ease, box-shadow 0.12s ease;
+        }
+        .btn-adv-gold:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 7px 0 #581C47, 0 14px 24px rgba(0, 0, 0, 0.4);
+        }
+        .btn-adv-gold:active {
+            transform: translateY(3px);
+            box-shadow: 0 2px 0 #581C47;
+        }
+
+        .btn-adv-green {
+            background: linear-gradient(180deg, #A3E635 0%, #22C55E 100%);
+            color: #052E16;
+            border: 3px solid #14532D;
+            box-shadow: 0 5px 0 #14532D, 0 10px 20px rgba(0, 0, 0, 0.3);
+            transition: transform 0.12s ease, box-shadow 0.12s ease;
+        }
+        .btn-adv-green:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 7px 0 #14532D;
+        }
+        .btn-adv-green:active {
+            transform: translateY(3px);
+            box-shadow: 0 2px 0 #14532D;
+        }
+
+        /* Efek Ilustrasi Digital Ala Ibis Paint X (Outline & Cel-Shading Vibe) */
+        .ibis-paint-style {
+            filter: contrast(1.18) saturate(1.45) brightness(1.03);
+            transition: filter 0.3s ease;
+        }
+        .ibis-paint-frame {
+            position: relative;
+            border: 5px solid #581C47 !important;
+            box-shadow: 0px 8px 0px #2E1025, 0px 18px 35px rgba(0, 0, 0, 0.55) !important;
+        }
+        .ibis-paint-frame::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: repeating-linear-gradient(
+                -45deg,
+                rgba(255, 255, 255, 0.04) 0px,
+                rgba(255, 255, 255, 0.04) 2px,
+                transparent 2px,
+                transparent 6px
+            );
+            pointer-events: none;
+        }
+
+        /* Animasi Teks Bergerak (Marquee & Float) */
+        @keyframes marquee-scroll {
+            0% { transform: translateX(100%); }
+            100% { transform: translateX(-100%); }
+        }
+        .animate-marquee {
+            display: inline-block;
+            white-space: nowrap;
+            animation: marquee-scroll 18s linear infinite;
+        }
+        .animate-marquee:hover {
+            animation-play-state: paused;
+        }
+
+        @keyframes float-text {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-6px); }
+        }
+        .animate-float {
+            animation: float-text 3s ease-in-out infinite;
+        }
+
+        /* Desain Kartu 85x55 mm (Rasio ID Card Standar CR80) */
+        .id-card-85x55 {
+            width: 85mm;
+            height: 55mm;
+            box-sizing: border-box;
+            position: relative;
+            overflow: hidden;
+            border-radius: 3.5mm;
+            background: linear-gradient(135deg, #FDE047 0%, #4ADE80 55%, #0284C7 100%);
+            border: 2px solid #581C47;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.25);
+        }
+
+        /* Background Dashboard Ala Poster Petualangan Langit Cerah dengan foto souca.jpg */
+        .dashboard-poster-bg {
+            background-image: linear-gradient(180deg, rgba(14, 165, 233, 0.55) 0%, rgba(125, 211, 252, 0.65) 50%, rgba(224, 242, 254, 0.92) 100%), url('souca.jpg');
             background-size: cover;
             background-position: center;
             background-attachment: fixed;
-            background-blend-mode: overlay;
-        }
-        
-        .glass-panel {
-            background: rgba(144, 202, 249, 0.4);
-            backdrop-filter: blur(12px);
-            -webkit-backdrop-filter: blur(12px);
-            border: 1px solid rgba(255, 255, 255, 0.3);
-            border-radius: 1.5rem;
-            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.2);
         }
 
-        .menu-btn {
-            background: white;
-            border-radius: 1rem;
-            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
-        }
-        
-        .menu-btn:hover {
-            transform: translateY(-8px) scale(1.02);
-            box-shadow: 0 15px 25px rgba(0,0,0,0.2);
+        .text-3d-cream {
+            color: #FEFCE8;
+            text-shadow:
+                0px 4px 0px #581C47,
+                0px 8px 0px #2E1025,
+                0px 14px 24px rgba(0, 0, 0, 0.45);
+            letter-spacing: 1px;
         }
 
-        .icon-gradient { background: linear-gradient(135deg, #fbc02d, #f57f17); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
-        .icon-gradient-blue { background: linear-gradient(135deg, #42a5f5, #1e88e5); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
-        .icon-gradient-green { background: linear-gradient(135deg, #66bb6a, #43a047); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
-
-        #mobile-menu { transition: opacity 0.3s ease-in-out, transform 0.3s ease-in-out; }
-        .view { display: none; }
-        .view.active { display: block; animation: fadeIn 0.3s ease; }
-        
-        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
-
-        .admin-input { border: 1px solid #ccc; padding: 0.5rem; border-radius: 0.375rem; width: 100%; margin-bottom: 0.5rem; font-size: 0.875rem; }
+        /* Print Styles khusus Kartu 85x55 mm */
+        @media print {
+            body * {
+                visibility: hidden;
+            }
+            #print-area, #print-area * {
+                visibility: visible;
+            }
+            #print-area {
+                position: fixed;
+                left: 0;
+                top: 0;
+                width: 85mm !important;
+                height: 55mm !important;
+                margin: 0 !important;
+                padding: 0 !important;
+                box-shadow: none !important;
+                -webkit-print-color-adjust: exact !important;
+                print-color-adjust: exact !important;
+            }
+        }
     </style>
 </head>
-<body class="text-gray-800 antialiased min-h-screen flex flex-col">
+<body class="text-slate-800">
 
-    <nav class="fixed w-full z-50 transition-all duration-300 bg-transparent" id="navbar">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="flex justify-between items-center h-20">
-                <div class="flex-shrink-0 flex items-center cursor-pointer" onclick="app.navigate('home')">
-                    <div class="w-10 h-10 bg-white rounded-full flex items-center justify-center shadow-lg border-2 border-sounix-gold transform transition hover:rotate-12">
-                        <i class="fa-solid fa-graduation-cap text-sounix-dark"></i>
+    <!-- ==================== HEADER / NAVBAR (TUNGGAL) ==================== -->
+    <header class="sticky top-0 z-50 bg-[#0284C7]/95 backdrop-blur text-white shadow-xl border-b-4 border-[#581C47]">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+            <!-- Logo -->
+            <div onclick="showSection('home')" class="flex items-center gap-3 cursor-pointer">
+                <div class="w-10 h-10 rounded-2xl bg-gradient-to-b from-[#FDE047] to-[#F97316] border-2 border-[#581C47] text-[#3B122A] flex items-center justify-center font-display font-bold text-xl shadow-md">
+                    S
+                </div>
+                <div>
+                    <h1 class="font-display font-bold text-lg leading-none tracking-wide">SOUNIX <span class="text-[#FACC15]">2027</span></h1>
+                    <p class="text-[9px] text-sky-300 uppercase tracking-widest font-bold">Campus Adventure</p>
+                </div>
+            </div>
+
+            <!-- Tombol Garis 3 Pojok Kanan Atas (Wajib Login) -->
+            <button onclick="handleHamburgerClick()" class="px-4 py-2 rounded-2xl btn-adv-gold flex items-center gap-2 font-display font-bold text-xs uppercase tracking-wider" title="Menu / Login">
+                <span id="nav-user-label" class="hidden sm:inline">Menu</span>
+                <i class="fa-solid fa-bars text-base"></i>
+            </button>
+        </div>
+    </header>
+
+    <!-- ==================== NOTIFICATION TOAST ==================== -->
+    <div id="toast-container" class="fixed bottom-5 right-5 z-[100] flex flex-col gap-2"></div>
+
+    <!-- ==================== MAIN CONTENT: HOMEPAGE (TEMA PETUALANGAN) ==================== -->
+    <main id="section-home" class="block min-h-screen bg-transparent text-slate-800">
+
+        <!-- 1. HERO SECTION (2 KOLOM BERSIH) -->
+        <section class="souca-banner-bg py-12 sm:py-20 px-4 sm:px-6 lg:px-8 border-b-4 border-[#38BDF8]">
+            <!-- Marquee Teks Bergerak -->
+            <div class="max-w-7xl mx-auto mb-10">
+                <div class="bg-white/85 border-2 border-[#0284C7] rounded-full py-2 px-5 overflow-hidden shadow-lg">
+                    <div class="animate-marquee font-bold text-xs tracking-wide text-[#0369A1]">
+                        <i class="fa-solid fa-compass text-[#F59E0B] mr-2"></i>
+                        SOUTH CAMPUS UNIVERSITY EXPO (SOUNIX) 2027 &nbsp;•&nbsp;
+                        <i class="fa-solid fa-calendar-days text-[#16A34A] mx-2"></i> 16 - 17 Januari 2027 &nbsp;•&nbsp;
+                        <i class="fa-solid fa-location-dot text-[#F97316] mx-2"></i> Gedung Aula Utama South Campus Hall &nbsp;•&nbsp;
+                        <i class="fa-solid fa-id-card text-[#0284C7] mx-2"></i> Daftar Sekarang & Cetak Kartu Expo Ber-Barcode (85x55 mm)!
                     </div>
-                    <span class="ml-3 text-white font-bold text-sm leading-tight hidden sm:block drop-shadow-md">
-                        IKATAN MAHASISWA ALUMNI<br>SMAN 1 LAREH SAGO HALABAN
-                    </span>
-                </div>
-                <div class="flex items-center">
-                    <button id="hamburger-btn" class="text-white hover:text-sounix-gold focus:outline-none p-2 transition-transform hover:scale-110">
-                        <i class="fa-solid fa-bars text-3xl drop-shadow-md"></i>
-                    </button>
                 </div>
             </div>
-        </div>
-    </nav>
 
-    <div id="mobile-menu" class="fixed inset-0 bg-sounix-dark bg-opacity-95 z-40 hidden opacity-0 transform scale-95 flex flex-col justify-center items-center backdrop-blur-md">
-        <button id="close-menu-btn" class="absolute top-6 right-6 text-white text-4xl hover:text-sounix-gold transition-transform hover:rotate-90">&times;</button>
-        <ul class="text-center space-y-4 text-xl font-semibold text-white w-full px-6">
-            <li><a href="#" onclick="app.navigate('home'); app.toggleMenu()" class="block py-2 hover:text-sounix-gold border-b border-gray-600 transition-colors">Beranda</a></li>
-            <li><a href="#" onclick="app.navigate('ptn'); app.toggleMenu()" class="block py-2 hover:text-sounix-gold border-b border-gray-600 transition-colors">Info PTN/PTKIN</a></li>
-            <li><a href="#" onclick="app.navigate('beasiswa'); app.toggleMenu()" class="block py-2 hover:text-sounix-gold border-b border-gray-600 transition-colors">Info Beasiswa</a></li>
-            <li><a href="#" onclick="app.navigate('alumni'); app.toggleMenu()" class="block py-2 hover:text-sounix-gold border-b border-gray-600 transition-colors">Info Alumni</a></li>
-            <li><a href="#" onclick="app.navigate('register'); app.toggleMenu()" class="block py-2 hover:text-sounix-gold border-b border-gray-600 transition-colors">Pendaftaran Expo</a></li>
-            <li><a href="#" id="menu-bantuan" target="_blank" class="block py-2 text-green-400 hover:text-green-300 border-b border-gray-600 transition-colors"><i class="fa-brands fa-whatsapp mr-2"></i>Bantuan</a></li>
-            <li class="pt-8"><a href="#" onclick="app.navigate('admin-login'); app.toggleMenu()" class="text-sm text-gray-400 hover:text-white transition-colors"><i class="fa-solid fa-lock mr-2"></i>Login Admin</a></li>
-        </ul>
-    </div>
-
-    <main class="flex-grow pt-24 pb-12 px-4 sm:px-6 lg:px-8 max-w-4xl mx-auto w-full relative z-10 overflow-hidden">
-        
-        <div id="view-home" class="view active">
-            
-            <div class="text-center mb-10 text-white relative z-10">
-                <i class="fa-solid fa-asterisk text-sounix-gold text-4xl absolute -left-4 top-0 opacity-50 blur-[2px] animate-pulse"></i>
-                <i class="fa-solid fa-asterisk text-sounix-gold text-5xl absolute -right-8 bottom-0 opacity-30 blur-[3px] animate-pulse"></i>
-                
-                <h1 class="text-3xl sm:text-4xl font-extrabold tracking-tight drop-shadow-lg" data-aos="fade-down" data-aos-duration="1000">
-                    South Campus 
-                    <span class="bg-sounix-gold text-sounix-dark px-2 py-1 rounded-lg shadow-md rotate-3 inline-block transition-transform hover:rotate-6 hover:scale-105" data-aos="zoom-in" data-aos-delay="300">2027</span>
-                    <br>
-                    <span class="text-sounix-gold text-4xl sm:text-5xl mt-2 block drop-shadow-md" data-aos="fade-up" data-aos-delay="150" data-aos-duration="1000">University Expo</span>
-                </h1>
-                <p class="mt-4 text-xs sm:text-sm font-light tracking-wide bg-black bg-opacity-40 inline-block px-5 py-2 rounded-full backdrop-blur-sm border border-white border-opacity-20 shadow-lg" data-aos="zoom-in" data-aos-delay="400">
-                    Presented by Ikatan Mahasiswa Alumni SMAN 1 Lareh Sago Halaban
-                </p>
-            </div>
-
-            <div class="glass-panel p-4 mb-10" data-aos="fade-up" data-aos-duration="1000">
-                <h2 class="text-2xl font-bold text-white text-center mb-4 drop-shadow-md">Tentang Sounix</h2>
-                <div class="swiper mySwiper rounded-xl overflow-hidden shadow-inner h-64 bg-white bg-opacity-10 p-1">
-                    <div class="swiper-wrapper">
-                        
-                        <div class="swiper-slide bg-white bg-opacity-95 p-6 rounded-xl flex flex-col justify-center items-center text-center shadow-lg border border-blue-200">
-                            <i class="fa-solid fa-bullhorn text-4xl text-sounix-blue mb-3"></i>
-                            <h3 class="font-bold text-sounix-dark text-lg mb-2">Expo Campus SMAN 1</h3>
-                            <p class="text-xs text-gray-700 leading-relaxed">
-                                Sounix merupakan serangkaian kegiatan Expo Campus yang ditujukan untuk siswa SMAN 1 Lareh Sago Halaban, khususnya kelas 12, yang menghadirkan berbagai Perguruan Tinggi di Indonesia.
-                            </p>
-                        </div>
-                        
-                        <div class="swiper-slide bg-white bg-opacity-95 p-6 rounded-xl flex flex-col justify-center items-center text-center shadow-lg border border-yellow-200">
-                            <i class="fa-solid fa-clock-rotate-left text-4xl text-sounix-gold mb-3"></i>
-                            <h3 class="font-bold text-sounix-dark text-lg mb-2">Sejarah Perjalanan</h3>
-                            <p class="text-xs text-gray-700 leading-relaxed">
-                                Sounix tahun 2027 adalah penyelenggaraan ke-4 setelah kegiatan ini sukses dilaksanakan dan dimulai semenjak tahun 2021, 2022, dan 2025.
-                            </p>
-                        </div>
-
-                        <div class="swiper-slide rounded-xl overflow-hidden shadow-lg relative group bg-gray-200 border border-blue-200">
-                            <img id="public-info-banner" src="https://placehold.co/800x600/1e88e5/ffffff?text=Informasi+Terbaru+Sounix" alt="Informasi Sounix" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110">
-                            <div class="absolute bottom-0 left-0 w-full bg-gradient-to-t from-sounix-dark to-transparent p-4 text-left pointer-events-none">
-                                <span class="text-white font-bold text-sm drop-shadow-md relative z-10"><i class="fa-solid fa-circle-info mr-2 text-sounix-gold"></i>Pusat Informasi</span>
-                            </div>
-                        </div>
-
+            <div class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+                <!-- Kiri: Judul & CTA -->
+                <div class="space-y-6 text-center lg:text-left">
+                    <div class="inline-block px-4 py-1.5 rounded-full bg-white/90 border-2 border-[#0284C7] text-[#0284C7] font-display font-bold text-xs uppercase tracking-widest shadow">
+                        <i class="fa-solid fa-map mr-1 text-[#F59E0B]"></i> SOUNIX WORLD 2027
                     </div>
-                    <div class="swiper-pagination"></div>
+                    <h2 class="font-display font-bold text-4xl sm:text-5xl lg:text-6xl leading-none animate-float">
+                        <span class="block text-2xl sm:text-3xl text-3d-adventure-sub mb-1">PETUALANGAN</span>
+                        <span class="text-3d-adventure">KAMPUS IMPIAN</span>
+                    </h2>
+                    <p class="text-[#0C4A6E] text-sm sm:text-base max-w-lg mx-auto lg:mx-0 leading-relaxed font-semibold bg-white/60 backdrop-blur-sm p-3 rounded-2xl">
+                        Portal resmi informasi Perguruan Tinggi di Indonesia, Jalur Masuk SNBP/SNBT, Beasiswa 2027, serta pendaftaran Kartu Expo SOUNIX ber-Barcode.
+                    </p>
+                    <div class="flex flex-wrap justify-center lg:justify-start gap-4 pt-2">
+                        <button onclick="openAuthModal('register')" class="px-8 py-3.5 rounded-2xl btn-adv-gold font-display font-bold text-sm uppercase tracking-wider">
+                            <i class="fa-solid fa-play mr-1.5"></i> Daftar Sekarang
+                        </button>
+                        <button onclick="openAuthModal('login')" class="px-8 py-3.5 rounded-2xl btn-adv-green font-display font-bold text-sm uppercase tracking-wider">
+                            <i class="fa-solid fa-right-to-bracket mr-1.5"></i> Login Portal
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Kanan: 1 Frame Visual Utama (Tidak Ganda) -->
+                <div class="flex justify-center">
+                    <div class="w-full max-w-md rounded-3xl overflow-hidden bg-white ibis-paint-frame">
+                        <img src="souca.jpg" onerror="this.src='https://placehold.co/600x400/38BDF8/FFFFFF?text=SOUNIX+2027'" alt="SOUNIX 2027" class="w-full h-72 object-cover ibis-paint-style">
+                    </div>
                 </div>
             </div>
+        </section>
 
-            <div class="glass-panel p-6">
-                <div class="grid grid-cols-2 sm:grid-cols-4 gap-4">
-                    <button onclick="app.navigate('ptn')" class="menu-btn p-4 flex flex-col items-center justify-center text-center group" data-aos="zoom-in" data-aos-delay="100">
-                        <i class="fa-solid fa-building-columns text-4xl mb-2 icon-gradient-green group-hover:scale-110 transition-transform duration-300"></i>
-                        <span class="text-xs font-bold text-sounix-dark">Informasi PTN/PTKIN</span>
+        <!-- 2. SECTION 3 KARTU UNGGULAN (TENGAH MENONJOL ALA REFERENSI) -->
+        <section id="unggulan" class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
+            <div class="text-center max-w-2xl mx-auto mb-14">
+                <h2 class="font-display font-bold text-3xl sm:text-4xl text-3d-adventure">Persiapkan Petualanganmu</h2>
+                <p class="text-[#0C4A6E] font-medium text-sm mt-2">Tiga pos utama yang bisa kamu jelajahi melalui South Campus University Expo 2027.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 items-center">
+                <!-- Kartu Kiri -->
+                <div class="bg-white/90 border-4 border-[#0284C7] rounded-3xl p-6 text-center shadow-xl">
+                    <div class="w-16 h-16 mx-auto mb-4 rounded-2xl bg-[#0284C7] text-[#FDE047] flex items-center justify-center text-2xl border-3 border-[#581C47] shadow">
+                        <i class="fa-solid fa-building-columns"></i>
+                    </div>
+                    <h3 class="font-display font-bold text-xl text-[#0C4A6E]">50+ Perguruan Tinggi</h3>
+                    <p class="text-xs text-slate-600 mt-2">Kenali profil PTN & PTS terbaik di Indonesia langsung dari alumninya.</p>
+                </div>
+
+                <!-- Kartu Tengah Menonjol -->
+                <div class="bg-[#FEFCE8] text-[#111827] rounded-3xl overflow-hidden shadow-2xl transform md:-translate-y-4 border-4 border-[#581C47]">
+                    <div class="p-8 text-center">
+                        <div class="w-20 h-20 mx-auto mb-4 rounded-2xl bg-gradient-to-b from-[#4ADE80] to-[#16A34A] text-[#FEF08A] flex items-center justify-center text-3xl shadow-lg border-4 border-[#14532D]">
+                            <i class="fa-solid fa-award"></i>
+                        </div>
+                        <p class="text-[11px] font-bold uppercase tracking-widest text-[#581C47]">Program Unggulan</p>
+                        <h3 class="font-display font-bold text-2xl text-[#14532D] mt-1">Beasiswa & SNBP</h3>
+                        <p class="text-sm text-slate-600 mt-3 leading-relaxed">
+                            Panduan lengkap KIP-Kuliah, Beasiswa Unggulan, serta kalkulator rasionalisasi SNBP & latihan UTBK.
+                        </p>
+                    </div>
+                    <button onclick="openAuthModal('register')" class="w-full py-4 btn-adv-gold rounded-none border-x-0 border-b-0 font-display font-bold text-sm uppercase tracking-wider">
+                        Mulai Sekarang
                     </button>
-                    <button onclick="app.showList('snbp', 'Informasi SNBP/SNBT')" class="menu-btn p-4 flex flex-col items-center justify-center text-center group" data-aos="zoom-in" data-aos-delay="150">
-                        <i class="fa-solid fa-user-graduate text-4xl mb-2 icon-gradient-blue group-hover:scale-110 transition-transform duration-300"></i>
-                        <span class="text-xs font-bold text-sounix-dark">Seputar SNBP/SNBT</span>
-                    </button>
-                    <button onclick="app.navigate('beasiswa')" class="menu-btn p-4 flex flex-col items-center justify-center text-center group" data-aos="zoom-in" data-aos-delay="200">
-                        <i class="fa-solid fa-box-open text-4xl mb-2 icon-gradient group-hover:scale-110 transition-transform duration-300"></i>
-                        <span class="text-xs font-bold text-sounix-dark">Informasi Beasiswa</span>
-                    </button>
-                    <button onclick="app.navigate('alumni')" class="menu-btn p-4 flex flex-col items-center justify-center text-center group" data-aos="zoom-in" data-aos-delay="250">
-                        <i class="fa-solid fa-users text-4xl mb-2 icon-gradient-blue group-hover:scale-110 transition-transform duration-300"></i>
-                        <span class="text-xs font-bold text-sounix-dark">Informasi Alumni Souca</span>
-                    </button>
-                    <button onclick="app.showList('berita', 'Informasi Sounix')" class="menu-btn p-4 flex flex-col items-center justify-center text-center group" data-aos="zoom-in" data-aos-delay="300">
-                        <i class="fa-brands fa-hive text-4xl mb-2 icon-gradient-green group-hover:scale-110 transition-transform duration-300"></i>
-                        <span class="text-xs font-bold text-sounix-dark">Informasi Sounix</span>
-                    </button>
-                    <button onclick="app.showList('pts', 'Informasi PTS')" class="menu-btn p-4 flex flex-col items-center justify-center text-center group" data-aos="zoom-in" data-aos-delay="350">
-                        <i class="fa-solid fa-sun text-4xl mb-2 icon-gradient group-hover:scale-110 transition-transform duration-300"></i>
-                        <span class="text-xs font-bold text-sounix-dark">Informasi PTS</span>
-                    </button>
-                    <button onclick="app.navigate('register')" class="menu-btn p-4 flex flex-col items-center justify-center text-center group" data-aos="zoom-in" data-aos-delay="400">
-                        <i class="fa-solid fa-id-card text-4xl mb-2 icon-gradient-green group-hover:scale-110 transition-transform duration-300"></i>
-                        <span class="text-xs font-bold text-sounix-dark">Pendaftaran Expo</span>
-                    </button>
-                    <a href="#" id="grid-bantuan" target="_blank" class="menu-btn p-4 flex flex-col items-center justify-center text-center group" data-aos="zoom-in" data-aos-delay="450">
-                        <i class="fa-solid fa-handshake-angle text-4xl mb-2 icon-gradient-blue group-hover:scale-110 transition-transform duration-300"></i>
-                        <span class="text-xs font-bold text-sounix-dark">Bantuan</span>
-                    </a>
+                </div>
+
+                <!-- Kartu Kanan -->
+                <div class="bg-white/90 border-4 border-[#0284C7] rounded-3xl p-6 text-center shadow-xl">
+                    <div class="w-16 h-16 mx-auto mb-4 rounded-2xl bg-[#F97316] text-white flex items-center justify-center text-2xl border-3 border-[#581C47] shadow">
+                        <i class="fa-solid fa-lightbulb"></i>
+                    </div>
+                    <h3 class="font-display font-bold text-xl text-[#0C4A6E]">Tips & Trik SNBT</h3>
+                    <p class="text-xs text-slate-600 mt-2">Strategi pemilihan jurusan dan manajemen waktu menghadapi UTBK 2027.</p>
                 </div>
             </div>
-        </div>
+        </section>
 
-        <div id="view-dynamic-list" class="view">
-            <div class="glass-panel p-6 bg-white bg-opacity-95 shadow-xl transition-all">
-                <button onclick="app.navigate('home')" class="mb-4 text-sounix-dark font-bold hover:text-blue-800"><i class="fa-solid fa-arrow-left mr-2"></i>Kembali</button>
-                <h2 id="dynamic-title" class="text-2xl font-bold text-sounix-dark mb-4 border-b-2 border-sounix-gold pb-2">Informasi</h2>
-                <div class="space-y-4" id="dynamic-content-container">
+        <!-- 3. SECTION RADAR ALUMNI (TABEL ALA REFERENSI) -->
+        <section id="radar-alumni" class="bg-sky-200/70 py-20 px-4 sm:px-6 lg:px-8 border-y-4 border-[#38BDF8]">
+            <div class="max-w-5xl mx-auto">
+                <div class="text-center mb-10">
+                    <h2 class="font-display font-bold text-3xl sm:text-4xl text-3d-adventure-sub">Radar Persebaran Alumni</h2>
+                    <p class="text-[#0C4A6E] font-medium text-sm mt-2">Daftar perwakilan kampus dan alumni yang siap berbagi pengalaman di SOUNIX 2027.</p>
                 </div>
-            </div>
-        </div>
 
-        <div id="view-ptn" class="view">
-            <div class="glass-panel p-6 bg-white bg-opacity-95 shadow-xl">
-                <button onclick="app.navigate('home')" class="mb-4 text-sounix-dark font-bold hover:text-blue-800"><i class="fa-solid fa-arrow-left mr-2"></i>Kembali</button>
-                <h2 class="text-2xl font-bold text-sounix-dark mb-4 border-b-2 border-sounix-gold pb-2">Informasi PTN & PTKIN</h2>
-                <input type="text" id="search-ptn" placeholder="Cari Universitas..." class="w-full p-3 rounded-lg border border-gray-300 mb-4 focus:outline-none focus:ring-2 focus:ring-sounix-blue shadow-sm">
-                <div class="space-y-3 max-h-96 overflow-y-auto pr-2" id="list-ptn"></div>
-            </div>
-        </div>
-
-        <div id="view-beasiswa" class="view">
-            <div class="glass-panel p-6 bg-white bg-opacity-95 shadow-xl">
-                <button onclick="app.navigate('home')" class="mb-4 text-sounix-dark font-bold hover:text-blue-800"><i class="fa-solid fa-arrow-left mr-2"></i>Kembali</button>
-                <h2 class="text-2xl font-bold text-sounix-dark mb-4 border-b-2 border-sounix-gold pb-2">Info Beasiswa Aktif</h2>
-                <div class="grid grid-cols-1 md:grid-cols-2 gap-4" id="list-beasiswa"></div>
-            </div>
-        </div>
-
-        <div id="view-alumni" class="view">
-            <div class="glass-panel p-6 bg-white bg-opacity-95 shadow-xl">
-                <button onclick="app.navigate('home')" class="mb-4 text-sounix-dark font-bold hover:text-blue-800"><i class="fa-solid fa-arrow-left mr-2"></i>Kembali</button>
-                <h2 class="text-2xl font-bold text-sounix-dark mb-4 border-b-2 border-sounix-gold pb-2">Database Alumni</h2>
-                <input type="text" id="search-alumni" placeholder="Ketik Nama / Universitas..." class="w-full p-3 mb-4 rounded-lg border border-gray-300 focus:outline-none focus:ring-2 focus:ring-sounix-blue shadow-sm">
-                <div class="overflow-x-auto rounded-lg border shadow-sm">
-                    <table class="min-w-full bg-white text-sm">
-                        <thead class="bg-sounix-dark text-white">
-                            <tr><th class="py-3 px-4 text-left font-semibold">Nama</th><th class="py-3 px-4 text-left font-semibold">Universitas</th><th class="py-3 px-4 text-left font-semibold">Jurusan</th></tr>
+                <div class="overflow-x-auto rounded-3xl border-4 border-[#581C47] bg-white shadow-2xl">
+                    <table class="w-full text-left text-sm text-slate-800">
+                        <thead class="bg-[#0284C7] text-white text-xs uppercase tracking-wider">
+                            <tr>
+                                <th class="p-4">No</th>
+                                <th class="p-4">Perguruan Tinggi</th>
+                                <th class="p-4">Jalur Masuk</th>
+                                <th class="p-4">Jumlah Alumni</th>
+                                <th class="p-4">Status Booth</th>
+                            </tr>
                         </thead>
-                        <tbody id="list-alumni" class="divide-y divide-gray-200"></tbody>
+                        <tbody class="divide-y divide-sky-100">
+                            <tr class="hover:bg-sky-50 transition">
+                                <td class="p-4 font-bold text-[#0284C7]">1</td>
+                                <td class="p-4 font-bold">Universitas Indonesia (UI)</td>
+                                <td class="p-4 text-slate-600">SNBP / SNBT</td>
+                                <td class="p-4">24 Alumni</td>
+                                <td class="p-4 text-emerald-600 font-bold">Tersedia</td>
+                            </tr>
+                            <tr class="hover:bg-sky-50 transition">
+                                <td class="p-4 font-bold text-[#0284C7]">2</td>
+                                <td class="p-4 font-bold">Institut Teknologi Bandung (ITB)</td>
+                                <td class="p-4 text-slate-600">SNBT / Mandiri</td>
+                                <td class="p-4">18 Alumni</td>
+                                <td class="p-4 text-emerald-600 font-bold">Tersedia</td>
+                            </tr>
+                            <tr class="bg-gradient-to-r from-[#FEF08A] to-[#FDE047] text-[#3B122A] font-bold">
+                                <td class="p-4">3</td>
+                                <td class="p-4">Universitas Gadjah Mada (UGM)</td>
+                                <td class="p-4 text-[#581C47]">SNBP / SNBT / UM</td>
+                                <td class="p-4">31 Alumni</td>
+                                <td class="p-4 text-[#14532D]">Booth Favorit</td>
+                            </tr>
+                            <tr class="hover:bg-sky-50 transition">
+                                <td class="p-4 font-bold text-[#0284C7]">4</td>
+                                <td class="p-4 font-bold">Institut Teknologi Sepuluh Nopember (ITS)</td>
+                                <td class="p-4 text-slate-600">SNBP / SNBT</td>
+                                <td class="p-4">15 Alumni</td>
+                                <td class="p-4 text-emerald-600 font-bold">Tersedia</td>
+                            </tr>
+                        </tbody>
                     </table>
                 </div>
             </div>
-        </div>
+        </section>
 
-        <div id="view-register" class="view">
-            <div class="glass-panel p-6 bg-white bg-opacity-95 shadow-2xl">
-                <button onclick="app.navigate('home')" class="mb-4 text-gray-500 hover:text-sounix-dark font-bold transition-colors"><i class="fa-solid fa-arrow-left mr-2"></i>Kembali</button>
-                <h2 class="text-3xl font-extrabold text-sounix-dark mb-2">Pendaftaran Peserta</h2>
-                <p class="text-sm text-gray-500 mb-6">Daftarkan diri kamu untuk mendapatkan e-Ticket SOUNIX 2027 secara instan.</p>
-                <form id="form-register" onsubmit="app.submitRegistration(event)">
-                    <div class="mb-4"><label class="block text-gray-700 font-bold mb-2">Nama Lengkap</label><input type="text" id="reg-name" required class="w-full p-3 border rounded-lg focus:ring-2 focus:ring-sounix-blue transition-shadow"></div>
-                    <div class="mb-4"><label class="block text-gray-700 font-bold mb-2">Kelas / Sekolah</label><input type="text" id="reg-class" required placeholder="Contoh: XII IPA 1 SMAN 1 LSH" class="w-full p-3 border rounded-lg focus:ring-2 focus:ring-sounix-blue transition-shadow"></div>
-                    <div class="mb-4"><label class="block text-gray-700 font-bold mb-2">Nomor WhatsApp</label><input type="tel" id="reg-wa" required class="w-full p-3 border rounded-lg focus:ring-2 focus:ring-sounix-blue transition-shadow"></div>
-                    <div class="mb-6"><label class="block text-gray-700 font-bold mb-2">PTN/Kampus Tujuan Impian</label><input type="text" id="reg-target" required placeholder="Contoh: Universitas Andalas" class="w-full p-3 border rounded-lg focus:ring-2 focus:ring-sounix-blue transition-shadow"></div>
-                    <button type="submit" class="w-full bg-gradient-to-r from-sounix-dark to-blue-700 text-white font-bold py-3 px-4 rounded-lg hover:shadow-lg transform hover:-translate-y-1 transition-all flex justify-center items-center">
-                        <i class="fa-solid fa-bolt mr-2 text-yellow-300"></i> Daftar Sekarang
-                    </button>
-                </form>
-            </div>
-        </div>
+        <!-- 4. SECTION AKSI CEPAT (SINGLE BAR ALA REFERENSI) -->
+        <section id="daftar-cepat" class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-20 text-center">
+            <h2 class="font-display font-bold text-3xl text-3d-adventure">Rencanakan Jalur Masukmu</h2>
+            <p class="text-[#0C4A6E] font-medium text-sm mt-2 mb-8">Masuk ke dashboard peserta untuk menghitung rasionalisasi SNBP dan akses info terbaru dari admin.</p>
 
-        <div id="view-ticket" class="view">
-            <div class="glass-panel p-4 bg-white shadow-2xl">
-                <button onclick="app.navigate('home')" class="mb-4 text-gray-500 font-bold hover:text-blue-800 transition-colors"><i class="fa-solid fa-home mr-2"></i>Beranda</button>
-                <div id="ticket-canvas" class="bg-gradient-to-br from-sounix-dark to-blue-600 rounded-xl p-6 text-white shadow-lg relative overflow-hidden">
-                    <div class="absolute top-0 right-0 w-32 h-32 bg-white opacity-10 rounded-full -mr-10 -mt-10"></div>
-                    <div class="absolute bottom-0 left-0 w-24 h-24 bg-sounix-gold opacity-20 rounded-full -ml-8 -mb-8"></div>
-                    <div class="flex justify-between items-start border-b border-white border-opacity-30 pb-4 mb-4">
-                        <div><h3 class="font-black text-2xl text-sounix-gold tracking-tight">SOUNIX 2027</h3><p class="text-xs font-light">E-TICKET PESERTA</p></div>
-                        <i class="fa-solid fa-graduation-cap text-4xl opacity-80"></i>
+            <div class="bg-[#FEFCE8] rounded-3xl overflow-hidden shadow-2xl border-4 border-[#581C47] flex flex-col sm:flex-row items-stretch">
+                <div class="flex-1 p-6 text-left text-[#111827] flex items-center justify-between gap-4">
+                    <div>
+                        <p class="text-xs font-bold uppercase text-[#581C47]">Tanggal Acara</p>
+                        <p class="font-display font-bold text-xl text-[#14532D]">16 - 17 Januari 2027</p>
                     </div>
-                    <div class="space-y-3 relative z-10">
-                        <div><p class="text-[10px] text-blue-200 uppercase">Nama Peserta</p><p class="font-bold text-lg leading-tight" id="ticket-name">Asep Hidayat</p></div>
-                        <div class="flex justify-between">
-                            <div><p class="text-[10px] text-blue-200 uppercase">Asal Sekolah/Kelas</p><p class="font-semibold" id="ticket-class">XII IPS 2</p></div>
-                            <div class="text-right"><p class="text-[10px] text-blue-200 uppercase">ID Tiket</p><p class="font-mono bg-black bg-opacity-30 px-2 py-1 rounded" id="ticket-id">SNX-27-001</p></div>
-                        </div>
-                        <div><p class="text-[10px] text-blue-200 uppercase">Kampus Tujuan</p><p class="font-bold text-sounix-gold" id="ticket-target">UI</p></div>
+                    <div class="text-right">
+                        <p class="text-xs font-bold uppercase text-[#581C47]">Lokasi</p>
+                        <p class="font-bold text-sm text-[#0284C7]">South Campus Hall</p>
                     </div>
                 </div>
-                <div class="mt-6">
-                    <button onclick="app.downloadTicket()" class="w-full bg-green-600 text-white font-bold py-3 px-4 rounded-lg hover:bg-green-700 shadow-md hover:shadow-lg transform hover:-translate-y-1 transition-all flex justify-center items-center">
-                        <i class="fa-solid fa-file-pdf mr-2"></i> Cetak E-Ticket (PDF)
-                    </button>
+                <button onclick="openAuthModal('register')" class="px-9 py-5 btn-adv-gold rounded-none border-y-0 border-r-0 font-display font-bold text-base uppercase tracking-wider">
+                    Daftar Expo
+                </button>
+            </div>
+        </section>
+
+        <!-- 5. SECTION INFORMASI DINAMIS (DIKELOLA ADMIN) -->
+        <section id="tiket-expo" class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pb-20">
+            <div class="flex flex-wrap items-end justify-between gap-4 mb-8">
+                <div>
+                    <h2 class="font-display font-bold text-3xl text-[#0C4A6E]">Informasi Resmi SOUNIX 2027</h2>
+                    <p class="text-[#0369A1] font-medium text-sm mt-1">Semua pengumuman diterbitkan langsung oleh Administrator.</p>
                 </div>
             </div>
-        </div>
-
-        <div id="view-admin-login" class="view max-w-md mx-auto mt-10">
-            <div class="glass-panel p-8 bg-white shadow-2xl" data-aos="flip-left">
-                <div class="text-center mb-6">
-                    <i class="fa-solid fa-shield-halved text-5xl text-sounix-dark mb-2 drop-shadow-md"></i>
-                    <h2 class="text-2xl font-bold text-gray-800">Admin Portal</h2>
-                    <p class="text-xs text-gray-500 mt-1">Restricted Access</p>
-                </div>
-                <form id="form-admin-login" onsubmit="app.adminLogin(event)">
-                    <div class="mb-4">
-                        <label class="block text-gray-700 text-sm font-bold mb-2">Username</label>
-                        <input type="text" id="admin-username" required class="w-full p-3 border rounded focus:ring-sounix-dark bg-gray-50 transition-shadow">
-                    </div>
-                    <div class="mb-6">
-                        <label class="block text-gray-700 text-sm font-bold mb-2">Password</label>
-                        <input type="password" id="admin-password" required class="w-full p-3 border rounded focus:ring-sounix-dark bg-gray-50 transition-shadow">
-                    </div>
-                    <button type="submit" class="w-full bg-sounix-dark text-white font-bold py-3 rounded hover:bg-blue-900 transform hover:-translate-y-1 transition-all shadow-md">
-                        Masuk Dashboard
-                    </button>
-                    <button type="button" onclick="app.navigate('home')" class="w-full mt-3 text-sm text-gray-500 hover:text-gray-800 transition-colors">Kembali ke Beranda</button>
-                </form>
+            <div id="homepage-dynamic-content" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Rendered by JS from State -->
             </div>
-        </div>
+        </section>
 
-        <div id="view-admin-dashboard" class="view">
-            <div class="bg-white rounded-xl shadow-2xl overflow-hidden flex flex-col md:flex-row h-[80vh] w-full max-w-full">
-                <div class="w-full md:w-56 bg-sounix-dark text-white flex flex-col shrink-0">
-                    <div class="p-4 text-center font-bold border-b border-blue-800 text-sm">
-                        <i class="fa-solid fa-crown text-sounix-gold mr-2"></i>SOUNIX ADMIN
-                    </div>
-                    <div class="overflow-y-auto flex-grow p-2 space-y-1 text-xs">
-                        <button onclick="app.showAdminMenu('dash-stats')" class="w-full text-left p-2 rounded hover:bg-blue-800 bg-blue-800 admin-menu-btn transition-colors"><i class="fa-solid fa-chart-pie w-5"></i> Statistik</button>
-                        <button onclick="app.showAdminMenu('dash-users')" class="w-full text-left p-2 rounded hover:bg-blue-800 admin-menu-btn transition-colors"><i class="fa-solid fa-users w-5"></i> Pendaftar Expo</button>
-                        <button onclick="app.showAdminMenu('dash-ptn')" class="w-full text-left p-2 rounded hover:bg-blue-800 admin-menu-btn transition-colors"><i class="fa-solid fa-building-columns w-5"></i> Kelola PTN</button>
-                        <button onclick="app.showAdminMenu('dash-snbp')" class="w-full text-left p-2 rounded hover:bg-blue-800 admin-menu-btn transition-colors"><i class="fa-solid fa-user-graduate w-5"></i> Kelola SNBP/SNBT</button>
-                        <button onclick="app.showAdminMenu('dash-beasiswa')" class="w-full text-left p-2 rounded hover:bg-blue-800 admin-menu-btn transition-colors"><i class="fa-solid fa-box-open w-5"></i> Kelola Beasiswa</button>
-                        <button onclick="app.showAdminMenu('dash-alumni')" class="w-full text-left p-2 rounded hover:bg-blue-800 admin-menu-btn transition-colors"><i class="fa-solid fa-user-tie w-5"></i> Kelola Alumni</button>
-                        <button onclick="app.showAdminMenu('dash-berita')" class="w-full text-left p-2 rounded hover:bg-blue-800 admin-menu-btn transition-colors"><i class="fa-brands fa-hive w-5"></i> Kelola Berita</button>
-                        <button onclick="app.showAdminMenu('dash-pts')" class="w-full text-left p-2 rounded hover:bg-blue-800 admin-menu-btn transition-colors"><i class="fa-solid fa-sun w-5"></i> Kelola PTS</button>
-                        <button onclick="app.showAdminMenu('dash-settings')" class="w-full text-left p-2 rounded hover:bg-blue-800 admin-menu-btn transition-colors"><i class="fa-solid fa-gear w-5"></i> Pengaturan Umum</button>
-                    </div>
-                    <div class="p-2 border-t border-blue-800">
-                        <button onclick="app.adminLogout()" class="w-full bg-red-600 hover:bg-red-700 text-white p-2 rounded text-xs transition-colors"><i class="fa-solid fa-right-from-bracket mr-2"></i>Logout</button>
-                    </div>
-                </div>
-                
-                <div class="flex-grow bg-gray-50 p-4 overflow-y-auto relative">
-                    
-                    <div id="dash-stats" class="admin-panel block animate-[fadeIn_0.3s_ease]">
-                        <h2 class="text-xl font-bold mb-4 text-gray-800">Dashboard Overview</h2>
-                        <div class="grid grid-cols-2 gap-4 mb-6">
-                            <div class="bg-white p-4 rounded-lg shadow-sm border-l-4 border-blue-500 hover:shadow-md transition-shadow"><p class="text-gray-500 text-xs font-semibold">Pendaftar Expo</p><p class="text-3xl font-bold text-gray-800" id="stat-pendaftar">0</p></div>
-                            <div class="bg-white p-4 rounded-lg shadow-sm border-l-4 border-green-500 hover:shadow-md transition-shadow"><p class="text-gray-500 text-xs font-semibold">Total Alumni</p><p class="text-3xl font-bold text-gray-800" id="stat-alumni">0</p></div>
-                        </div>
-                    </div>
-
-                    <div id="dash-users" class="admin-panel hidden animate-[fadeIn_0.3s_ease]">
-                        <div class="flex justify-between items-center mb-4">
-                            <h2 class="text-xl font-bold text-gray-800">Data Pendaftar Expo</h2>
-                            <button onclick="app.exportToExcel()" class="bg-green-600 hover:bg-green-700 text-white px-4 py-2 text-sm rounded shadow flex items-center transition-colors"><i class="fa-solid fa-file-excel mr-2"></i> Unduh Excel (CSV)</button>
-                        </div>
-                        <div class="bg-white rounded shadow-sm overflow-x-auto text-sm border border-gray-100">
-                            <table class="min-w-full text-left">
-                                <thead class="bg-gray-100 text-gray-600"><tr><th class="p-3 font-semibold">ID</th><th class="p-3 font-semibold">Nama</th><th class="p-3 font-semibold">Kelas</th><th class="p-3 font-semibold">Target</th></tr></thead>
-                                <tbody id="admin-table-pendaftar" class="divide-y divide-gray-100"></tbody>
-                            </table>
-                        </div>
-                    </div>
-
-                    <div id="dash-ptn" class="admin-panel hidden animate-[fadeIn_0.3s_ease]">
-                        <h2 class="text-xl font-bold mb-4 text-gray-800">Kelola Data PTN/PTKIN</h2>
-                        <form onsubmit="app.addData(event, 'ptn')" class="bg-white p-4 rounded shadow-sm mb-4 text-sm flex gap-2 border border-gray-100">
-                            <input type="text" id="in-ptn-nama" placeholder="Nama Kampus" required class="admin-input flex-grow">
-                            <input type="text" id="in-ptn-lokasi" placeholder="Provinsi" required class="admin-input w-1/3">
-                            <button type="submit" class="bg-blue-600 text-white px-4 py-2 rounded h-fit hover:bg-blue-700 transition-colors">Tambah</button>
-                        </form>
-                        <div class="bg-white rounded shadow-sm text-sm border border-gray-100" id="admin-list-ptn"></div>
-                    </div>
-
-                    <div id="dash-snbp" class="admin-panel hidden animate-[fadeIn_0.3s_ease]">
-                        <h2 class="text-xl font-bold mb-4 text-gray-800">Kelola Info SNBP/SNBT</h2>
-                        <form onsubmit="app.addData(event, 'snbp')" class="bg-white p-4 rounded shadow-sm mb-4 text-sm flex gap-2 border border-gray-100">
-                            <input type="text" id="in-snbp-info" placeholder="Informasi/Judul" required class="admin-input flex-grow">
-                            <input type="text" id="in-snbp-tgl" placeholder="Tanggal/Periode" required class="admin-input w-1/3">
-                            <button type="submit" class="bg-blue-600 text-white px-4 py-2 rounded h-fit hover:bg-blue-700 transition-colors">Tambah</button>
-                        </form>
-                        <div class="bg-white rounded shadow-sm text-sm p-3 border border-gray-100" id="admin-list-snbp"></div>
-                    </div>
-
-                    <div id="dash-beasiswa" class="admin-panel hidden animate-[fadeIn_0.3s_ease]">
-                        <h2 class="text-xl font-bold mb-4 text-gray-800">Kelola Beasiswa</h2>
-                        <form onsubmit="app.addData(event, 'beasiswa')" class="bg-white p-4 rounded shadow-sm mb-4 text-sm border border-gray-100">
-                            <div class="flex gap-2 mb-2">
-                                <input type="text" id="in-bea-nama" placeholder="Nama Beasiswa" required class="admin-input flex-grow">
-                                <input type="text" id="in-bea-penyelenggara" placeholder="Penyelenggara" required class="admin-input w-1/2">
-                            </div>
-                            <div class="flex gap-2">
-                                <select id="in-bea-status" class="admin-input w-1/3">
-                                    <option>Masih Dibuka</option><option>Segera Ditutup</option><option>Ditutup</option>
-                                </select>
-                                <input type="text" id="in-bea-dl" placeholder="Deadline" required class="admin-input w-1/3">
-                                <button type="submit" class="bg-blue-600 text-white px-4 py-2 rounded w-1/3 h-fit hover:bg-blue-700 transition-colors">Tambah</button>
-                            </div>
-                        </form>
-                        <div class="bg-white rounded shadow-sm text-sm p-3 border border-gray-100" id="admin-list-beasiswa"></div>
-                    </div>
-
-                    <div id="dash-alumni" class="admin-panel hidden animate-[fadeIn_0.3s_ease]">
-                        <h2 class="text-xl font-bold mb-4 text-gray-800">Kelola Data Alumni</h2>
-                        <form onsubmit="app.addData(event, 'alumni')" class="bg-white p-4 rounded shadow-sm mb-4 text-sm flex gap-2 flex-wrap border border-gray-100">
-                            <input type="text" id="in-alu-nama" placeholder="Nama Alumni" required class="admin-input w-[48%]">
-                            <input type="text" id="in-alu-univ" placeholder="Universitas" required class="admin-input w-[48%]">
-                            <input type="text" id="in-alu-jurusan" placeholder="Jurusan" required class="admin-input flex-grow">
-                            <button type="submit" class="bg-blue-600 text-white px-4 py-2 rounded h-fit hover:bg-blue-700 transition-colors">Tambah</button>
-                        </form>
-                        <div class="bg-white rounded shadow-sm text-sm border border-gray-100" id="admin-list-alumni"></div>
-                    </div>
-
-                    <div id="dash-berita" class="admin-panel hidden animate-[fadeIn_0.3s_ease]">
-                        <h2 class="text-xl font-bold mb-4 text-gray-800">Kelola Berita Sounix</h2>
-                        <form onsubmit="app.addData(event, 'berita')" class="bg-white p-4 rounded shadow-sm mb-4 text-sm border border-gray-100">
-                            <input type="text" id="in-ber-judul" placeholder="Judul Berita" required class="admin-input">
-                            <textarea id="in-ber-isi" placeholder="Isi Berita" required class="admin-input h-24"></textarea>
-                            <button type="submit" class="bg-blue-600 text-white px-4 py-2 rounded hover:bg-blue-700 transition-colors">Terbitkan Berita</button>
-                        </form>
-                        <div class="bg-white rounded shadow-sm text-sm p-3 border border-gray-100" id="admin-list-berita"></div>
-                    </div>
-
-                    <div id="dash-pts" class="admin-panel hidden animate-[fadeIn_0.3s_ease]">
-                        <h2 class="text-xl font-bold mb-4 text-gray-800">Kelola Informasi PTS</h2>
-                        <form onsubmit="app.addData(event, 'pts')" class="bg-white p-4 rounded shadow-sm mb-4 text-sm flex gap-2 border border-gray-100">
-                            <input type="text" id="in-pts-nama" placeholder="Nama PTS" required class="admin-input flex-grow">
-                            <input type="text" id="in-pts-lokasi" placeholder="Provinsi" required class="admin-input w-1/3">
-                            <button type="submit" class="bg-blue-600 text-white px-4 py-2 rounded h-fit hover:bg-blue-700 transition-colors">Tambah</button>
-                        </form>
-                        <div class="bg-white rounded shadow-sm text-sm p-3 border border-gray-100" id="admin-list-pts"></div>
-                    </div>
-
-                    <div id="dash-settings" class="admin-panel hidden animate-[fadeIn_0.3s_ease]">
-                        <h2 class="text-xl font-bold mb-4 text-gray-800">Pengaturan Umum</h2>
-                        
-                        <div class="bg-white p-4 rounded shadow-sm mb-4 border border-gray-100">
-                            <h3 class="font-bold text-sm mb-2 text-sounix-dark"><i class="fa-brands fa-whatsapp mr-2"></i>Nomor WhatsApp Bantuan</h3>
-                            <form onsubmit="app.updateSettings(event, 'wa')" class="text-sm flex gap-2">
-                                <input type="tel" id="in-bantuan-wa" placeholder="Contoh: 628123456789" required class="admin-input flex-grow">
-                                <button type="submit" class="bg-green-600 text-white px-4 py-2 rounded h-fit hover:bg-green-700 transition-colors">Simpan</button>
-                            </form>
-                        </div>
-                        
-                        <div class="bg-white p-4 rounded shadow-sm mb-4 border border-gray-100">
-                            <h3 class="font-bold text-sm mb-2 text-sounix-dark"><i class="fa-solid fa-image mr-2"></i>Gambar Kotak Informasi</h3>
-                            <p class="text-xs text-gray-500 mb-2">Tempelkan Link/URL gambar untuk mengganti gambar di slider Kotak 3.</p>
-                            <form onsubmit="app.updateSettings(event, 'banner')" class="text-sm flex gap-2">
-                                <input type="url" id="in-banner-url" placeholder="https://contoh.com/gambar.jpg" required class="admin-input flex-grow">
-                                <button type="submit" class="bg-blue-600 text-white px-4 py-2 rounded h-fit hover:bg-blue-700 transition-colors">Ubah Gambar</button>
-                            </form>
-                        </div>
-                    </div>
-
-                </div>
-            </div>
-        </div>
-
+        <!-- Footer -->
+        <footer class="bg-[#0284C7] text-sky-50 py-8 px-4 text-center text-xs border-t-4 border-[#581C47]">
+            <p class="font-display font-bold text-white text-lg">SOUNIX <span class="text-[#FACC15]">2027</span></p>
+            <p class="mt-1">© 2027 South Campus University Expo. All rights reserved.</p>
+        </footer>
     </main>
 
-    <footer class="mt-auto relative z-10 w-full glass-panel !rounded-none !rounded-t-3xl bg-opacity-70 text-white mt-10 p-6 md:p-8 text-sm" data-aos="fade-up" data-aos-duration="800">
-        <div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-6">
-            <div class="flex items-start">
-                <i class="fa-solid fa-location-dot text-3xl mr-4 text-sounix-gold animate-bounce"></i>
+    <!-- ==================== MODAL LOGIN & REGISTER (1 FORM MASUKAN) ==================== -->
+    <div id="auth-modal" class="fixed inset-0 z-[90] hidden items-center justify-center bg-sky-900/50 backdrop-blur-sm p-4">
+        <div class="bg-[#FEFCE8] rounded-[2rem] w-full max-w-md overflow-hidden border-4 border-[#581C47] shadow-[0_12px_0_#2E1025,0_25px_50px_rgba(0,0,0,0.35)]">
+            <!-- Header Modal -->
+            <div class="bg-gradient-to-r from-[#0284C7] to-[#38BDF8] text-white p-5 flex justify-between items-center border-b-4 border-[#581C47]">
                 <div>
-                    <h4 class="font-bold text-lg mb-1">Sekretariat</h4>
-                    <p class="font-light">SMA NEGERI 1 LAREH SAGO HALABAN<br>Jln Lintas Payakumbuh-Lintau Km 12</p>
+                    <h3 id="auth-modal-title" class="font-display font-bold text-2xl text-[#FEF08A] drop-shadow-[0_2px_0_#581C47]">Masuk SOUNIX 2027</h3>
+                    <p class="text-xs text-sky-50 font-semibold">Admin, Panitia & Peserta dalam satu pintu</p>
+                </div>
+                <button onclick="closeAuthModal()" class="w-9 h-9 rounded-full bg-white/25 hover:bg-white/40 border-2 border-[#581C47] text-white flex items-center justify-center transition">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <!-- Form Login -->
+            <form id="form-login" onsubmit="handleLogin(event)" class="p-6 space-y-4">
+                <div>
+                    <label class="block text-sm font-bold text-[#14532D] mb-1">Username / Email</label>
+                    <input type="text" id="login-username" required placeholder="Masukkan username atau email" class="w-full px-4 py-3 rounded-2xl bg-white border-2 border-[#581C47]/40 focus:border-[#0284C7] focus:ring-2 focus:ring-sky-200 outline-none font-medium">
+                </div>
+                <div>
+                    <label class="block text-sm font-bold text-[#14532D] mb-1">Password</label>
+                    <input type="password" id="login-password" required placeholder="Masukkan password" class="w-full px-4 py-3 rounded-2xl bg-white border-2 border-[#581C47]/40 focus:border-[#0284C7] focus:ring-2 focus:ring-sky-200 outline-none font-medium">
+                </div>
+                <button type="submit" class="w-full py-3.5 rounded-2xl btn-adv-green font-display font-bold text-lg uppercase tracking-wide">
+                    <i class="fa-solid fa-right-to-bracket mr-1.5"></i> Login Sekarang
+                </button>
+                <div class="text-center pt-2 text-sm text-[#581C47] font-medium">
+                    Peserta belum punya akun?
+                    <button type="button" onclick="switchAuthMode('register')" class="text-[#0284C7] font-bold hover:underline">Daftar di sini</button>
+                </div>
+            </form>
+
+            <!-- Form Register Peserta -->
+            <form id="form-register" onsubmit="handleRegisterPeserta(event)" class="p-6 space-y-4 hidden">
+                <div>
+                    <label class="block text-sm font-bold text-[#14532D] mb-1">Nama Lengkap</label>
+                    <input type="text" id="reg-nama" required placeholder="Contoh: Budi Santoso" class="w-full px-4 py-2.5 rounded-2xl bg-white border-2 border-[#581C47]/40 focus:border-[#0284C7] focus:ring-2 focus:ring-sky-200 outline-none font-medium">
+                </div>
+                <div>
+                    <label class="block text-sm font-bold text-[#14532D] mb-1">Kelas</label>
+                    <input type="text" id="reg-kelas" required placeholder="Contoh: XII IPA 1" class="w-full px-4 py-2.5 rounded-2xl bg-white border-2 border-[#581C47]/40 focus:border-[#0284C7] focus:ring-2 focus:ring-sky-200 outline-none font-medium">
+                </div>
+                <div>
+                    <label class="block text-sm font-bold text-[#14532D] mb-1">Email (Username Login)</label>
+                    <input type="email" id="reg-email" required placeholder="budi@email.com" class="w-full px-4 py-2.5 rounded-2xl bg-white border-2 border-[#581C47]/40 focus:border-[#0284C7] focus:ring-2 focus:ring-sky-200 outline-none font-medium">
+                </div>
+                <div>
+                    <label class="block text-sm font-bold text-[#14532D] mb-1">Buat Password</label>
+                    <input type="password" id="reg-password" required placeholder="Minimal 6 karakter" class="w-full px-4 py-2.5 rounded-2xl bg-white border-2 border-[#581C47]/40 focus:border-[#0284C7] focus:ring-2 focus:ring-sky-200 outline-none font-medium">
+                </div>
+                <button type="submit" class="w-full py-3.5 rounded-2xl btn-adv-gold font-display font-bold text-lg uppercase tracking-wide">
+                    <i class="fa-solid fa-user-plus mr-1.5"></i> Daftar Akun Peserta
+                </button>
+                <div class="text-center pt-1 text-sm text-[#581C47] font-medium">
+                    Sudah punya akun?
+                    <button type="button" onclick="switchAuthMode('login')" class="text-[#0284C7] font-bold hover:underline">Login di sini</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- ==================== DASHBOARD CONTAINER ==================== -->
+    <div id="section-dashboard" class="hidden min-h-screen dashboard-poster-bg relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 relative z-10">
+
+            <!-- Poster Header ala "SMAWA GOES TO" -->
+            <div class="text-center mb-8">
+                <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/15 backdrop-blur border border-white/30 text-[#FEFCE8] text-xs font-bold uppercase tracking-widest mb-3">
+                    <i class="fa-solid fa-location-dot text-orange-400"></i> South Campus University Expo
+                </div>
+                <h1 class="font-display font-bold text-4xl sm:text-5xl text-3d-cream uppercase leading-none">
+                    SOUNIX <span class="text-[#A3E635]">GOES TO</span> 2027
+                </h1>
+            </div>
+
+            <!-- Bar Info Akun (Model Kotak Label Krem Tengah) -->
+            <div class="bg-[#FEFCE8] rounded-[2rem] p-5 sm:p-6 shadow-2xl border-4 border-[#0F766E] flex flex-wrap items-center justify-between gap-4 mb-7 max-w-4xl mx-auto">
+                <div class="flex items-center gap-4">
+                    <div id="dash-avatar" class="w-14 h-14 rounded-2xl bg-[#0F766E] text-[#FEFCE8] flex items-center justify-center font-display font-bold text-2xl shadow-md border-2 border-[#A3E635]">
+                        A
+                    </div>
+                    <div>
+                        <h2 id="dash-user-name" class="font-display font-bold text-2xl text-[#0F766E]">Nama Pengguna</h2>
+                        <span id="dash-user-role" class="inline-block px-3 py-0.5 rounded-full text-xs font-bold bg-teal-100 text-[#0F766E] uppercase tracking-wider">Role</span>
+                    </div>
+                </div>
+                <div class="flex gap-2">
+                    <button onclick="showSection('home')" class="px-5 py-2.5 rounded-full bg-white hover:bg-teal-50 text-[#0F766E] border-2 border-[#0F766E]/30 font-bold text-sm transition">
+                        <i class="fa-solid fa-house mr-1"></i> Homepage
+                    </button>
+                    <button onclick="logout()" class="px-5 py-2.5 rounded-full bg-orange-500 hover:bg-orange-600 text-white font-bold text-sm shadow transition">
+                        <i class="fa-solid fa-right-from-bracket mr-1"></i> Logout
+                    </button>
                 </div>
             </div>
-            <div class="md:text-right">
-                <h4 class="font-bold text-lg mb-2">More Information:</h4>
-                <ul class="space-y-2 inline-block text-left md:text-right">
-                    <li><a href="#" class="hover:text-sounix-gold transition-colors"><i class="fa-brands fa-instagram w-6"></i> @sounix_selatan</a></li>
-                    <li><a href="mailto:sounix27@gmail.com" class="hover:text-sounix-gold transition-colors"><i class="fa-regular fa-envelope w-6"></i> sounix27@gmail.com</a></li>
-                </ul>
+
+            <!-- Tabs Navigasi Dashboard -->
+            <div id="dash-tabs" class="flex flex-wrap justify-center gap-2.5 mb-6"></div>
+
+            <!-- Isi Dashboard -->
+            <div id="dash-content" class="bg-[#FEFCE8]/95 backdrop-blur rounded-[2rem] p-6 sm:p-8 shadow-2xl border-4 border-white/80 min-h-[450px]">
+                <!-- Dynamic Content -->
+            </div>
+
+            <!-- Footer Bar Poster ala Referensi -->
+            <div class="mt-8 bg-[#042F2E]/80 backdrop-blur border border-white/30 rounded-2xl px-6 py-4 text-center text-[#FEFCE8] text-xs font-bold tracking-wider flex flex-wrap justify-center items-center gap-6">
+                <span><i class="fa-solid fa-calendar-days text-[#A3E635] mr-1.5"></i> 16 - 17 JANUARI 2027</span>
+                <span><i class="fa-solid fa-map-pin text-orange-400 mr-1.5"></i> Gedung Aula Utama South Campus Hall</span>
+                <span><i class="fa-solid fa-id-card text-[#A3E635] mr-1.5"></i> Portal Resmi SOUNIX 2027</span>
             </div>
         </div>
-        <div class="text-center mt-8 border-t border-white border-opacity-20 pt-4 font-light text-xs opacity-75 hover:opacity-100 transition-opacity">
-            &copy;Copyright by Ikatan Mahasiswa Alumni SMAN 1 Lareh Sago Halaban. All Right Reserved
-        </div>
-    </footer>
+    </div>
 
-    <script src="https://cdn.jsdelivr.net/npm/swiper@10/swiper-bundle.min.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
-    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <!-- Area Khusus Print Kartu 85x55 mm -->
+    <div id="print-area-wrapper" class="hidden">
+        <div id="print-area"></div>
+    </div>
 
-    <script type="module">
-        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
-        import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
-        import { getFirestore, doc, setDoc, onSnapshot, collection, query, getDocs, updateDoc, deleteDoc, getDoc } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
-
-        const appId = typeof __app_id !== 'undefined' ? __app_id : 'sounix-expo-2027';
-        const firebaseConfig = {
-          apiKey: "AIzaSyBS6PUaqnUBk3BcMFMBiE_EOUB61nEOOIg",
-          authDomain: "sounixdb.firebaseapp.com",
-          projectId: "sounixdb",
-          storageBucket: "sounixdb.firebasestorage.app",
-          messagingSenderId: "37203168164",
-          appId: "1:37203168164:web:6962aab8d38379e6ec4f31"
+    <!-- ==================== JAVASCRIPT APPLICATION LOGIC ==================== -->
+    <script>
+        // ==================== DATA STATE AWAL ====================
+        const appState = {
+            currentUser: null, // { role: 'admin'|'panitia'|'peserta', data: {...} }
+            currentTab: '',
+            homepageInfo: [
+                {
+                    id: 'ptn-info',
+                    category: 'Perguruan Tinggi di Indonesia',
+                    icon: 'fa-building-columns',
+                    color: 'bg-blue-600',
+                    title: '50+ Kampus PTN & PTS Terbaik',
+                    content: 'Kenali lebih dekat UI, ITB, UGM, ITS, Unpad, Undip, dan berbagai perguruan tinggi unggulan lainnya di Indonesia langsung bersama mahasiswa dan alumninya.'
+                },
+                {
+                    id: 'jalur-masuk',
+                    category: 'Jalur Masuk & Beasiswa',
+                    icon: 'fa-award',
+                    color: 'bg-amber-500',
+                    title: 'Panduan SNBP, SNBT & Beasiswa 2027',
+                    content: 'Informasi lengkap mengenai jalur seleksi masuk kuliah, syarat KIP-Kuliah, Beasiswa Unggulan, LPDP, hingga beasiswa swasta untuk calon mahasiswa baru.'
+                },
+                {
+                    id: 'tips-snbt',
+                    category: 'Tips & Trik SNBP/SNBT',
+                    icon: 'fa-lightbulb',
+                    color: 'bg-emerald-600',
+                    title: 'Strategi Lolos Kampus Impian',
+                    content: 'Pelajari cara menyusun strategi pemilihan jurusan, analisis nilai rapor SNBP, manajemen waktu saat UTBK-SNBT, serta latihan soal terarah.'
+                },
+                {
+                    id: 'alumni',
+                    category: 'Persebaran Alumni',
+                    icon: 'fa-map-location-dot',
+                    color: 'bg-purple-600',
+                    title: 'Jejak Alumni di Seluruh Nusantara',
+                    content: 'Lihat sebaran alumni yang berhasil diterima di berbagai jurusan favorit dan dapatkan inspirasi langsung dari pengalaman perjuangan mereka.'
+                },
+                {
+                    id: 'info-expo',
+                    category: 'Info Expo SOUNIX 2027',
+                    icon: 'fa-calendar-star',
+                    color: 'bg-[#0047AB]',
+                    title: 'Jadwal & Lokasi SOUNIX 2027',
+                    content: 'Catat tanggalnya! 16 - 17 Januari 2027 di Gedung Aula Utama South Campus Hall. Daftar sekarang untuk mendapatkan Kartu Expo ber-Barcode (85x55 mm).'
+                }
+            ],
+            panitiaList: [
+                {
+                    id: 'PAN-001',
+                    username: 'panitia1',
+                    password: '123456',
+                    nama: 'Rizky Pratama',
+                    nim: '2308107010012',
+                    jabatan: 'Koordinator Acara',
+                    foto: 'https://placehold.co/150x180/0047AB/FFFFFF?text=FOTO',
+                    waktuPresensi: '2027-01-01 07:45:10',
+                    hadir: true
+                },
+                {
+                    id: 'PAN-002',
+                    username: 'panitia2',
+                    password: '123456',
+                    nama: 'Siti Aisyah',
+                    nim: '2308107010045',
+                    jabatan: 'Divisi Humas & Registrasi',
+                    foto: 'https://placehold.co/150x180/F59E0B/002D72?text=FOTO',
+                    waktuPresensi: '-',
+                    hadir: false
+                }
+            ],
+            pesertaList: [
+                {
+                    id: 'PST-001',
+                    nama: 'Ahmad Fauzi',
+                    kelas: 'XII IPA 2',
+                    email: 'ahmad@siswa.sch.id',
+                    password: '123456',
+                    expoRegistered: true,
+                    barcode: 'SNX2027-1001',
+                    validated: false,
+                    foto: 'https://placehold.co/150x180/FFC107/0047AB?text=PESERTA'
+                }
+            ],
+            utbkQuestions: [
+                {
+                    q: 'Jika 2x + 5 = 17, maka berapakah nilai dari 3x - 4?',
+                    options: ['10', '14', '16', '18'],
+                    answer: 1
+                },
+                {
+                    q: 'Sinonim dari kata "ABOLISI" adalah...',
+                    options: ['Penghapusan', 'Penambahan', 'Penggabungan', 'Pemisahan'],
+                    answer: 0
+                },
+                {
+                    q: 'Semua siswa kelas XII mengikuti Tryout. Budi adalah siswa kelas XII. Kesimpulan yang tepat adalah...',
+                    options: ['Budi tidak ikut Tryout', 'Budi mengikuti Tryout', 'Sebagian siswa ikut', 'Tidak dapat disimpulkan'],
+                    answer: 1
+                }
+            ]
         };
-        
-        // --- Core Application Logic ---
-        window.app = {
-            currentView: 'home',
-            db: null,
-            auth: null,
-            
-            // Local state caching
-            data: {
-                ptn: [],
-                snbp: [],
-                beasiswa: [],
-                alumni: [],
-                berita: [],
-                pts: [],
-                pendaftar: [],
-                settings: { 
-                    wa: '6283846905690',
-                    bannerUrl: 'https://placehold.co/800x600/1e88e5/ffffff?text=Informasi+Terbaru+Sounix'
-                }
-            },
-            
-            init: async () => {
-                AOS.init({ once: true, offset: 50, duration: 600, easing: 'ease-out-cubic' });
 
-                new Swiper(".mySwiper", { 
-                    slidesPerView: 3, 
-                    spaceBetween: 15, 
-                    autoplay: { delay: 4000, disableOnInteraction: false }, 
-                    loop: true,
-                    pagination: { el: ".swiper-pagination", clickable: true },
-                    breakpoints: { 320: { slidesPerView: 1 }, 640: { slidesPerView: 2 }, 1024: { slidesPerView: 3 } } 
-                });
+        // ==================== UTILITIES ====================
+        function showToast(message, type = 'success') {
+            const container = document.getElementById('toast-container');
+            const colors = {
+                success: 'bg-emerald-600 text-white',
+                error: 'bg-red-600 text-white',
+                info: 'bg-[#0047AB] text-white'
+            };
+            const toast = document.createElement('div');
+            toast.className = `px-5 py-3 rounded-xl shadow-xl font-semibold text-sm flex items-center gap-2 transition transform translate-y-2 ${colors[type] || colors.info}`;
+            toast.innerHTML = `<i class="fa-solid ${type === 'error' ? 'fa-circle-exclamation' : 'fa-circle-check'}"></i> ${message}`;
+            container.appendChild(toast);
+            setTimeout(() => {
+                toast.remove();
+            }, 3500);
+        }
 
-                document.getElementById('hamburger-btn').addEventListener('click', app.toggleMenu);
-                document.getElementById('close-menu-btn').addEventListener('click', app.toggleMenu);
-                
-                window.addEventListener('scroll', () => {
-                    const nav = document.getElementById('navbar');
-                    if (window.scrollY > 20) {
-                        nav.classList.add('bg-sounix-dark', 'shadow-lg');
-                        nav.classList.remove('bg-transparent');
-                    } else {
-                        nav.classList.add('bg-transparent');
-                        nav.classList.remove('bg-sounix-dark', 'shadow-lg');
-                    }
-                });
+        function showSection(section) {
+            document.getElementById('section-home').classList.toggle('hidden', section !== 'home');
+            document.getElementById('section-dashboard').classList.toggle('hidden', section !== 'dashboard');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
 
-                document.getElementById('search-ptn').addEventListener('input', (e) => app.renderPTN(e.target.value));
-                document.getElementById('search-alumni').addEventListener('input', (e) => app.renderAlumni(e.target.value));
+        // Render Homepage Dynamic Content (Kartu Grid Gaya Petualangan)
+        function renderHomepageInfo() {
+            const container = document.getElementById('homepage-dynamic-content');
+            container.innerHTML = appState.homepageInfo.map((item, idx) => `
+                <div id="${item.id}" class="bg-[#FEFCE8] rounded-3xl p-6 border-4 border-[#581C47] shadow-xl flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-start justify-between gap-3 mb-4">
+                            <div class="w-12 h-12 rounded-2xl ${idx % 2 === 0 ? 'bg-gradient-to-b from-[#38BDF8] to-[#0284C7]' : 'bg-gradient-to-b from-[#A3E635] to-[#16A34A]'} text-white border-2 border-[#581C47] flex items-center justify-center text-xl shadow-md shrink-0">
+                                <i class="fa-solid ${item.icon}"></i>
+                            </div>
+                            <span class="px-3 py-1 rounded-full text-[10px] font-bold uppercase tracking-wide ${idx % 2 === 0 ? 'bg-[#FEF08A] text-[#581C47]' : 'bg-sky-100 text-[#0284C7]'} border border-[#581C47]/20">
+                                ${item.category.split(' ')[0]}
+                            </span>
+                        </div>
 
-                if (firebaseConfig) {
-                    await app.initFirebase();
-                } else {
-                    app.showToast('Info', 'Running in local mode. Changes will not be saved permanently.', 'info');
-                    app.seedInitialData();
-                    app.renderAll();
-                }
-            },
+                        <h3 class="font-display font-bold text-xl text-[#14532D] leading-snug mb-2">${item.title}</h3>
+                        <p class="text-slate-600 text-sm leading-relaxed mb-5">${item.content}</p>
+                    </div>
 
-            initFirebase: async () => {
-                const firebaseApp = initializeApp(firebaseConfig);
-                app.db = getFirestore(firebaseApp);
-                app.auth = getAuth(firebaseApp);
+                    <div class="pt-4 border-t-2 border-slate-200/70 flex items-center justify-between gap-2">
+                        <span class="text-[11px] font-bold text-[#581C47]">SOUNIX 2027</span>
+                        <button onclick="openAuthModal('login')" class="px-4 py-2 rounded-xl btn-adv-gold font-display font-bold text-xs uppercase">
+                            Akses Detail <i class="fa-solid fa-arrow-right ml-1"></i>
+                        </button>
+                    </div>
+                </div>
+            `).join('');
+        }
 
-                try {
-                    if (typeof __initial_auth_token !== 'undefined') {
-                        await signInWithCustomToken(app.auth, __initial_auth_token);
-                    } else {
-                        await signInAnonymously(app.auth);
-                    }
-                    console.log("Firebase authenticated successfully");
-                    app.setupRealtimeListeners();
-                } catch (error) {
-                    console.error("Firebase auth failed:", error);
-                    app.showToast('Error', 'Gagal terhubung ke database', 'error');
-                }
-            },
-
-            setupRealtimeListeners: () => {
-                if (!app.auth.currentUser) return;
-
-                const collections = ['ptn', 'snbp', 'beasiswa', 'alumni', 'berita', 'pts', 'pendaftar'];
-                
-                collections.forEach(colName => {
-                    const colRef = collection(app.db, 'artifacts', appId, 'public', 'data', colName);
-                    onSnapshot(query(colRef), (snapshot) => {
-                        app.data[colName] = [];
-                        snapshot.forEach((doc) => {
-                            app.data[colName].push({ id: doc.id, ...doc.data() });
-                        });
-                        app.renderAll();
-                    }, (error) => {
-                        console.error(`Error fetching ${colName}:`, error);
-                    });
-                });
-
-                const settingsRef = doc(app.db, 'artifacts', appId, 'public', 'data', 'settings', 'general');
-                onSnapshot(settingsRef, (docSnap) => {
-                    if (docSnap.exists()) {
-                        app.data.settings = docSnap.data();
-                        app.updatePublicSettings();
-                    } else {
-                         setDoc(settingsRef, app.data.settings);
-                    }
-                }, (error) => {
-                     console.error("Error fetching settings:", error);
-                });
-            },
-
-            seedInitialData: () => {
-                app.data.ptn = [
-                    { id: '1', nama: 'Universitas Andalas', lokasi: 'Sumatera Barat', logo: 'fa-building' },
-                    { id: '2', nama: 'Universitas Indonesia', lokasi: 'Jawa Barat', logo: 'fa-building' }
-                ];
-                app.data.snbp = [
-                    { id: '1', info: 'Pendaftaran SNBP 2027 Resmi Dibuka', tgl: '14 Feb 2027' },
-                    { id: '2', info: 'Pengumuman Kuota Sekolah', tgl: '28 Des 2026' }
-                ];
-                app.data.beasiswa = [
-                    { id: '1', nama: 'KIP Kuliah 2027', penyelenggara: 'Kemdikbudristek', status: 'Masih Dibuka', deadline: '30 Okt 2027' }
-                ];
-                app.data.alumni = [
-                    { id: '1', nama: 'Asep Hidayat', univ: 'ITB', jurusan: 'Teknik Informatika' }
-                ];
-                app.data.berita = [
-                    { id: '1', judul: 'Persiapan Expo Sounix 2027', isi: 'Panitia mulai merapatkan barisan untuk acara spektakuler tahun ini.', tgl: 'HARI INI' }
-                ];
-                app.data.pts = [
-                    { id: '1', nama: 'Telkom University', lokasi: 'Jawa Barat' }
-                ];
-            },
-
-            navigate: (viewId) => {
-                document.querySelectorAll('.view').forEach(el => el.classList.remove('active'));
-                window.scrollTo({ top: 0, behavior: 'auto' });
-                document.getElementById('view-' + viewId).classList.add('active');
-                app.currentView = viewId;
-                setTimeout(() => { AOS.refresh(); }, 100);
-            },
-
-            toggleMenu: () => {
-                const menu = document.getElementById('mobile-menu');
-                if (menu.classList.contains('hidden')) {
-                    menu.classList.remove('hidden');
-                    requestAnimationFrame(() => { menu.classList.remove('opacity-0', 'scale-95'); menu.classList.add('opacity-100', 'scale-100'); });
-                } else {
-                    menu.classList.remove('opacity-100', 'scale-100'); menu.classList.add('opacity-0', 'scale-95');
-                    setTimeout(() => menu.classList.add('hidden'), 300);
-                }
-            },
-
-            showToast: (title, text, icon = 'info') => {
-                Swal.fire({ toast: true, position: 'top-end', icon: icon, title: title, text: text, showConfirmButton: false, timer: 2000 });
-            },
-
-            updatePublicSettings: () => {
-                const link = `https://wa.me/${app.data.settings.wa}?text=Halo%20Admin%20SOUNIX%202027,%20saya%20butuh%20bantuan.`;
-                document.getElementById('menu-bantuan').href = link;
-                document.getElementById('grid-bantuan').href = link;
-                if(document.getElementById('in-bantuan-wa')) document.getElementById('in-bantuan-wa').value = app.data.settings.wa;
-
-                document.getElementById('public-info-banner').src = app.data.settings.bannerUrl;
-                if(document.getElementById('in-banner-url')) document.getElementById('in-banner-url').value = app.data.settings.bannerUrl;
-            },
-
-            renderAll: () => {
-                app.renderPTN();
-                app.renderBeasiswa();
-                app.renderAlumni();
-                app.renderAdminAll();
-            },
-
-            showList: (type, title) => {
-                document.getElementById('dynamic-title').innerText = title;
-                const container = document.getElementById('dynamic-content-container');
-                container.innerHTML = '';
-                
-                let dataList = app.data[type] || [];
-                if(dataList.length === 0) { 
-                    container.innerHTML = '<p class="text-gray-500 italic text-center p-4">Belum ada informasi.</p>'; 
-                }
-                else {
-                    dataList.forEach((item, index) => {
-                        let delay = index * 50;
-                        if(type === 'snbp') container.innerHTML += `<div data-aos="fade-up" data-aos-delay="${delay}" class="p-4 border border-gray-100 rounded-lg bg-white shadow-sm hover:shadow-md transition-shadow"><p class="font-bold text-gray-800">${item.info}</p><p class="text-xs text-blue-600 mt-1"><i class="fa-regular fa-calendar-check mr-1"></i>${item.tgl}</p></div>`;
-                        if(type === 'berita') container.innerHTML += `<div data-aos="fade-up" data-aos-delay="${delay}" class="p-5 border border-gray-100 rounded-lg bg-white shadow-sm hover:shadow-md transition-shadow"><h3 class="font-bold text-lg text-gray-800">${item.judul}</h3><p class="text-xs text-gray-400 mb-3"><i class="fa-regular fa-clock mr-1"></i>${item.tgl}</p><p class="text-sm text-gray-600 leading-relaxed">${item.isi}</p></div>`;
-                        if(type === 'pts') container.innerHTML += `<div data-aos="fade-up" data-aos-delay="${delay}" class="p-4 border border-gray-100 rounded-lg bg-white shadow-sm hover:shadow-md transition-shadow flex items-center"><div class="w-10 h-10 bg-yellow-100 text-yellow-600 rounded-full flex justify-center items-center mr-4"><i class="fa-solid fa-building"></i></div><div><p class="font-bold text-gray-800">${item.nama}</p><p class="text-xs text-gray-500">${item.lokasi}</p></div></div>`;
-                    });
-                }
-                app.navigate('dynamic-list');
-            },
-
-            renderPTN: (filter = '') => {
-                const container = document.getElementById('list-ptn'); 
-                if(!container) return;
-                container.innerHTML = '';
-                const filtered = app.data.ptn.filter(p => p.nama.toLowerCase().includes(filter.toLowerCase()));
-                filtered.forEach((p, index) => {
-                    let delay = (index < 10) ? index * 50 : 0;
-                    container.innerHTML += `<div data-aos="fade-up" data-aos-delay="${delay}" class="flex items-center p-3 border border-gray-100 rounded-lg bg-white shadow-sm hover:shadow-md hover:border-blue-200 transition-all cursor-default"><div class="w-10 h-10 bg-blue-50 text-blue-500 rounded-full flex items-center justify-center mr-4"><i class="fa-solid ${p.logo || 'fa-building'}"></i></div><div><h4 class="font-bold text-gray-800 text-sm">${p.nama}</h4><p class="text-[10px] text-gray-500"><i class="fa-solid fa-map-pin mr-1"></i>${p.lokasi}</p></div></div>`;
-                });
-            },
-            
-            renderBeasiswa: () => {
-                const container = document.getElementById('list-beasiswa'); 
-                if(!container) return;
-                container.innerHTML = '';
-                app.data.beasiswa.forEach((b, index) => {
-                    let delay = index * 100;
-                    let color = b.status.includes('Masih') ? 'bg-green-100 text-green-700 border-green-200' : 'bg-red-100 text-red-700 border-red-200';
-                    container.innerHTML += `<div data-aos="fade-up" data-aos-delay="${delay}" class="border border-gray-100 rounded-lg p-5 bg-white shadow-sm hover:shadow-md transition-shadow"><h4 class="font-bold text-gray-800 text-lg mb-1">${b.nama} <span class="text-[10px] px-2 py-1 rounded border ${color} float-right shadow-sm">${b.status}</span></h4><p class="text-sm text-gray-600 mt-3"><i class="fa-solid fa-building-user mr-2 text-gray-400"></i>${b.penyelenggara}</p><p class="text-xs text-red-500 mt-1"><i class="fa-regular fa-clock mr-1"></i>Deadline: ${b.deadline}</p></div>`;
-                });
-            },
-
-            renderAlumni: (filter = '') => {
-                const container = document.getElementById('list-alumni');
-                if(!container) return;
-                container.innerHTML = '';
-                const filtered = app.data.alumni.filter(a => a.nama.toLowerCase().includes(filter.toLowerCase()) || a.univ.toLowerCase().includes(filter.toLowerCase()));
-                filtered.forEach(a => {
-                    container.innerHTML += `<tr class="hover:bg-gray-50 transition-colors"><td class="py-3 px-4">${a.nama}</td><td class="py-3 px-4">${a.univ}</td><td class="py-3 px-4">${a.jurusan}</td></tr>`;
-                });
-            },
-
-            submitRegistration: async (e) => {
-                e.preventDefault();
-                const btn = e.target.querySelector('button[type="submit"]');
-                const originalText = btn.innerHTML;
-                btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin mr-2"></i> Mendaftar...';
-                btn.disabled = true;
-
-                const name = document.getElementById('reg-name').value;
-                const cls = document.getElementById('reg-class').value;
-                const wa = document.getElementById('reg-wa').value;
-                const target = document.getElementById('reg-target').value;
-                
-                const newIdStr = 'SNX-27-' + String(app.data.pendaftar.length + 1).padStart(3, '0');
-
-                const newRegistrant = {
-                    nama: name, kelas: cls, wa: wa, target: target, id_tiket: newIdStr, tgl_daftar: new Date().toISOString()
-                };
-
-                try {
-                    if (app.db && app.auth?.currentUser) {
-                        const docRef = doc(collection(app.db, 'artifacts', appId, 'public', 'data', 'pendaftar'));
-                        await setDoc(docRef, newRegistrant);
-                    } else {
-                        newRegistrant.id = Date.now().toString();
-                        app.data.pendaftar.push(newRegistrant);
-                    }
-
-                    document.getElementById('ticket-name').innerText = name;
-                    document.getElementById('ticket-class').innerText = cls;
-                    document.getElementById('ticket-id').innerText = newIdStr;
-                    document.getElementById('ticket-target').innerText = target;
-
-                    app.showToast('Berhasil', 'Pendaftaran sukses! Silakan unduh e-ticket.', 'success');
-                    document.getElementById('form-register').reset();
-                    app.navigate('ticket');
-                } catch (error) {
-                    console.error("Registration error:", error);
-                    app.showToast('Gagal', 'Terjadi kesalahan saat mendaftar.', 'error');
-                } finally {
-                    btn.innerHTML = originalText;
-                    btn.disabled = false;
-                }
-            },
-
-            downloadTicket: () => {
-                const el = document.getElementById('ticket-canvas');
-                html2canvas(el, { scale: 2, useCORS: true }).then(canvas => {
-                    const imgData = canvas.toDataURL('image/png');
-                    const pdf = new jspdf.jsPDF('l', 'px', [canvas.width, canvas.height]);
-                    pdf.addImage(imgData, 'PNG', 0, 0, canvas.width, canvas.height);
-                    pdf.save(`Ticket_SOUNIX2027_${document.getElementById('ticket-id').innerText}.pdf`);
-                });
-            },
-
-            adminLogin: (e) => {
-                e.preventDefault();
-                const u = document.getElementById('admin-username').value;
-                const p = document.getElementById('admin-password').value;
-                if (u === 'farid' && p === 'faridsouca') {
-                    app.showToast('Berhasil Login', 'Selamat datang di Dashboard', 'success');
-                    app.navigate('admin-dashboard');
-                    app.showAdminMenu('dash-stats');
-                    app.renderAdminAll();
-                } else {
-                    app.showToast('Akses Ditolak', 'Username atau Password salah!', 'error');
-                }
-            },
-
-            adminLogout: () => {
-                Swal.fire({
-                    title: 'Keluar?', text: "Anda akan keluar dari Dashboard Admin", icon: 'warning', showCancelButton: true, confirmButtonColor: '#0d47a1', cancelButtonColor: '#d33', confirmButtonText: 'Ya, Keluar'
-                }).then((result) => {
-                    if (result.isConfirmed) {
-                        app.navigate('home');
-                        app.showToast('Berhasil Logout', 'Sesi anda telah berakhir', 'info');
-                    }
-                });
-            },
-
-            showAdminMenu: (menuId) => {
-                document.querySelectorAll('.admin-panel').forEach(el => { el.classList.remove('block'); el.classList.add('hidden'); });
-                document.getElementById(menuId).classList.remove('hidden'); document.getElementById(menuId).classList.add('block');
-                
-                document.querySelectorAll('.admin-menu-btn').forEach(btn => btn.classList.remove('bg-blue-800'));
-                event.currentTarget.classList.add('bg-blue-800');
-            },
-
-            addData: async (e, type) => {
-                e.preventDefault();
-                let newData = {};
-                let targetCollection = type;
-
-                if (type === 'ptn') {
-                    newData = { nama: document.getElementById('in-ptn-nama').value, lokasi: document.getElementById('in-ptn-lokasi').value, logo: 'fa-building' };
-                } else if (type === 'snbp') {
-                    newData = { info: document.getElementById('in-snbp-info').value, tgl: document.getElementById('in-snbp-tgl').value };
-                } else if (type === 'beasiswa') {
-                    newData = { nama: document.getElementById('in-bea-nama').value, penyelenggara: document.getElementById('in-bea-penyelenggara').value, status: document.getElementById('in-bea-status').value, deadline: document.getElementById('in-bea-dl').value };
-                } else if (type === 'alumni') {
-                    newData = { nama: document.getElementById('in-alu-nama').value, univ: document.getElementById('in-alu-univ').value, jurusan: document.getElementById('in-alu-jurusan').value };
-                } else if (type === 'berita') {
-                    const today = new Date().toLocaleDateString('id-ID', {day: 'numeric', month: 'short', year: 'numeric'});
-                    newData = { judul: document.getElementById('in-ber-judul').value, isi: document.getElementById('in-ber-isi').value, tgl: today };
-                } else if (type === 'pts') {
-                    newData = { nama: document.getElementById('in-pts-nama').value, lokasi: document.getElementById('in-pts-lokasi').value };
-                }
-
-                try {
-                    if (app.db && app.auth?.currentUser) {
-                        const docRef = doc(collection(app.db, 'artifacts', appId, 'public', 'data', targetCollection));
-                        await setDoc(docRef, newData);
-                        app.showToast('Sukses', 'Data berhasil ditambahkan ke database', 'success');
-                    } else {
-                        newData.id = Date.now().toString();
-                        app.data[type].push(newData);
-                        app.showToast('Sukses', 'Data ditambahkan (Lokal)', 'success');
-                        app.renderAdminAll();
-                    }
-                    e.target.reset();
-                } catch (error) {
-                    console.error("Error adding data:", error);
-                    app.showToast('Error', 'Gagal menambahkan data', 'error');
-                }
-            },
-
-            deleteData: async (type, id) => {
-                Swal.fire({
-                    title: 'Hapus Data?', text: "Data tidak dapat dikembalikan!", icon: 'warning', showCancelButton: true, confirmButtonColor: '#d33', cancelButtonColor: '#3085d6', confirmButtonText: 'Ya, Hapus'
-                }).then(async (result) => {
-                    if (result.isConfirmed) {
-                        try {
-                            if (app.db && app.auth?.currentUser && id.toString().length > 5) {
-                                const docRef = doc(app.db, 'artifacts', appId, 'public', 'data', type, id);
-                                await deleteDoc(docRef);
-                            } else {
-                                app.data[type] = app.data[type].filter(item => item.id !== id);
-                                app.renderAdminAll();
-                            }
-                            app.showToast('Terhapus', 'Data berhasil dihapus.', 'success');
-                        } catch (error) {
-                            console.error("Error deleting data:", error);
-                            app.showToast('Error', 'Gagal menghapus data', 'error');
-                        }
-                    }
-                });
-            },
-
-            updateSettings: async (e, type) => {
-                e.preventDefault();
-                let updates = {};
-                
-                if (type === 'wa') {
-                    updates.wa = document.getElementById('in-bantuan-wa').value;
-                    app.data.settings.wa = updates.wa;
-                } else if (type === 'banner') {
-                    updates.bannerUrl = document.getElementById('in-banner-url').value;
-                    app.data.settings.bannerUrl = updates.bannerUrl;
-                }
-
-                try {
-                    if (app.db && app.auth?.currentUser) {
-                        const settingsRef = doc(app.db, 'artifacts', appId, 'public', 'data', 'settings', 'general');
-                        await updateDoc(settingsRef, updates);
-                    }
-                    app.showToast('Tersimpan', 'Pengaturan berhasil diperbarui.', 'success');
-                    app.updatePublicSettings();
-                } catch (error) {
-                    console.error("Error updating settings:", error);
-                    app.showToast('Error', 'Gagal menyimpan pengaturan', 'error');
-                }
-            },
-
-            renderAdminAll: () => {
-                if(document.getElementById('stat-pendaftar')) document.getElementById('stat-pendaftar').innerText = app.data.pendaftar.length;
-                if(document.getElementById('stat-alumni')) document.getElementById('stat-alumni').innerText = app.data.alumni.length;
-
-                const tPendaftar = document.getElementById('admin-table-pendaftar');
-                if(tPendaftar) {
-                    tPendaftar.innerHTML = '';
-                    app.data.pendaftar.forEach(p => {
-                        tPendaftar.innerHTML += `<tr class="hover:bg-gray-50"><td class="p-3 border-t font-mono text-xs">${p.id_tiket}</td><td class="p-3 border-t">${p.nama}</td><td class="p-3 border-t">${p.kelas}</td><td class="p-3 border-t">${p.target}</td></tr>`;
-                    });
-                }
-
-                app.renderAdminList('ptn', (i) => `<div class="flex justify-between items-center p-3 border-b border-gray-100 hover:bg-gray-50"><div><span class="font-bold">${i.nama}</span> <span class="text-xs text-gray-500">(${i.lokasi})</span></div><button onclick="app.deleteData('ptn', '${i.id}')" class="text-red-500 hover:text-red-700 p-1"><i class="fa-solid fa-trash"></i></button></div>`);
-                app.renderAdminList('snbp', (i) => `<div class="flex justify-between items-center p-3 border-b border-gray-100 hover:bg-gray-50"><div><span class="font-bold">${i.info}</span> <span class="text-xs text-gray-500">(${i.tgl})</span></div><button onclick="app.deleteData('snbp', '${i.id}')" class="text-red-500 hover:text-red-700 p-1"><i class="fa-solid fa-trash"></i></button></div>`);
-                app.renderAdminList('beasiswa', (i) => `<div class="flex justify-between items-center p-3 border-b border-gray-100 hover:bg-gray-50"><div><span class="font-bold">${i.nama}</span> <span class="text-xs bg-gray-200 px-1 rounded ml-1">${i.status}</span></div><button onclick="app.deleteData('beasiswa', '${i.id}')" class="text-red-500 hover:text-red-700 p-1"><i class="fa-solid fa-trash"></i></button></div>`);
-                app.renderAdminList('alumni', (i) => `<div class="flex justify-between items-center p-3 border-b border-gray-100 hover:bg-gray-50"><div><span class="font-bold">${i.nama}</span> - <span class="text-sm">${i.univ}</span> <span class="text-xs text-gray-500">(${i.jurusan})</span></div><button onclick="app.deleteData('alumni', '${i.id}')" class="text-red-500 hover:text-red-700 p-1"><i class="fa-solid fa-trash"></i></button></div>`);
-                app.renderAdminList('berita', (i) => `<div class="flex justify-between items-center p-3 border-b border-gray-100 hover:bg-gray-50"><div><span class="font-bold">${i.judul}</span> <span class="text-xs text-gray-500 ml-2">${i.tgl}</span></div><button onclick="app.deleteData('berita', '${i.id}')" class="text-red-500 hover:text-red-700 p-1"><i class="fa-solid fa-trash"></i></button></div>`);
-                app.renderAdminList('pts', (i) => `<div class="flex justify-between items-center p-3 border-b border-gray-100 hover:bg-gray-50"><div><span class="font-bold">${i.nama}</span> <span class="text-xs text-gray-500">(${i.lokasi})</span></div><button onclick="app.deleteData('pts', '${i.id}')" class="text-red-500 hover:text-red-700 p-1"><i class="fa-solid fa-trash"></i></button></div>`);
-            },
-
-            renderAdminList: (type, templateFn) => {
-                const container = document.getElementById(`admin-list-${type}`);
-                if (!container) return;
-                
-                let html = '';
-                if(app.data[type].length === 0) { html = '<p class="text-gray-500 italic p-3">Belum ada data.</p>'; }
-                else { app.data[type].forEach(item => { html += templateFn(item); }); }
-                container.innerHTML = html;
-            },
-
-            exportToExcel: () => {
-                if(app.data.pendaftar.length === 0) return app.showToast('Gagal', 'Tidak ada data untuk diunduh', 'warning');
-                
-                let csvContent = "data:text/csv;charset=utf-8,ID Tiket,Nama Lengkap,Kelas,Target Kampus\n";
-                app.data.pendaftar.forEach(row => {
-                    csvContent += `"${row.id_tiket}","${row.nama}","${row.kelas}","${row.target}"\n`;
-                });
-                
-                const encodedUri = encodeURI(csvContent);
-                const link = document.createElement("a");
-                link.setAttribute("href", encodedUri);
-                link.setAttribute("download", "Data_Pendaftar_Sounix.csv");
-                document.body.appendChild(link);
-                link.click();
-                document.body.removeChild(link);
+        // ==================== AUTHENTICATION LOGIC ====================
+        function handleHamburgerClick() {
+            if (appState.currentUser) {
+                showSection('dashboard');
+            } else {
+                openAuthModal('login');
             }
+        }
+
+        function openAuthModal(mode = 'login') {
+            document.getElementById('auth-modal').classList.remove('hidden');
+            document.getElementById('auth-modal').classList.add('flex');
+            switchAuthMode(mode);
+        }
+
+        function closeAuthModal() {
+            document.getElementById('auth-modal').classList.add('hidden');
+            document.getElementById('auth-modal').classList.remove('flex');
+        }
+
+        function switchAuthMode(mode) {
+            const isLogin = mode === 'login';
+            document.getElementById('form-login').classList.toggle('hidden', !isLogin);
+            document.getElementById('form-register').classList.toggle('hidden', isLogin);
+            document.getElementById('auth-modal-title').textContent = isLogin ? 'Masuk SOUNIX 2027' : 'Daftar Akun Peserta';
+        }
+
+        function handleLogin(e) {
+            e.preventDefault();
+            const u = document.getElementById('login-username').value.trim();
+            const p = document.getElementById('login-password').value.trim();
+
+            // 1. Cek Admin (farid / faridganteng)
+            if (u === 'farid' && p === 'faridganteng') {
+                appState.currentUser = {
+                    role: 'admin',
+                    data: { nama: 'Farid (Administrator)' }
+                };
+                finishLogin('Berhasil login sebagai Admin!');
+                return;
+            }
+
+            // 2. Cek Panitia
+            const panitia = appState.panitiaList.find(x => x.username === u && x.password === p);
+            if (panitia) {
+                appState.currentUser = { role: 'panitia', data: panitia };
+                finishLogin(`Selamat datang, Panitia ${panitia.nama}!`);
+                return;
+            }
+
+            // 3. Cek Peserta (Login pakai Email & Password)
+            const peserta = appState.pesertaList.find(x => x.email === u && x.password === p);
+            if (peserta) {
+                appState.currentUser = { role: 'peserta', data: peserta };
+                finishLogin(`Selamat datang, ${peserta.nama}!`);
+                return;
+            }
+
+            showToast('Username/Email atau Password salah!', 'error');
+        }
+
+        function handleRegisterPeserta(e) {
+            e.preventDefault();
+            const nama = document.getElementById('reg-nama').value.trim();
+            const kelas = document.getElementById('reg-kelas').value.trim();
+            const email = document.getElementById('reg-email').value.trim();
+            const password = document.getElementById('reg-password').value.trim();
+
+            if (appState.pesertaList.some(x => x.email === email)) {
+                showToast('Email sudah terdaftar!', 'error');
+                return;
+            }
+
+            const newPeserta = {
+                id: 'PST-' + String(appState.pesertaList.length + 1).padStart(3, '0'),
+                nama,
+                kelas,
+                email,
+                password,
+                expoRegistered: false,
+                barcode: 'SNX2027-' + Math.floor(1000 + Math.random() * 9000),
+                validated: false,
+                foto: 'https://placehold.co/150x180/FFC107/0047AB?text=PESERTA'
+            };
+
+            appState.pesertaList.push(newPeserta);
+            showToast('Registrasi berhasil! Silakan login dengan email & password Anda.');
+            switchAuthMode('login');
+            document.getElementById('login-username').value = email;
+            document.getElementById('login-password').value = '';
+        }
+
+        function finishLogin(msg) {
+            closeAuthModal();
+            showToast(msg);
+            document.getElementById('nav-user-label').textContent = 'Dashboard';
+            initDashboard();
+            showSection('dashboard');
+        }
+
+        function logout() {
+            appState.currentUser = null;
+            document.getElementById('nav-user-label').textContent = 'Menu';
+            showToast('Anda telah logout.', 'info');
+            showSection('home');
+        }
+
+        // ==================== DASHBOARD ROUTER ====================
+        function initDashboard() {
+            const { role, data } = appState.currentUser;
+            document.getElementById('dash-user-name').textContent = data.nama;
+            document.getElementById('dash-user-role').textContent = role.toUpperCase();
+            document.getElementById('dash-avatar').textContent = data.nama.charAt(0).toUpperCase();
+
+            let tabs = [];
+            if (role === 'admin') {
+                tabs = [
+                    { id: 'admin-peserta', label: 'Data Peserta', icon: 'fa-users' },
+                    { id: 'admin-panitia', label: 'Data Panitia & PDF', icon: 'fa-user-tie' },
+                    { id: 'admin-info', label: 'Kelola Informasi Homepage', icon: 'fa-pen-to-square' }
+                ];
+            } else if (role === 'panitia') {
+                tabs = [
+                    { id: 'pan-profil', label: 'Profil Panitia', icon: 'fa-user' },
+                    { id: 'pan-idcard', label: 'ID Card (85x55 mm)', icon: 'fa-id-card' },
+                    { id: 'pan-presensi', label: 'Presensi', icon: 'fa-clipboard-check' },
+                    { id: 'pan-scan', label: 'Scan Barcode', icon: 'fa-barcode' }
+                ];
+            } else {
+                tabs = [
+                    { id: 'pes-profil', label: 'Profil', icon: 'fa-user' },
+                    { id: 'pes-expo', label: 'Daftar Expo & Kartu', icon: 'fa-ticket' },
+                    { id: 'pes-snbp', label: 'Rasionalisasi SNBP', icon: 'fa-calculator' },
+                    { id: 'pes-utbk', label: 'Latihan Soal UTBK', icon: 'fa-book-open' },
+                    { id: 'pes-info', label: 'Menu Info', icon: 'fa-circle-info' }
+                ];
+            }
+
+            const tabContainer = document.getElementById('dash-tabs');
+            tabContainer.innerHTML = tabs.map(t => `
+                <button onclick="switchTab('${t.id}')" id="tab-btn-${t.id}" class="px-5 py-2.5 rounded-xl font-bold text-sm transition flex items-center gap-2 bg-white text-slate-600 border border-slate-200 hover:border-[#0047AB]">
+                    <i class="fa-solid ${t.icon}"></i> ${t.label}
+                </button>
+            `).join('');
+
+            switchTab(tabs[0].id);
+        }
+
+        function switchTab(tabId) {
+            appState.currentTab = tabId;
+            document.querySelectorAll('#dash-tabs button').forEach(btn => {
+                btn.classList.remove('bg-[#0047AB]', 'text-white', 'shadow-md');
+                btn.classList.add('bg-white', 'text-slate-600');
+            });
+            const activeBtn = document.getElementById('tab-btn-' + tabId);
+            if (activeBtn) {
+                activeBtn.classList.remove('bg-white', 'text-slate-600');
+                activeBtn.classList.add('bg-[#0047AB]', 'text-white', 'shadow-md');
+            }
+
+            const content = document.getElementById('dash-content');
+            switch (tabId) {
+                // ADMIN TABS
+                case 'admin-peserta': renderAdminPeserta(content); break;
+                case 'admin-panitia': renderAdminPanitia(content); break;
+                case 'admin-info': renderAdminInfo(content); break;
+                // PANITIA TABS
+                case 'pan-profil': renderPanitiaProfil(content); break;
+                case 'pan-idcard': renderPanitiaIDCard(content); break;
+                case 'pan-presensi': renderPanitiaPresensi(content); break;
+                case 'pan-scan': renderPanitiaScan(content); break;
+                // PESERTA TABS
+                case 'pes-profil': renderPesertaProfil(content); break;
+                case 'pes-expo': renderPesertaExpo(content); break;
+                case 'pes-snbp': renderPesertaSNBP(content); break;
+                case 'pes-utbk': renderPesertaUTBK(content); break;
+                case 'pes-info': renderPesertaInfo(content); break;
+            }
+        }
+
+        // ==================== ADMIN VIEWS ====================
+        function renderAdminPeserta(el) {
+            el.innerHTML = `
+                <h3 class="font-display font-bold text-2xl text-[#0047AB] mb-4">Data Peserta Terdaftar</h3>
+                <div class="overflow-x-auto">
+                    <table class="w-full text-sm text-left border-collapse">
+                        <thead>
+                            <tr class="bg-blue-50 text-[#0047AB] border-b-2 border-[#0047AB]">
+                                <th class="p-3">ID</th>
+                                <th class="p-3">Nama</th>
+                                <th class="p-3">Kelas</th>
+                                <th class="p-3">Email</th>
+                                <th class="p-3">Status Expo</th>
+                                <th class="p-3">Barcode</th>
+                                <th class="p-3">Validasi Scan</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            ${appState.pesertaList.map(p => `
+                                <tr class="border-b hover:bg-slate-50">
+                                    <td class="p-3 font-mono">${p.id}</td>
+                                    <td class="p-3 font-bold">${p.nama}</td>
+                                    <td class="p-3">${p.kelas}</td>
+                                    <td class="p-3">${p.email}</td>
+                                    <td class="p-3">${p.expoRegistered ? '<span class="px-2 py-1 rounded bg-emerald-100 text-emerald-700 font-bold text-xs">Terdaftar</span>' : '<span class="px-2 py-1 rounded bg-slate-100 text-slate-600 text-xs">Belum</span>'}</td>
+                                    <td class="p-3 font-mono text-xs">${p.barcode}</td>
+                                    <td class="p-3">${p.validated ? '<span class="text-emerald-600 font-bold"><i class="fa-solid fa-check-circle"></i> Valid</span>' : '<span class="text-amber-600">Belum Scan</span>'}</td>
+                                </tr>
+                            `).join('')}
+                        </tbody>
+                    </table>
+                </div>
+            `;
+        }
+
+        function renderAdminPanitia(el) {
+            el.innerHTML = `
+                <div class="flex flex-wrap justify-between items-center gap-4 mb-6">
+                    <div>
+                        <h3 class="font-display font-bold text-2xl text-[#0047AB]">Data Panitia & Presensi</h3>
+                        <p class="text-xs text-slate-500">Unduh presensi dalam format PDF (A4, Margin 3-3-3-3 cm, Times New Roman)</p>
+                    </div>
+                    <button onclick="downloadPresensiPDF()" class="px-5 py-2.5 rounded-xl bg-red-600 hover:bg-red-700 text-white font-bold text-sm shadow flex items-center gap-2">
+                        <i class="fa-solid fa-file-pdf"></i> Unduh PDF Presensi (A4)
+                    </button>
+                </div>
+
+                <!-- Tambah Panitia Form -->
+                <form onsubmit="addPanitia(event)" class="bg-slate-50 p-4 rounded-2xl border mb-6 grid sm:grid-cols-5 gap-3">
+                    <input type="text" id="new-pan-nama" placeholder="Nama Panitia" required class="px-3 py-2 rounded-lg border text-sm">
+                    <input type="text" id="new-pan-nim" placeholder="NIM" required class="px-3 py-2 rounded-lg border text-sm">
+                    <input type="text" id="new-pan-jabatan" placeholder="Jabatan" required class="px-3 py-2 rounded-lg border text-sm">
+                    <input type="text" id="new-pan-user" placeholder="Username" required class="px-3 py-2 rounded-lg border text-sm">
+                    <button type="submit" class="bg-[#0047AB] text-white font-bold rounded-lg text-sm py-2">+ Tambah</button>
+                </form>
+
+                <div class="overflow-x-auto">
+                    <table class="w-full text-sm text-left border-collapse">
+                        <thead>
+                            <tr class="bg-blue-50 text-[#0047AB] border-b-2 border-[#0047AB]">
+                                <th class="p-3">Nama</th>
+                                <th class="p-3">NIM</th>
+                                <th class="p-3">Jabatan</th>
+                                <th class="p-3">Username</th>
+                                <th class="p-3">Waktu Presensi</th>
+                                <th class="p-3 text-center">Kehadiran</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            ${appState.panitiaList.map(p => `
+                                <tr class="border-b hover:bg-slate-50">
+                                    <td class="p-3 font-bold">${p.nama}</td>
+                                    <td class="p-3 font-mono">${p.nim}</td>
+                                    <td class="p-3">${p.jabatan}</td>
+                                    <td class="p-3 font-mono">${p.username}</td>
+                                    <td class="p-3 text-xs">${p.waktuPresensi}</td>
+                                    <td class="p-3 text-center text-lg">${p.hadir ? '<span class="text-emerald-600 font-bold">✓</span>' : '<span class="text-slate-300">-</span>'}</td>
+                                </tr>
+                            `).join('')}
+                        </tbody>
+                    </table>
+                </div>
+            `;
+        }
+
+        function addPanitia(e) {
+            e.preventDefault();
+            const nama = document.getElementById('new-pan-nama').value.trim();
+            const nim = document.getElementById('new-pan-nim').value.trim();
+            const jabatan = document.getElementById('new-pan-jabatan').value.trim();
+            const username = document.getElementById('new-pan-user').value.trim();
+            appState.panitiaList.push({
+                id: 'PAN-' + String(appState.panitiaList.length + 1).padStart(3, '0'),
+                username,
+                password: '123456',
+                nama,
+                nim,
+                jabatan,
+                foto: 'https://placehold.co/150x180/0047AB/FFFFFF?text=FOTO',
+                waktuPresensi: '-',
+                hadir: false
+            });
+            showToast('Panitia baru ditambahkan! (Password default: 123456)');
+            renderAdminPanitia(document.getElementById('dash-content'));
+        }
+
+        // PDF EXPORT: A4, Margin 3-3-3-3 cm (30 mm), Font Times New Roman
+        function downloadPresensiPDF() {
+            const { jsPDF } = window.jspdf;
+            const doc = new jsPDF({
+                orientation: 'portrait',
+                unit: 'mm',
+                format: 'a4'
+            });
+
+            // Margin 3-3-3-3 cm = 30 mm
+            const margin = 30;
+
+            doc.setFont('times', 'bold');
+            doc.setFontSize(14);
+            doc.text('DAFTAR PRESENSI PANITIA', 105, margin, { align: 'center' });
+            doc.setFontSize(12);
+            doc.text('SOUTH CAMPUS UNIVERSITY EXPO (SOUNIX) 2027', 105, margin + 7, { align: 'center' });
+
+            doc.setFont('times', 'normal');
+            doc.setFontSize(11);
+            doc.text('Tanggal Cetak: ' + new Date().toLocaleDateString('id-ID'), margin, margin + 16);
+
+            const rows = appState.panitiaList.map(p => [
+                p.nama,
+                p.nim,
+                p.jabatan,
+                p.waktuPresensi,
+                p.hadir ? '✓' : ''
+            ]);
+
+            doc.autoTable({
+                startY: margin + 22,
+                margin: { top: margin, right: margin, bottom: margin, left: margin },
+                head: [['Nama', 'NIM', 'Jabatan', 'Waktu Presensi', 'Kehadiran']],
+                body: rows,
+                theme: 'grid',
+                styles: {
+                    font: 'times',
+                    fontSize: 11,
+                    textColor: [0, 0, 0],
+                    lineColor: [0, 0, 0],
+                    lineWidth: 0.2
+                },
+                headStyles: {
+                    fillColor: [240, 240, 240],
+                    textColor: [0, 0, 0],
+                    fontStyle: 'bold',
+                    halign: 'center'
+                },
+                columnStyles: {
+                    4: { halign: 'center', fontStyle: 'bold' }
+                }
+            });
+
+            doc.save('Presensi_Panitia_SOUNIX_2027.pdf');
+            showToast('PDF Presensi berhasil diunduh (A4, Margin 3-3-3-3 cm, Times New Roman)!');
+        }
+
+        function renderAdminInfo(el) {
+            el.innerHTML = `
+                <h3 class="font-display font-bold text-2xl text-[#0047AB] mb-4">Kelola Informasi Homepage</h3>
+                <div class="space-y-4">
+                    ${appState.homepageInfo.map((info, idx) => `
+                        <div class="p-4 border rounded-2xl bg-slate-50 space-y-2">
+                            <div class="text-xs font-bold text-[#0047AB] uppercase">${info.category}</div>
+                            <input type="text" id="edit-title-${idx}" value="${info.title}" class="w-full px-3 py-2 rounded-lg border font-bold">
+                            <textarea id="edit-content-${idx}" rows="2" class="w-full px-3 py-2 rounded-lg border text-sm">${info.content}</textarea>
+                            <button onclick="saveInfoEdit(${idx})" class="px-4 py-1.5 bg-[#0047AB] text-white rounded-lg text-xs font-bold">Simpan Perubahan</button>
+                        </div>
+                    `).join('')}
+                </div>
+            `;
+        }
+
+        function saveInfoEdit(idx) {
+            appState.homepageInfo[idx].title = document.getElementById(`edit-title-${idx}`).value;
+            appState.homepageInfo[idx].content = document.getElementById(`edit-content-${idx}`).value;
+            renderHomepageInfo();
+            showToast('Informasi homepage berhasil diperbarui!');
+        }
+
+        // ==================== PANITIA VIEWS ====================
+        function renderPanitiaProfil(el) {
+            const p = appState.currentUser.data;
+            el.innerHTML = `
+                <h3 class="font-display font-bold text-2xl text-[#0047AB] mb-6">Profil Panitia</h3>
+                <div class="flex flex-col sm:flex-row gap-6 items-start">
+                    <img src="${p.foto}" alt="Foto Panitia" class="w-32 h-40 object-cover rounded-2xl border-4 border-[#FFC107] shadow">
+                    <div class="space-y-2 text-sm">
+                        <p><span class="font-bold text-slate-500 w-28 inline-block">Nama:</span> <span class="font-bold text-lg">${p.nama}</span></p>
+                        <p><span class="font-bold text-slate-500 w-28 inline-block">NIM:</span> ${p.nim}</p>
+                        <p><span class="font-bold text-slate-500 w-28 inline-block">Jabatan:</span> ${p.jabatan}</p>
+                        <p><span class="font-bold text-slate-500 w-28 inline-block">Username:</span> <span class="font-mono">${p.username}</span></p>
+                    </div>
+                </div>
+            `;
+        }
+
+        function renderPanitiaIDCard(el) {
+            const p = appState.currentUser.data;
+            el.innerHTML = `
+                <div class="flex justify-between items-center mb-6">
+                    <div>
+                        <h3 class="font-display font-bold text-2xl text-[#0047AB]">ID Card Panitia (85 x 55 mm)</h3>
+                        <p class="text-xs text-slate-500">Desain standar kartu CR80 siap cetak dengan foto</p>
+                    </div>
+                    <button onclick="printCard('panitia')" class="px-5 py-2.5 rounded-xl bg-[#0047AB] text-white font-bold text-sm shadow">
+                        <i class="fa-solid fa-print mr-1"></i> Cetak ID Card
+                    </button>
+                </div>
+
+                <div class="flex justify-center py-6 bg-slate-100 rounded-2xl border">
+                    <div id="preview-panitia-card" class="id-card-85x55 p-3 flex items-center gap-3 text-[#002D72]">
+                        <div class="w-18 h-24 shrink-0 bg-white rounded-lg border-2 border-[#0047AB] overflow-hidden" style="width:20mm;height:26mm;">
+                            <img src="${p.foto}" class="w-full h-full object-cover">
+                        </div>
+                        <div class="flex-1 min-w-0">
+                            <div class="text-[8px] font-bold bg-[#0047AB] text-[#FFC107] px-2 py-0.5 rounded inline-block mb-1">PANITIA SOUNIX 2027</div>
+                            <h4 class="font-display font-bold text-sm leading-tight truncate">${p.nama}</h4>
+                            <p class="text-[9px] font-bold text-[#0047AB]">${p.jabatan}</p>
+                            <p class="text-[8px] font-mono mt-1">NIM: ${p.nim}</p>
+                            <p class="text-[7px] mt-2 font-semibold opacity-75">South Campus University Expo</p>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        function renderPanitiaPresensi(el) {
+            const p = appState.currentUser.data;
+            el.innerHTML = `
+                <h3 class="font-display font-bold text-2xl text-[#0047AB] mb-4">Presensi Kehadiran Panitia</h3>
+                <div class="p-6 rounded-2xl bg-blue-50 border-2 border-[#0047AB]/20 max-w-md">
+                    <p class="text-sm mb-2">Status Saat Ini:
+                        ${p.hadir ? '<span class="font-bold text-emerald-600">✓ Sudah Hadir</span>' : '<span class="font-bold text-amber-600">Belum Presensi</span>'}
+                    </p>
+                    <p class="text-xs text-slate-600 mb-4">Waktu: ${p.waktuPresensi}</p>
+                    ${!p.hadir ? `<button onclick="doPresensiPanitia()" class="w-full py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold shadow">Isi Presensi Sekarang</button>` : '<p class="text-xs font-bold text-emerald-700">Terima kasih, kehadiran Anda sudah tercatat di sistem & PDF Admin.</p>'}
+                </div>
+            `;
+        }
+
+        function doPresensiPanitia() {
+            const p = appState.currentUser.data;
+            p.hadir = true;
+            p.waktuPresensi = new Date().toLocaleString('id-ID');
+            showToast('Presensi berhasil dicatat!');
+            renderPanitiaPresensi(document.getElementById('dash-content'));
+        }
+
+        function renderPanitiaScan(el) {
+            el.innerHTML = `
+                <h3 class="font-display font-bold text-2xl text-[#0047AB] mb-4">Scan Barcode Validasi Peserta</h3>
+                <p class="text-sm text-slate-600 mb-4">Masukkan kode barcode dari Kartu Expo Peserta (Contoh demo: <code class="bg-slate-100 px-2 py-0.5 rounded font-bold">SNX2027-1001</code>).</p>
+                <div class="max-w-md space-y-4">
+                    <div class="flex gap-2">
+                        <input type="text" id="scan-input" placeholder="Scan / Ketik Kode Barcode" class="flex-1 px-4 py-3 rounded-xl border-2 border-slate-300 font-mono">
+                        <button onclick="validateBarcode()" class="px-6 py-3 rounded-xl bg-[#0047AB] text-white font-bold">Validasi</button>
+                    </div>
+                    <div id="scan-result" class="hidden p-4 rounded-2xl border"></div>
+                </div>
+            `;
+        }
+
+        function validateBarcode() {
+            const code = document.getElementById('scan-input').value.trim();
+            const res = document.getElementById('scan-result');
+            const peserta = appState.pesertaList.find(x => x.barcode === code && x.expoRegistered);
+            res.classList.remove('hidden');
+            if (peserta) {
+                peserta.validated = true;
+                res.className = 'p-4 rounded-2xl border-2 border-emerald-500 bg-emerald-50 text-emerald-800';
+                res.innerHTML = `<h4 class="font-bold text-lg"><i class="fa-solid fa-circle-check"></i> KARTU VALID!</h4><p class="text-sm mt-1">Nama: <b>${peserta.nama}</b><br>Kelas: ${peserta.kelas}</p>`;
+                showToast(`Peserta ${peserta.nama} tervalidasi!`);
+            } else {
+                res.className = 'p-4 rounded-2xl border-2 border-red-500 bg-red-50 text-red-800';
+                res.innerHTML = `<h4 class="font-bold"><i class="fa-solid fa-circle-xmark"></i> BARCODE TIDAK DITEMUKAN</h4>`;
+            }
+        }
+
+        // ==================== PESERTA VIEWS ====================
+        function renderPesertaProfil(el) {
+            const p = appState.currentUser.data;
+            el.innerHTML = `
+                <h3 class="font-display font-bold text-2xl text-[#0047AB] mb-4">Profil Peserta</h3>
+                <div class="space-y-2 text-sm">
+                    <p><span class="font-bold text-slate-500 w-24 inline-block">Nama:</span> <b>${p.nama}</b></p>
+                    <p><span class="font-bold text-slate-500 w-24 inline-block">Kelas:</span> ${p.kelas}</p>
+                    <p><span class="font-bold text-slate-500 w-24 inline-block">Email:</span> ${p.email}</p>
+                </div>
+            `;
+        }
+
+        function renderPesertaExpo(el) {
+            const p = appState.currentUser.data;
+            if (!p.expoRegistered) {
+                el.innerHTML = `
+                    <div class="text-center py-10 max-w-md mx-auto">
+                        <i class="fa-solid fa-ticket text-6xl text-[#FFC107] mb-4"></i>
+                        <h3 class="font-display font-bold text-2xl text-[#0047AB] mb-2">Daftar Expo SOUNIX 2027</h3>
+                        <p class="text-sm text-slate-600 mb-6">Klik tombol di bawah untuk mengonfirmasi pendaftaran dan mendapatkan Kartu Expo ber-Barcode (85x55 mm).</p>
+                        <button onclick="registerExpoPeserta()" class="px-8 py-3.5 rounded-xl bg-[#0047AB] text-white font-bold shadow-lg">Konfirmasi Daftar Expo</button>
+                    </div>
+                `;
+                return;
+            }
+
+            el.innerHTML = `
+                <div class="flex justify-between items-center mb-6">
+                    <div>
+                        <h3 class="font-display font-bold text-2xl text-[#0047AB]">Kartu Expo Ber-Barcode (85 x 55 mm)</h3>
+                        <p class="text-xs text-emerald-600 font-bold"><i class="fa-solid fa-check-circle"></i> Anda sudah terdaftar di SOUNIX 2027</p>
+                    </div>
+                    <button onclick="printCard('peserta')" class="px-5 py-2.5 rounded-xl bg-[#0047AB] text-white font-bold text-sm shadow">
+                        <i class="fa-solid fa-print mr-1"></i> Cetak Kartu Expo
+                    </button>
+                </div>
+
+                <div class="flex justify-center py-6 bg-slate-100 rounded-2xl border">
+                    <div id="preview-peserta-card" class="id-card-85x55 p-3 flex flex-col justify-between text-[#002D72]">
+                        <div class="flex items-center gap-3">
+                            <img src="${p.foto}" class="rounded-lg border-2 border-[#0047AB] object-cover" style="width:16mm;height:20mm;">
+                            <div>
+                                <div class="text-[8px] font-bold bg-[#0047AB] text-[#FFC107] px-2 py-0.5 rounded inline-block">PESERTA SOUNIX 2027</div>
+                                <h4 class="font-display font-bold text-sm leading-tight mt-0.5">${p.nama}</h4>
+                                <p class="text-[9px] font-bold">${p.kelas}</p>
+                            </div>
+                        </div>
+                        <div class="bg-white rounded-md p-1 flex flex-col items-center">
+                            <svg id="peserta-barcode-svg" class="w-full h-9"></svg>
+                        </div>
+                    </div>
+                </div>
+            `;
+
+            setTimeout(() => {
+                JsBarcode("#peserta-barcode-svg", p.barcode, {
+                    format: "CODE128",
+                    width: 1.5,
+                    height: 28,
+                    displayValue: true,
+                    fontSize: 10,
+                    margin: 0
+                });
+            }, 50);
+        }
+
+        function registerExpoPeserta() {
+            appState.currentUser.data.expoRegistered = true;
+            showToast('Pendaftaran Expo SOUNIX 2027 berhasil! Kartu ber-barcode siap dicetak.');
+            renderPesertaExpo(document.getElementById('dash-content'));
+        }
+
+        function renderPesertaSNBP(el) {
+            el.innerHTML = `
+                <h3 class="font-display font-bold text-2xl text-[#0047AB] mb-4">Rasionalisasi SNBP Sederhana</h3>
+                <div class="max-w-md space-y-4">
+                    <div>
+                        <label class="block text-sm font-bold mb-1">Rata-rata Nilai Rapor (0-100)</label>
+                        <input type="number" id="snbp-nilai" value="88" min="0" max="100" class="w-full px-4 py-2.5 rounded-xl border-2">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-bold mb-1">Akreditasi Sekolah</label>
+                        <select id="snbp-akred" class="w-full px-4 py-2.5 rounded-xl border-2">
+                            <option value="10">Akreditasi A</option>
+                            <option value="5">Akreditasi B</option>
+                            <option value="0">Akreditasi C</option>
+                        </select>
+                    </div>
+                    <button onclick="hitungSNBP()" class="w-full py-3 rounded-xl bg-[#0047AB] text-white font-bold">Hitung Peluang</button>
+                    <div id="snbp-result" class="hidden p-4 rounded-xl bg-blue-50 border font-bold text-center"></div>
+                </div>
+            `;
+        }
+
+        function hitungSNBP() {
+            const nilai = parseFloat(document.getElementById('snbp-nilai').value) || 0;
+            const bonus = parseFloat(document.getElementById('snbp-akred').value) || 0;
+            const skor = Math.min(98, Math.round((nilai * 0.85) + bonus + 5));
+            const res = document.getElementById('snbp-result');
+            res.classList.remove('hidden');
+            res.innerHTML = `Estimasi Peluang Lolos SNBP: <span class="text-2xl text-[#0047AB]">${skor}%</span>`;
+        }
+
+        function renderPesertaUTBK(el) {
+            el.innerHTML = `
+                <h3 class="font-display font-bold text-2xl text-[#0047AB] mb-4">Latihan Soal UTBK Mini</h3>
+                <div class="space-y-6">
+                    ${appState.utbkQuestions.map((q, idx) => `
+                        <div class="p-4 rounded-2xl border bg-slate-50">
+                            <p class="font-bold text-sm mb-3">${idx + 1}. ${q.q}</p>
+                            <div class="grid sm:grid-cols-2 gap-2">
+                                ${q.options.map((opt, oIdx) => `
+                                    <button onclick="checkUTBK(${idx}, ${oIdx})" class="px-4 py-2 rounded-xl border bg-white hover:bg-blue-50 text-left text-sm font-semibold">
+                                        ${String.fromCharCode(65 + oIdx)}. ${opt}
+                                    </button>
+                                `).join('')}
+                            </div>
+                        </div>
+                    `).join('')}
+                </div>
+            `;
+        }
+
+        function checkUTBK(qIdx, oIdx) {
+            const isCorrect = appState.utbkQuestions[qIdx].answer === oIdx;
+            showToast(isCorrect ? 'Jawaban BENAR! Hebat!' : 'Jawaban kurang tepat, coba lagi!', isCorrect ? 'success' : 'error');
+        }
+
+        function renderPesertaInfo(el) {
+            el.innerHTML = `
+                <h3 class="font-display font-bold text-2xl text-[#0047AB] mb-4">Menu Informasi SOUNIX 2027</h3>
+                <div class="grid md:grid-cols-2 gap-4">
+                    ${appState.homepageInfo.map(info => `
+                        <div class="p-4 rounded-2xl border bg-slate-50">
+                            <span class="text-xs font-bold text-[#0047AB]">${info.category}</span>
+                            <h4 class="font-bold text-lg mt-1">${info.title}</h4>
+                            <p class="text-sm text-slate-600 mt-1">${info.content}</p>
+                        </div>
+                    `).join('')}
+                </div>
+            `;
+        }
+
+        // Fungsi Cetak Kartu 85x55 mm
+        function printCard(type) {
+            const src = document.getElementById(type === 'panitia' ? 'preview-panitia-card' : 'preview-peserta-card');
+            const printArea = document.getElementById('print-area');
+            printArea.innerHTML = src.outerHTML;
+            document.getElementById('print-area-wrapper').classList.remove('hidden');
+            window.print();
+            document.getElementById('print-area-wrapper').classList.add('hidden');
+        }
+
+        // Init
+        window.onload = function() {
+            renderHomepageInfo();
         };
-
-        // Bootstrap the application
-        document.addEventListener('DOMContentLoaded', window.app.init);
-
     </script>
 </body>
 </html>
