@@ -539,8 +539,48 @@
         <div id="print-area"></div>
     </div>
 
+    <!-- Floating Quick Upload / Test Gambar Lokal (Biar langsung berubah di Preview!) -->
+    <div class="fixed bottom-4 left-4 z-[95] flex flex-col gap-2">
+        <label class="cursor-pointer px-3 py-2 rounded-xl bg-white/95 border-2 border-[#581C47] shadow-lg text-xs font-bold text-[#0284C7] hover:bg-sky-50 flex items-center gap-2">
+            <i class="fa-solid fa-image text-[#F59E0B]"></i>
+            <span>Pilih souca.jpg</span>
+            <input type="file" accept="image/*" class="hidden" onchange="applyLocalImage(event, 'bg')">
+        </label>
+        <label class="cursor-pointer px-3 py-2 rounded-xl bg-white/95 border-2 border-[#581C47] shadow-lg text-xs font-bold text-[#14532D] hover:bg-emerald-50 flex items-center gap-2">
+            <i class="fa-solid fa-icons text-[#22C55E]"></i>
+            <span>Pilih sounix.jpg</span>
+            <input type="file" accept="image/*" class="hidden" onchange="applyLocalImage(event, 'logo')">
+        </label>
+    </div>
+
     <!-- ==================== JAVASCRIPT APPLICATION LOGIC ==================== -->
     <script>
+        // Fungsi Preview Cepat Foto Lokal (souca.jpg & sounix.jpg)
+        function applyLocalImage(event, target) {
+            const file = event.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                const dataUrl = e.target.result;
+                if (target === 'bg') {
+                    document.body.style.backgroundImage = `linear-gradient(180deg, rgba(56, 189, 248, 0.72) 0%, rgba(186, 230, 253, 0.80) 50%, rgba(224, 242, 254, 0.90) 100%), url('${dataUrl}')`;
+                    document.querySelectorAll('.souca-banner-bg').forEach(el => {
+                        el.style.backgroundImage = `linear-gradient(180deg, rgba(14, 165, 233, 0.45) 0%, rgba(56, 189, 248, 0.35) 50%, rgba(186, 230, 253, 0.92) 100%), url('${dataUrl}')`;
+                    });
+                    document.querySelectorAll('img[src="souca.jpg"]').forEach(img => {
+                        img.src = dataUrl;
+                    });
+                    showToast('Background souca.jpg berhasil diterapkan!');
+                } else if (target === 'logo') {
+                    document.querySelectorAll('img[src="sounix.jpg"], img[alt="Logo SOUNIX"]').forEach(img => {
+                        img.src = dataUrl;
+                    });
+                    showToast('Logo sounix.jpg berhasil diterapkan!');
+                }
+            };
+            reader.readAsDataURL(file);
+        }
+
         // ==================== DATA STATE AWAL ====================
         const appState = {
             currentUser: null, // { role: 'admin'|'panitia'|'peserta', data: {...} }
