@@ -3,52 +3,31 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>SOUNIX 2027 — South Campus University Expo</title>
 <meta name="claude:search" content="Website South Campus University Expo 2027 (SOUNIX): info kuliah, jalur masuk, beasiswa, SNBP/SNBT, dan login peserta, panitia, admin. Ada kartu expo berbarcode, pemindai, dan presensi.">
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Urbanist:wght@400;700;800&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light;--bg:#f3f7fb;--card:#fff;--ink:#0d2340;--line:#c5d5e8;--blue:#1247a6;--sun:#ffc531;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#08172c;--card:#102543;--ink:#eaf2ff;--line:#2b4a75;--blue:#8db5ff}}
-:root[data-theme=dark]{color-scheme:dark;--bg:#08172c;--card:#102543;--ink:#eaf2ff;--line:#2b4a75;--blue:#8db5ff}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 'Bricolage Grotesque',system-ui,sans-serif}
-header{display:flex;justify-content:space-between;align-items:center;padding:12px 5%;border-bottom:1px solid var(--line)}
-main{max-width:900px;margin:auto;padding:20px 5% 60px}
-.hero{background:#1247a6;color:#fff;padding:40px 24px;border-radius:4px 4px 70px 4px;border-bottom:10px solid var(--sun)}
-h1{font-size:clamp(2.6rem,11vw,6rem);line-height:.95;margin:0 0 12px}h2{color:var(--blue);margin:32px 0 8px}
-section,.box{border-top:2px solid var(--line)}.box{padding:12px 0}
-p.t{white-space:pre-line;margin:0}
-input,textarea,select,button{font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:6px;padding:9px 12px;margin:4px 0;max-width:100%}
-input:not([type=file]),textarea{width:100%}button{cursor:pointer}button.p{background:var(--sun);color:#0d2340;border-color:var(--sun);font-weight:800}
-nav{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}nav button[aria-current=true]{background:var(--blue);color:var(--bg)}
-.scroll{overflow-x:auto}table{border-collapse:collapse;width:100%}td,th{border:1px solid var(--line);padding:6px;text-align:left}
-.kartu{width:85mm;max-width:100%;aspect-ratio:85/55;background:#fff;color:#0d2340;border:1px solid #c5d5e8;border-radius:8px;overflow:hidden}
-.kartu img{width:100%;height:100%;display:block}#reader{max-width:360px}
-body{overflow-x:hidden}
-.bar{display:flex;flex-wrap:wrap;gap:4px;padding:8px;border-radius:18px;background:var(--card);box-shadow:0 4px 18px #1247a622}.bar button{border:0;font-size:.85rem}
-button.biru,.bar .biru{background:#1e6bf0;color:#fff;border:0;border-radius:99px}.bar .biru{margin-left:auto}
-.depan{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:24px;align-items:center;padding:36px 0}.depan h1{font-size:clamp(2.2rem,6vw,3.4rem);line-height:1.05}
-.pil{border-radius:99px}.pil b{background:#1e6bf0;color:#fff;border-radius:50%;padding:2px 8px}
-.foto{position:relative;min-height:270px;display:grid;place-items:center}.foto::before{content:'';position:absolute;inset:25% -4% 20%;background:#ffd52e;border-radius:60px;rotate:-24deg}
-.foto div{position:relative;width:200px;height:240px;display:grid;place-items:center;font-size:6rem;background:linear-gradient(#35c4ff,#1247a6);border-radius:20px;rotate:8deg}.foto p{position:absolute;left:0;bottom:0;max-width:210px;background:#fff;color:#0d2340;padding:10px 14px;border-radius:14px;box-shadow:0 6px 16px #0003}
-.blok{background:#1e6bf0;border-radius:24px;padding:20px;color:#fff}.blok h2{color:#fff;margin:0 0 20px}
-.deret{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;align-items:start}
-.klip{position:relative;background:#fff;color:#0d2340;border-radius:18px;padding:16px;font-size:.9rem}.klip:nth-child(odd){margin-top:24px}.klip::after{content:'📎';position:absolute;top:-16px;right:12px;font-size:1.8rem}
-.klip summary{list-style:none;cursor:pointer;font-weight:800;min-height:130px;display:flex;flex-direction:column;justify-content:space-between}.klip summary span{font-size:3.5rem;align-self:end}.klip small{background:#0d2340;color:#fff;border-radius:99px;padding:0 10px;align-self:start}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
-.kursus{background:var(--card);border-radius:20px;padding:8px 8px 12px;display:flex;flex-direction:column;box-shadow:0 4px 18px #1247a622}.kursus h3{margin:10px 6px 4px}.kursus>p,.kursus .box{margin:0 6px 12px;font-size:.9rem}.kursus>button{margin-top:auto;align-self:end}
-.gbr{position:relative;height:130px;border-radius:14px;display:grid;place-items:center;font-size:4rem;background:#ffd52e}.kursus:nth-child(2) .gbr{background:#35c4ff}.gbr em{position:absolute;top:8px;left:8px;font:800 .75rem/1.8 sans-serif;background:#fff;color:#0d2340;border-radius:99px;padding:0 10px}
-.sky{position:relative;padding:44px 16px 0;background:radial-gradient(120% 45% at 20% 55%,#35c4ff 60%,transparent 61%),#1e6bf0;overflow:hidden}
-.plak{position:relative;display:inline-block;background:#fff;border:4px double #0d2340;border-radius:18px;padding:10px 28px;box-shadow:0 10px 0 #0b47a8}
-.plak h1{font-size:clamp(2.4rem,9vw,5rem);color:#1e6bf0;margin:0}.plak h1+b{display:block}
-.sky i{position:absolute;font:800 clamp(2.5rem,9vw,6rem)/1 'Bricolage Grotesque',sans-serif;color:#ffd52e;text-shadow:5px 6px 0 #0b47a855}
-.amplop{position:relative;max-width:520px;margin:44px auto 0}
-.surat{background:#fff;margin:0 24px;padding:28px 20px 90px;border:8px solid #fff;outline:1px solid #ffc531;outline-offset:-1px}
-.flap{height:150px;margin-top:-70px;position:relative;background:linear-gradient(165deg,transparent 49.6%,#ffe14a 50%) left/50% 100% no-repeat,linear-gradient(195deg,transparent 49.6%,#ffd52e 50%) right/50% 100% no-repeat}
-.bawah{height:60px;background:#ffd52e}
-.pesta{background:radial-gradient(circle,#1e6bf0 9px,transparent 10px) 4% 12%/230px 310px,radial-gradient(circle,#ef3f63 7px,transparent 8px) 96% 40%/270px 250px,#ffe640;padding:30px 16px 50px}
-.kotak{max-width:620px;margin:0 auto 24px;padding:22px;text-align:left;border-radius:32px;background:#1e6bf0;color:#fff;box-shadow:6px 8px 0 #172a75}
-.kotak:nth-child(even){background:#fff6a8;color:#0d2340;box-shadow:6px 8px 0 #b98200;transform:translateX(3%)}
-.kotak h2{color:inherit;margin:0 0 8px}
-.cta{font:800 1.6rem 'Bricolage Grotesque',sans-serif;background:#fff;color:#1247a6;border:3px solid #172a75;border-radius:99px;padding:16px 40px;box-shadow:6px 8px 0 #172a75}
-.malam{background:radial-gradient(circle,#ffe640 3px,transparent 4px) 0 0/140px 110px,#0757b8;color:#fff;padding:30px 20px}
+:root{color-scheme:light;--bg:#f7f5ee;--card:#fff;--ink:#0a1436;--line:#dedbd0;--blue:#0046af;--lime:#b6ff4a;--btn:#0a1436;--bt:#fff;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#0a1022;--card:#141c36;--ink:#eef1ff;--line:#2c3760;--blue:#7fadff;--btn:#eef1ff;--bt:#0a1436}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#0a1022;--card:#141c36;--ink:#eef1ff;--line:#2c3760;--blue:#7fadff;--btn:#eef1ff;--bt:#0a1436}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Urbanist,system-ui,sans-serif}
+header{display:flex;justify-content:space-between;align-items:center;background:var(--card);padding-right:4%}header b{background:var(--lime);color:#0a1436;padding:18px 24px;font-size:1.3rem}
+main{max-width:1000px;margin:auto;padding:0 16px 60px}h2{color:var(--ink);margin:28px 0 12px}
+input,textarea,select,button{font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 14px;margin:4px 0;max-width:100%}
+input:not([type=file]),textarea{width:100%}button{cursor:pointer;border-radius:99px;font-weight:700}button.p,#menu{background:var(--btn);color:var(--bt);border-color:var(--btn)}
+p.t{white-space:pre-line;margin:0}.box{border-top:1px solid var(--line);padding:10px 0}
+.scroll{overflow-x:auto}table{border-collapse:collapse;width:100%}td,th{border-bottom:1px solid var(--line);padding:10px;text-align:left}th{background:var(--lime);color:#0a1436}
+.kartu{width:85mm;max-width:100%;aspect-ratio:85/55;background:#fff;border-radius:10px;overflow:hidden;box-shadow:0 10px 30px #0046af33}.kartu img{width:100%;height:100%;display:block}#reader{max-width:360px}
+.bar{display:flex;gap:6px;overflow-x:auto;padding:8px 0;position:sticky;top:env(safe-area-inset-top,0px);background:var(--bg);z-index:5}.bar button{border:0;white-space:nowrap;background:none}.bar button:hover{background:var(--lime);color:#0a1436}
+.depan{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}.biru{background:#0046af;color:#fff;padding:40px 28px}.biru h1{font-size:clamp(2.2rem,6vw,3.4rem);line-height:1.05;margin:0 0 24px}
+.cari{display:flex;flex-wrap:wrap;background:#fff;border-radius:30px;padding:6px}.cari select{flex:1;border:0;background:#fff;color:#0a1436;min-width:0}.cari button{background:var(--lime);color:#0a1436;border:0;padding:10px 30px;margin:0}
+.lime{background:var(--lime);display:grid;place-items:center;padding:40px}.lime div{width:170px;height:170px;border-radius:36px;background:linear-gradient(135deg,#0a5fd0,#003a94);color:#fff;display:grid;place-items:center;font:800 5rem Urbanist,sans-serif;box-shadow:0 20px 30px #0003}
+.judul{display:flex;justify-content:space-between;align-items:center;gap:8px}.judul h2 span{color:var(--blue);border:2px solid var(--ink);border-radius:50%;padding:0 12px}
+.isi,.dash{display:grid;grid-template-columns:180px minmax(0,1fr);gap:18px;align-items:start}
+.samping{display:flex;flex-direction:column}.samping button{border:0;border-left:3px solid var(--line);border-radius:0;background:none;text-align:left;margin:0}.samping button[aria-current=true]{border-color:var(--blue);color:var(--blue)}
+.rel{display:flex;gap:14px;overflow-x:auto;padding-bottom:16px;scroll-snap-type:x mandatory}.kursus{flex:0 0 min(260px,100%);scroll-snap-align:start;background:var(--card);border-radius:18px;padding:18px;display:flex;flex-direction:column;gap:10px;box-shadow:0 8px 24px #0a14360f}
+.kursus:first-child{background:#0046af;color:#fff}.kursus h3{margin:0;line-height:1.2}.kursus em{align-self:start;font:normal 700 .75rem/2 Urbanist,sans-serif;padding:0 10px;border-radius:99px;background:var(--lime);color:#0a1436}.kursus button{margin-top:auto;align-self:start}
+.sambut{background:#0046af;color:#fff;border-radius:18px;padding:16px 22px;margin:16px 0;border-right:60px solid var(--lime);text-transform:capitalize}.sambut h2{color:#fff;margin:0}
+.panel{background:var(--card);border-radius:18px;padding:18px}.panel h2{margin-top:0}
+@media(max-width:620px){.isi,.dash{grid-template-columns:minmax(0,1fr)}.samping{flex-direction:row;overflow-x:auto}.samping button{white-space:nowrap;border-left:0;border-bottom:3px solid var(--line)}}
 </style></head><body>
 <header><b>SOUNIX 2027</b><button id="menu" aria-label="Menu login">☰</button></header>
 <main id="app"></main>
@@ -77,13 +56,13 @@ const soal=[['Semua siswa rajin membaca. Dina siswa. Maka…',['Dina rajin memba
 const menus={admin:['Peserta','Panitia','Presensi','Informasi','Edit Homepage'],panitia:['Profil','ID Card','Presensi','Scan Barcode'],peserta:['Profil','Daftar Expo','Rasionalisasi SNBP','Latihan UTBK','Info']};
 
 function home(){
- const H=D.home,link=(i,l)=>`<button data-a="ke:s${i}">${l}</button>`;
- const arah=(i,ikon)=>`<details class="klip" id="s${i}"><summary>${esc(H[i][0])}<span aria-hidden="true">${ikon}</span><small>Baca</small></summary><p class="t">${esc(H[i][1])}</p></details>`;
- const kartuInfo=(id,ikon,tag,judul,isi)=>`<article class="kursus" id="${id}"><div class="gbr"><em>${tag}</em><span aria-hidden="true">${ikon}</span></div><h3>${esc(judul)}</h3>${isi}<button class="biru" data-a="go:login">Daftar expo ↗</button></article>`;
- return `<div class="bar">${link(0,'Kampus')}${link(1,'Jalur masuk')}${link(2,'Beasiswa')}${link(3,'Tips')}${link(4,'Alumni')}${link(5,'Expo')}<button class="biru" data-a="go:login">Masuk</button></div>
- <div class="depan"><div><h1>South Campus University Expo 2027</h1><button class="pil" data-a="ke:s5">Lihat expo <b>↗</b></button></div><div class="foto"><div aria-hidden="true">🎓</div><p>Daftar dan dapatkan kartu expo berbarcode</p></div></div>
- <div class="blok"><h2>Mulai kenali kuliahmu</h2><div class="deret">${arah(0,'🏛️')}${arah(1,'🧭')}${arah(2,'💰')}${arah(4,'🗺️')}</div></div>
- <h2>Persiapan dan expo</h2><div class="grid">${kartuInfo('s3','📝','SNBP / SNBT',H[3][0],`<p class="t">${esc(H[3][1])}</p>`)}${kartuInfo('s5','🎪','SOUNIX 2027',H[5][0],`<p class="t">${esc(H[5][1])}</p>`)}${kartuInfo('info','📣','Terbaru','Informasi dari panitia',infos())}</div>`;
+ const nama=['Kampus','Jalur masuk','Beasiswa','Tips SNBP/SNBT','Alumni','Expo 2027'];
+ const link=i=>`<button data-a="ke:s${i}">${nama[i]}</button>`;
+ const kartuInfo=(id,tag,judul,isi)=>`<article class="kursus" id="${id}"><h3>${esc(judul)}</h3><em>${tag}</em>${isi}<button class="p" data-a="go:login">Daftar expo</button></article>`;
+ return `<div class="bar"><button data-a="ke:app">Beranda</button>${nama.map((n,i)=>link(i)).join('')}<button class="p" data-a="go:login">Masuk</button></div>
+ <div class="depan"><div class="biru"><h1>South Campus University Expo 2027</h1><div class="cari"><select id="topik" aria-label="Pilih info">${nama.map((n,i)=>`<option value="s${i}">${n}</option>`).join('')}</select><button data-a="cari" aria-label="Lihat info">\u2192</button></div></div><div class="lime"><div aria-hidden="true">S</div></div></div>
+ <div class="judul"><h2><span>Info</span> kuliah terbaru</h2><div><button data-a="geser:-1" aria-label="Sebelumnya">\u2190</button> <button class="p" data-a="geser:1" aria-label="Berikutnya">\u2192</button></div></div>
+ <div class="isi"><div class="samping">${nama.map((n,i)=>link(i)).join('')}</div><div class="rel" id="rel">${D.home.map((h,i)=>kartuInfo('s'+i,nama[i],h[0],`<p class="t">${esc(h[1])}</p>`)).join('')}${kartuInfo('info','Pengumuman','Informasi dari panitia',infos())}</div></div>`;
 }
 function view(){
  if(tab=='login')return reg?`<h2>Daftar akun peserta</h2>${inp('nama','Nama lengkap')}${inp('kelas','Kelas')}${inp('email','Email','email')}${inp('user','Username')}${inp('pass','Password (min. 6)','password')}${btn('register','Daftar')} ${btn('toggle','Sudah punya akun','')}`
@@ -101,7 +80,7 @@ function view(){
  if(tab=='Rasionalisasi SNBP')h=inp('rata','Rata-rata rapor (0–100)','number')+inp('pres','Prestasi: 0 tidak ada, 1 kota, 2 provinsi, 3 nasional','number')+inp('dt','Daya tampung SNBP prodi','number')+inp('pm','Jumlah peminat tahun lalu','number')+btn('rasio','Hitung');
  if(tab=='Latihan UTBK')h=soal.map((s,i)=>`<div class="box">${i+1}. ${s[0]}<br><select id="q${i}" aria-label="Jawaban ${i+1}"><option value="">Pilih jawaban</option>${s[1].map((o,j)=>`<option value="${j}">${o}</option>`).join('')}</select></div>`).join('')+btn('nilai','Nilai jawaban');
  if(tab=='Info')h=infos();
- return `<h2>Dashboard ${me.role}</h2><nav>${menus[me.role].map(m=>`<button data-a="go:${m}" aria-current="${m==tab}">${m}</button>`).join('')}${btn('out','Keluar','')}</nav>${h}`;
+ return `<div class="sambut"><h2>Dashboard ${me.role}</h2></div><div class="dash"><nav class="samping">${menus[me.role].map(m=>`<button data-a="go:${m}" aria-current="${m==tab}">${m}</button>`).join('')}${btn('out','Keluar','')}</nav><div class="panel"><h2>${tab}</h2>${h}</div></div>`;
 }
 function render(){
  if(cam){cam.stop().catch(()=>{});cam=null}
@@ -116,14 +95,14 @@ async function foto(){const f=$('foto').files[0];if(!f)return '';const u=URL.cre
 function kartu(u){
  const c=document.createElement('canvas');c.width=1004;c.height=650;const x=c.getContext('2d');
  const f=(s,y,t,col='#0d2340',w=600)=>{x.fillStyle=col;x.font=`bold ${s}px sans-serif`;x.fillText(t,330,y,w)};
- x.fillStyle='#fff';x.fillRect(0,0,1004,650);x.fillStyle='#1247a6';x.fillRect(0,0,1004,150);x.fillStyle='#ffc531';x.fillRect(0,150,1004,16);
+ x.fillStyle='#fff';x.fillRect(0,0,1004,650);x.fillStyle='#0046af';x.fillRect(0,0,1004,150);x.fillStyle='#b6ff4a';x.fillRect(0,150,1004,16);
  x.fillStyle='#fff';x.font='bold 64px sans-serif';x.fillText('SOUNIX 2027',40,75);x.font='32px sans-serif';x.fillText('South Campus University Expo',40,125);
  x.fillStyle='#c5d5e8';x.fillRect(40,200,240,300);if(imgs[u.foto])x.drawImage(imgs[u.foto],40,200);
- f(46,245,u.nama);f(32,300,u.nim?u.jab+' | '+u.nim:'Kelas '+u.kelas);f(34,355,u.nim?'PANITIA':'PESERTA','#1247a6');
+ f(46,245,u.nama);f(32,300,u.nim?u.jab+' | '+u.nim:'Kelas '+u.kelas);f(34,355,u.nim?'PANITIA':'PESERTA','#0046af');
  const b=document.createElement('canvas');JsBarcode(b,u.kode,{format:'CODE128',width:4,height:120,fontSize:30});x.drawImage(b,(1004-b.width)/2,650-b.height);
  return c;
 }
-let dl=null;window.claude?.use('downloads').then(d=>dl=d);
+let dl=null;window.claude?.use?.('downloads').then(d=>dl=d);
 async function unduh(doc,name){try{if(dl)await dl.save({filename:name,data:doc.output('blob')});else doc.save(name)}catch(e){msg('Unduhan dibatalkan atau gagal.')}}
 function presensi(p){const hari=new Date().toLocaleDateString('id-ID');if(D.presensi.some(x=>x.nim==p.nim&&x.hari==hari))return p.nama+' sudah presensi hari ini.';D.presensi.push({nama:p.nama,nim:p.nim,jab:p.jab,hari,waktu:new Date().toLocaleString('id-ID')});save();return 'Presensi tercatat: '+p.nama}
 function cek(k){k=k.trim().toUpperCase();const p=D.peserta.find(x=>x.kode==k),n=D.panitia.find(x=>x.kode==k);
@@ -131,6 +110,7 @@ function cek(k){k=k.trim().toUpperCase();const p=D.peserta.find(x=>x.kode==k),n=
  msg(n?presensi(n):'TIDAK VALID: kode tidak ditemukan.')}
 const act={
  ke:i=>{const e=$(i);if(e.tagName=='DETAILS')e.open=true;e.scrollIntoView({behavior:'smooth'})},
+ cari:()=>act.ke(v('topik')),geser:n=>$('rel').scrollBy({left:280*n,behavior:'smooth'}),
  go:t=>{tab=t;reg=false;render()},toggle:()=>{reg=!reg;render()},out:()=>{me=null;tab='';render()},
  register(){const p={nama:v('nama'),kelas:v('kelas'),email:v('email').toLowerCase(),user:v('user').toLowerCase(),pass:v('pass'),foto:''};
   if(!p.nama||!p.kelas||!/.+@.+\..+/.test(p.email)||!p.user||p.pass.length<6)return msg('Lengkapi semua isian dengan benar (password minimal 6).');
