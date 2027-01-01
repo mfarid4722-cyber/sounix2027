@@ -32,7 +32,9 @@
 
         body {
             font-family: 'Inter', sans-serif;
-            background: linear-gradient(180deg, #38BDF8 0%, #BAE6FD 50%, #E0F2FE 100%);
+            background-image: linear-gradient(180deg, rgba(56, 189, 248, 0.72) 0%, rgba(186, 230, 253, 0.80) 50%, rgba(224, 242, 254, 0.90) 100%), url('souca.jpg');
+            background-size: cover;
+            background-position: center;
             background-attachment: fixed;
             overflow-x: hidden;
         }
@@ -207,8 +209,8 @@
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
             <!-- Logo -->
             <div onclick="showSection('home')" class="flex items-center gap-3 cursor-pointer">
-                <div class="w-10 h-10 rounded-2xl bg-gradient-to-b from-[#FDE047] to-[#F97316] border-2 border-[#581C47] text-[#3B122A] flex items-center justify-center font-display font-bold text-xl shadow-md">
-                    S
+                <div class="w-10 h-10 rounded-2xl bg-white border-2 border-[#581C47] overflow-hidden flex items-center justify-center shadow-md shrink-0">
+                    <img src="sounix.jpg" onerror="this.src='https://placehold.co/100x100/FDE047/3B122A?text=S'" alt="Logo SOUNIX" class="w-full h-full object-cover">
                 </div>
                 <div>
                     <h1 class="font-display font-bold text-lg leading-none tracking-wide">SOUNIX <span class="text-[#FACC15]">2027</span></h1>
