@@ -1,1330 +1,168 @@
-<!DOCTYPE html>
-<html lang="id">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>SOUNIX 2027 - South Campus University Expo</title>
-    <!-- Tailwind CSS -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    <!-- Google Fonts: Fredoka (Tema Edukasi Ceria) & Inter -->
-    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-    <!-- Font Awesome Icons -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-    <!-- JsBarcode for Real Barcode Generation -->
-    <script src="https://cdn.jsdelivr.net/npm/jsbarcode@3.11.6/dist/JsBarcode.all.min.js"></script>
-    <!-- jsPDF & AutoTable for PDF Export (A4, Margin 3-3-3-3, Times New Roman) -->
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.8.2/jspdf.plugin.autotable.min.js"></script>
-
-    <style>
-        /* Tema Visual: Bean's World Adventure (Biru Langit, Hijau Hutan, Kuning-Oranye Emas, Gelap Malam) */
-        :root {
-            --adv-sky: #38BDF8;
-            --adv-sky-deep: #0284C7;
-            --adv-forest-dark: #0B161E;
-            --adv-forest: #134E4A;
-            --adv-green: #4ADE80;
-            --adv-lime: #A3E635;
-            --adv-gold: #FACC15;
-            --adv-orange: #F97316;
-            --adv-plum: #581C47;
-        }
-
-        body {
-            font-family: 'Inter', sans-serif;
-            background-image: linear-gradient(180deg, rgba(14, 165, 233, 0.55) 0%, rgba(56, 189, 248, 0.45) 40%, rgba(186, 230, 253, 0.65) 100%), url('souca.jpg');
-            background-size: cover;
-            background-position: center top;
-            background-repeat: no-repeat;
-            background-attachment: fixed;
-            min-height: 100vh;
-            overflow-x: hidden;
-        }
-
-        .font-display {
-            font-family: 'Fredoka', sans-serif;
-        }
-
-        /* Background Hero Transparan agar souca.jpg di Body Menyatu Sampai Bawah */
-        .souca-banner-bg {
-            background: transparent;
-            position: relative;
-        }
-
-        /* Header Bentuk Melengkung Organik + Aksen Daun */
-        .header-organic {
-            position: relative;
-            background: linear-gradient(90deg, #0284C7 0%, #0EA5E9 50%, #0284C7 100%);
-            border-bottom: 4px solid #581C47;
-            border-bottom-left-radius: 28px;
-            border-bottom-right-radius: 38px;
-            box-shadow: 0 8px 20px rgba(88, 28, 71, 0.25);
-        }
-
-        /* Efek Teks Judul 3D Ala "BEAN'S WORLD ADVENTURE" */
-        .text-3d-adventure {
-            background: linear-gradient(180deg, #FEF08A 0%, #FACC15 55%, #F97316 100%);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            filter: drop-shadow(0px 4px 0px #581C47) drop-shadow(0px 7px 0px #2E1025) drop-shadow(0px 12px 20px rgba(0, 0, 0, 0.55));
-            letter-spacing: 0.5px;
-        }
-
-        .text-3d-adventure-sub {
-            color: #A3E635;
-            text-shadow:
-                0px 3px 0 #14532D,
-                0px 6px 0 #052E16,
-                0px 10px 18px rgba(0, 0, 0, 0.5);
-        }
-
-        /* Tombol 3D Chunky Ala Game Petualangan */
-        .btn-adv-gold {
-            background: linear-gradient(180deg, #FDE047 0%, #F59E0B 100%);
-            color: #3B122A;
-            border: 3px solid #581C47;
-            box-shadow: 0 5px 0 #581C47, 0 10px 20px rgba(0, 0, 0, 0.35);
-            transition: transform 0.12s ease, box-shadow 0.12s ease;
-        }
-        .btn-adv-gold:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 7px 0 #581C47, 0 14px 24px rgba(0, 0, 0, 0.4);
-        }
-        .btn-adv-gold:active {
-            transform: translateY(3px);
-            box-shadow: 0 2px 0 #581C47;
-        }
-
-        .btn-adv-green {
-            background: linear-gradient(180deg, #A3E635 0%, #22C55E 100%);
-            color: #052E16;
-            border: 3px solid #14532D;
-            box-shadow: 0 5px 0 #14532D, 0 10px 20px rgba(0, 0, 0, 0.3);
-            transition: transform 0.12s ease, box-shadow 0.12s ease;
-        }
-        .btn-adv-green:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 7px 0 #14532D;
-        }
-        .btn-adv-green:active {
-            transform: translateY(3px);
-            box-shadow: 0 2px 0 #14532D;
-        }
-
-        /* Efek Ilustrasi Digital Ala Ibis Paint X (Outline & Cel-Shading Vibe) */
-        .ibis-paint-style {
-            filter: contrast(1.18) saturate(1.45) brightness(1.03);
-            transition: filter 0.3s ease;
-        }
-        .ibis-paint-frame {
-            position: relative;
-            border: 5px solid #581C47 !important;
-            box-shadow: 0px 8px 0px #2E1025, 0px 18px 35px rgba(0, 0, 0, 0.55) !important;
-        }
-        .ibis-paint-frame::after {
-            content: '';
-            position: absolute;
-            inset: 0;
-            background: repeating-linear-gradient(
-                -45deg,
-                rgba(255, 255, 255, 0.04) 0px,
-                rgba(255, 255, 255, 0.04) 2px,
-                transparent 2px,
-                transparent 6px
-            );
-            pointer-events: none;
-        }
-
-        /* Animasi Teks Bergerak (Marquee & Float) */
-        @keyframes marquee-scroll {
-            0% { transform: translateX(100%); }
-            100% { transform: translateX(-100%); }
-        }
-        .animate-marquee {
-            display: inline-block;
-            white-space: nowrap;
-            animation: marquee-scroll 18s linear infinite;
-        }
-        .animate-marquee:hover {
-            animation-play-state: paused;
-        }
-
-        @keyframes float-text {
-            0%, 100% { transform: translateY(0px); }
-            50% { transform: translateY(-6px); }
-        }
-        .animate-float {
-            animation: float-text 3s ease-in-out infinite;
-        }
-
-        /* Desain Kartu 85x55 mm (Rasio ID Card Standar CR80) */
-        .id-card-85x55 {
-            width: 85mm;
-            height: 55mm;
-            box-sizing: border-box;
-            position: relative;
-            overflow: hidden;
-            border-radius: 3.5mm;
-            background: linear-gradient(135deg, #FDE047 0%, #4ADE80 55%, #0284C7 100%);
-            border: 2px solid #581C47;
-            box-shadow: 0 10px 25px rgba(0,0,0,0.25);
-        }
-
-        /* Background Dashboard Ala Poster Petualangan Langit Cerah dengan foto souca.jpg */
-        .dashboard-poster-bg {
-            background-image: linear-gradient(180deg, rgba(14, 165, 233, 0.55) 0%, rgba(125, 211, 252, 0.65) 50%, rgba(224, 242, 254, 0.92) 100%), url('souca.jpg');
-            background-size: cover;
-            background-position: center;
-            background-attachment: fixed;
-        }
-
-        .text-3d-cream {
-            color: #FEFCE8;
-            text-shadow:
-                0px 4px 0px #581C47,
-                0px 8px 0px #2E1025,
-                0px 14px 24px rgba(0, 0, 0, 0.45);
-            letter-spacing: 1px;
-        }
-
-        /* Print Styles khusus Kartu 85x55 mm */
-        @media print {
-            body * {
-                visibility: hidden;
-            }
-            #print-area, #print-area * {
-                visibility: visible;
-            }
-            #print-area {
-                position: fixed;
-                left: 0;
-                top: 0;
-                width: 85mm !important;
-                height: 55mm !important;
-                margin: 0 !important;
-                padding: 0 !important;
-                box-shadow: none !important;
-                -webkit-print-color-adjust: exact !important;
-                print-color-adjust: exact !important;
-            }
-        }
-    </style>
-</head>
-<body class="text-slate-800">
-
-    <!-- ==================== HEADER / NAVBAR (ORGANIK + AKSEN DAUN) ==================== -->
-    <header class="sticky top-0 z-50 header-organic text-white overflow-visible">
-        <!-- Aksen Bentuk Geometris & Daun Dekoratif -->
-        <svg class="absolute -bottom-5 left-6 w-12 h-8 text-[#4ADE80] drop-shadow pointer-events-none" viewBox="0 0 60 40" fill="currentColor">
-            <path d="M5,35 C5,10 30,2 55,12 C45,32 22,38 5,35 Z" stroke="#14532D" stroke-width="3"/>
-            <path d="M10,32 Q30,20 50,14" stroke="#14532D" stroke-width="2" fill="none"/>
-        </svg>
-        <svg class="absolute -bottom-4 right-24 w-10 h-7 text-[#A3E635] drop-shadow pointer-events-none rotate-12" viewBox="0 0 60 40" fill="currentColor">
-            <path d="M55,35 C55,10 30,2 5,12 C15,32 38,38 55,35 Z" stroke="#14532D" stroke-width="3"/>
-        </svg>
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between relative z-10">
-            <!-- Logo -->
-            <div onclick="showSection('home')" class="flex items-center gap-3 cursor-pointer">
-                <div class="w-10 h-10 rounded-2xl bg-white border-2 border-[#581C47] overflow-hidden flex items-center justify-center shadow-md shrink-0">
-                    <img src="sounix.jpg" onerror="this.src='https://placehold.co/100x100/FDE047/3B122A?text=S'" alt="Logo SOUNIX" class="w-full h-full object-cover">
-                </div>
-                <div>
-                    <h1 class="font-display font-bold text-lg leading-none tracking-wide">SOUNIX <span class="text-[#FACC15]">2027</span></h1>
-                    <p class="text-[9px] text-sky-100 uppercase tracking-widest font-bold">Campus Adventure</p>
-                </div>
-            </div>
-
-            <!-- Tombol Garis 3 Pojok Kanan Atas (Wajib Login) -->
-            <button onclick="handleHamburgerClick()" class="px-4 py-2 rounded-2xl btn-adv-gold flex items-center gap-2 font-display font-bold text-xs uppercase tracking-wider" title="Menu / Login">
-                <span id="nav-user-label" class="hidden sm:inline">Menu</span>
-                <i class="fa-solid fa-bars text-base"></i>
-            </button>
-        </div>
-    </header>
-
-    <!-- ==================== NOTIFICATION TOAST ==================== -->
-    <div id="toast-container" class="fixed bottom-5 right-5 z-[100] flex flex-col gap-2"></div>
-
-    <!-- ==================== MAIN CONTENT: HOMEPAGE (TEMA PETUALANGAN) ==================== -->
-    <main id="section-home" class="block min-h-screen bg-transparent text-slate-800">
-
-        <!-- 1. HERO SECTION (BERSIH, TANPA KOTAK PERSEGI & TANPA GARIS BIRU) -->
-        <section class="souca-banner-bg py-14 sm:py-24 px-4 sm:px-6 lg:px-8">
-            <!-- Marquee Teks Bergerak -->
-            <div class="max-w-7xl mx-auto mb-12">
-                <div class="bg-white/85 backdrop-blur-sm border-2 border-[#581C47] rounded-full py-2 px-5 overflow-hidden shadow-lg">
-                    <div class="animate-marquee font-bold text-xs tracking-wide text-[#0369A1]">
-                        <i class="fa-solid fa-compass text-[#F59E0B] mr-2"></i>
-                        SOUTH CAMPUS UNIVERSITY EXPO (SOUNIX) 2027 &nbsp;•&nbsp;
-                        <i class="fa-solid fa-calendar-days text-[#16A34A] mx-2"></i> 16 - 17 Januari 2027 &nbsp;•&nbsp;
-                        <i class="fa-solid fa-location-dot text-[#F97316] mx-2"></i> Gedung Aula Utama South Campus Hall &nbsp;•&nbsp;
-                        <i class="fa-solid fa-id-card text-[#0284C7] mx-2"></i> Daftar Sekarang & Cetak Kartu Expo Ber-Barcode (85x55 mm)!
-                    </div>
-                </div>
-            </div>
-
-            <div class="max-w-3xl mx-auto text-center space-y-6">
-                <div class="inline-block px-4 py-1.5 rounded-full bg-white/90 border-2 border-[#581C47] text-[#0284C7] font-display font-bold text-xs uppercase tracking-widest shadow">
-                    <i class="fa-solid fa-map mr-1 text-[#F59E0B]"></i> SOUNIX WORLD 2027
-                </div>
-                <h2 class="font-display font-bold text-4xl sm:text-5xl lg:text-6xl leading-none animate-float">
-                    <span class="block text-2xl sm:text-3xl text-3d-adventure-sub mb-1">PETUALANGAN</span>
-                    <span class="text-3d-adventure">KAMPUS IMPIAN</span>
-                </h2>
-                <p class="text-[#0C4A6E] text-sm sm:text-base max-w-xl mx-auto leading-relaxed font-semibold bg-white/75 backdrop-blur-sm p-4 rounded-2xl border-2 border-white/60 shadow">
-                    Portal resmi informasi Perguruan Tinggi di Indonesia, Jalur Masuk SNBP/SNBT, Beasiswa 2027, serta pendaftaran Kartu Expo SOUNIX ber-Barcode.
-                </p>
-                <div class="flex flex-wrap justify-center gap-4 pt-2">
-                    <button onclick="openAuthModal('register')" class="px-8 py-3.5 rounded-2xl btn-adv-gold font-display font-bold text-sm uppercase tracking-wider">
-                        <i class="fa-solid fa-play mr-1.5"></i> Daftar Sekarang
-                    </button>
-                    <button onclick="openAuthModal('login')" class="px-8 py-3.5 rounded-2xl btn-adv-green font-display font-bold text-sm uppercase tracking-wider">
-                        <i class="fa-solid fa-right-to-bracket mr-1.5"></i> Login Portal
-                    </button>
-                </div>
-            </div>
-        </section>
-
-        <!-- 2. SECTION 3 KARTU UNGGULAN (TENGAH MENONJOL ALA REFERENSI) -->
-        <section id="unggulan" class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
-            <div class="text-center max-w-2xl mx-auto mb-14">
-                <h2 class="font-display font-bold text-3xl sm:text-4xl text-3d-adventure">Persiapkan Petualanganmu</h2>
-                <p class="text-[#0C4A6E] font-medium text-sm mt-2">Tiga pos utama yang bisa kamu jelajahi melalui South Campus University Expo 2027.</p>
-            </div>
-
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 items-center">
-                <!-- Kartu Kiri -->
-                <div class="bg-white/90 border-4 border-[#0284C7] rounded-3xl p-6 text-center shadow-xl">
-                    <div class="w-16 h-16 mx-auto mb-4 rounded-2xl bg-[#0284C7] text-[#FDE047] flex items-center justify-center text-2xl border-3 border-[#581C47] shadow">
-                        <i class="fa-solid fa-building-columns"></i>
-                    </div>
-                    <h3 class="font-display font-bold text-xl text-[#0C4A6E]">50+ Perguruan Tinggi</h3>
-                    <p class="text-xs text-slate-600 mt-2">Kenali profil PTN & PTS terbaik di Indonesia langsung dari alumninya.</p>
-                </div>
-
-                <!-- Kartu Tengah Menonjol -->
-                <div class="bg-[#FEFCE8] text-[#111827] rounded-3xl overflow-hidden shadow-2xl transform md:-translate-y-4 border-4 border-[#581C47]">
-                    <div class="p-8 text-center">
-                        <div class="w-20 h-20 mx-auto mb-4 rounded-2xl bg-gradient-to-b from-[#4ADE80] to-[#16A34A] text-[#FEF08A] flex items-center justify-center text-3xl shadow-lg border-4 border-[#14532D]">
-                            <i class="fa-solid fa-award"></i>
-                        </div>
-                        <p class="text-[11px] font-bold uppercase tracking-widest text-[#581C47]">Program Unggulan</p>
-                        <h3 class="font-display font-bold text-2xl text-[#14532D] mt-1">Beasiswa & SNBP</h3>
-                        <p class="text-sm text-slate-600 mt-3 leading-relaxed">
-                            Panduan lengkap KIP-Kuliah, Beasiswa Unggulan, serta kalkulator rasionalisasi SNBP & latihan UTBK.
-                        </p>
-                    </div>
-                    <button onclick="openAuthModal('register')" class="w-full py-4 btn-adv-gold rounded-none border-x-0 border-b-0 font-display font-bold text-sm uppercase tracking-wider">
-                        Mulai Sekarang
-                    </button>
-                </div>
-
-                <!-- Kartu Kanan -->
-                <div class="bg-white/90 border-4 border-[#0284C7] rounded-3xl p-6 text-center shadow-xl">
-                    <div class="w-16 h-16 mx-auto mb-4 rounded-2xl bg-[#F97316] text-white flex items-center justify-center text-2xl border-3 border-[#581C47] shadow">
-                        <i class="fa-solid fa-lightbulb"></i>
-                    </div>
-                    <h3 class="font-display font-bold text-xl text-[#0C4A6E]">Tips & Trik SNBT</h3>
-                    <p class="text-xs text-slate-600 mt-2">Strategi pemilihan jurusan dan manajemen waktu menghadapi UTBK 2027.</p>
-                </div>
-            </div>
-        </section>
-
-        <!-- 3. SECTION RADAR ALUMNI (MENYATU DENGAN BACKGROUND, TANPA GARIS BIRU) -->
-        <section id="radar-alumni" class="bg-transparent py-20 px-4 sm:px-6 lg:px-8">
-            <div class="max-w-5xl mx-auto">
-                <div class="text-center mb-10">
-                    <h2 class="font-display font-bold text-3xl sm:text-4xl text-3d-adventure-sub">Radar Persebaran Alumni</h2>
-                    <p class="text-[#0C4A6E] font-medium text-sm mt-2">Daftar perwakilan kampus dan alumni yang siap berbagi pengalaman di SOUNIX 2027.</p>
-                </div>
-
-                <div class="overflow-x-auto rounded-3xl border-4 border-[#581C47] bg-white shadow-2xl">
-                    <table class="w-full text-left text-sm text-slate-800">
-                        <thead class="bg-[#0284C7] text-white text-xs uppercase tracking-wider">
-                            <tr>
-                                <th class="p-4">No</th>
-                                <th class="p-4">Perguruan Tinggi</th>
-                                <th class="p-4">Jalur Masuk</th>
-                                <th class="p-4">Jumlah Alumni</th>
-                                <th class="p-4">Status Booth</th>
-                            </tr>
-                        </thead>
-                        <tbody class="divide-y divide-sky-100">
-                            <tr class="hover:bg-sky-50 transition">
-                                <td class="p-4 font-bold text-[#0284C7]">1</td>
-                                <td class="p-4 font-bold">Universitas Indonesia (UI)</td>
-                                <td class="p-4 text-slate-600">SNBP / SNBT</td>
-                                <td class="p-4">24 Alumni</td>
-                                <td class="p-4 text-emerald-600 font-bold">Tersedia</td>
-                            </tr>
-                            <tr class="hover:bg-sky-50 transition">
-                                <td class="p-4 font-bold text-[#0284C7]">2</td>
-                                <td class="p-4 font-bold">Institut Teknologi Bandung (ITB)</td>
-                                <td class="p-4 text-slate-600">SNBT / Mandiri</td>
-                                <td class="p-4">18 Alumni</td>
-                                <td class="p-4 text-emerald-600 font-bold">Tersedia</td>
-                            </tr>
-                            <tr class="bg-gradient-to-r from-[#FEF08A] to-[#FDE047] text-[#3B122A] font-bold">
-                                <td class="p-4">3</td>
-                                <td class="p-4">Universitas Gadjah Mada (UGM)</td>
-                                <td class="p-4 text-[#581C47]">SNBP / SNBT / UM</td>
-                                <td class="p-4">31 Alumni</td>
-                                <td class="p-4 text-[#14532D]">Booth Favorit</td>
-                            </tr>
-                            <tr class="hover:bg-sky-50 transition">
-                                <td class="p-4 font-bold text-[#0284C7]">4</td>
-                                <td class="p-4 font-bold">Institut Teknologi Sepuluh Nopember (ITS)</td>
-                                <td class="p-4 text-slate-600">SNBP / SNBT</td>
-                                <td class="p-4">15 Alumni</td>
-                                <td class="p-4 text-emerald-600 font-bold">Tersedia</td>
-                            </tr>
-                        </tbody>
-                    </table>
-                </div>
-            </div>
-        </section>
-
-        <!-- 4. SECTION AKSI CEPAT (SINGLE BAR ALA REFERENSI) -->
-        <section id="daftar-cepat" class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-20 text-center">
-            <h2 class="font-display font-bold text-3xl text-3d-adventure">Rencanakan Jalur Masukmu</h2>
-            <p class="text-[#0C4A6E] font-medium text-sm mt-2 mb-8">Masuk ke dashboard peserta untuk menghitung rasionalisasi SNBP dan akses info terbaru dari admin.</p>
-
-            <div class="bg-[#FEFCE8] rounded-3xl overflow-hidden shadow-2xl border-4 border-[#581C47] flex flex-col sm:flex-row items-stretch">
-                <div class="flex-1 p-6 text-left text-[#111827] flex items-center justify-between gap-4">
-                    <div>
-                        <p class="text-xs font-bold uppercase text-[#581C47]">Tanggal Acara</p>
-                        <p class="font-display font-bold text-xl text-[#14532D]">16 - 17 Januari 2027</p>
-                    </div>
-                    <div class="text-right">
-                        <p class="text-xs font-bold uppercase text-[#581C47]">Lokasi</p>
-                        <p class="font-bold text-sm text-[#0284C7]">South Campus Hall</p>
-                    </div>
-                </div>
-                <button onclick="openAuthModal('register')" class="px-9 py-5 btn-adv-gold rounded-none border-y-0 border-r-0 font-display font-bold text-base uppercase tracking-wider">
-                    Daftar Expo
-                </button>
-            </div>
-        </section>
-
-        <!-- 5. SECTION INFORMASI DINAMIS (DIKELOLA ADMIN) -->
-        <section id="tiket-expo" class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pb-20">
-            <div class="flex flex-wrap items-end justify-between gap-4 mb-8">
-                <div>
-                    <h2 class="font-display font-bold text-3xl text-[#0C4A6E]">Informasi Resmi SOUNIX 2027</h2>
-                    <p class="text-[#0369A1] font-medium text-sm mt-1">Semua pengumuman diterbitkan langsung oleh Administrator.</p>
-                </div>
-            </div>
-            <div id="homepage-dynamic-content" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-                <!-- Rendered by JS from State -->
-            </div>
-        </section>
-
-        <!-- Footer -->
-        <footer class="bg-[#0284C7] text-sky-50 py-8 px-4 text-center text-xs border-t-4 border-[#581C47]">
-            <p class="font-display font-bold text-white text-lg">SOUNIX <span class="text-[#FACC15]">2027</span></p>
-            <p class="mt-1">© 2027 South Campus University Expo. All rights reserved.</p>
-        </footer>
-    </main>
-
-    <!-- ==================== MODAL LOGIN & REGISTER (1 FORM MASUKAN) ==================== -->
-    <div id="auth-modal" class="fixed inset-0 z-[90] hidden items-center justify-center bg-sky-900/50 backdrop-blur-sm p-4">
-        <div class="bg-[#FEFCE8] rounded-[2rem] w-full max-w-md overflow-hidden border-4 border-[#581C47] shadow-[0_12px_0_#2E1025,0_25px_50px_rgba(0,0,0,0.35)]">
-            <!-- Header Modal -->
-            <div class="bg-gradient-to-r from-[#0284C7] to-[#38BDF8] text-white p-5 flex justify-between items-center border-b-4 border-[#581C47]">
-                <div>
-                    <h3 id="auth-modal-title" class="font-display font-bold text-2xl text-[#FEF08A] drop-shadow-[0_2px_0_#581C47]">Masuk SOUNIX 2027</h3>
-                    <p class="text-xs text-sky-50 font-semibold">Admin, Panitia & Peserta dalam satu pintu</p>
-                </div>
-                <button onclick="closeAuthModal()" class="w-9 h-9 rounded-full bg-white/25 hover:bg-white/40 border-2 border-[#581C47] text-white flex items-center justify-center transition">
-                    <i class="fa-solid fa-xmark"></i>
-                </button>
-            </div>
-
-            <!-- Form Login -->
-            <form id="form-login" onsubmit="handleLogin(event)" class="p-6 space-y-4">
-                <div>
-                    <label class="block text-sm font-bold text-[#14532D] mb-1">Username / Email</label>
-                    <input type="text" id="login-username" required placeholder="Masukkan username atau email" class="w-full px-4 py-3 rounded-2xl bg-white border-2 border-[#581C47]/40 focus:border-[#0284C7] focus:ring-2 focus:ring-sky-200 outline-none font-medium">
-                </div>
-                <div>
-                    <label class="block text-sm font-bold text-[#14532D] mb-1">Password</label>
-                    <input type="password" id="login-password" required placeholder="Masukkan password" class="w-full px-4 py-3 rounded-2xl bg-white border-2 border-[#581C47]/40 focus:border-[#0284C7] focus:ring-2 focus:ring-sky-200 outline-none font-medium">
-                </div>
-                <button type="submit" class="w-full py-3.5 rounded-2xl btn-adv-green font-display font-bold text-lg uppercase tracking-wide">
-                    <i class="fa-solid fa-right-to-bracket mr-1.5"></i> Login Sekarang
-                </button>
-                <div class="text-center pt-2 text-sm text-[#581C47] font-medium">
-                    Peserta belum punya akun?
-                    <button type="button" onclick="switchAuthMode('register')" class="text-[#0284C7] font-bold hover:underline">Daftar di sini</button>
-                </div>
-            </form>
-
-            <!-- Form Register Peserta -->
-            <form id="form-register" onsubmit="handleRegisterPeserta(event)" class="p-6 space-y-4 hidden">
-                <div>
-                    <label class="block text-sm font-bold text-[#14532D] mb-1">Nama Lengkap</label>
-                    <input type="text" id="reg-nama" required placeholder="Contoh: Budi Santoso" class="w-full px-4 py-2.5 rounded-2xl bg-white border-2 border-[#581C47]/40 focus:border-[#0284C7] focus:ring-2 focus:ring-sky-200 outline-none font-medium">
-                </div>
-                <div>
-                    <label class="block text-sm font-bold text-[#14532D] mb-1">Kelas</label>
-                    <input type="text" id="reg-kelas" required placeholder="Contoh: XII IPA 1" class="w-full px-4 py-2.5 rounded-2xl bg-white border-2 border-[#581C47]/40 focus:border-[#0284C7] focus:ring-2 focus:ring-sky-200 outline-none font-medium">
-                </div>
-                <div>
-                    <label class="block text-sm font-bold text-[#14532D] mb-1">Email (Username Login)</label>
-                    <input type="email" id="reg-email" required placeholder="budi@email.com" class="w-full px-4 py-2.5 rounded-2xl bg-white border-2 border-[#581C47]/40 focus:border-[#0284C7] focus:ring-2 focus:ring-sky-200 outline-none font-medium">
-                </div>
-                <div>
-                    <label class="block text-sm font-bold text-[#14532D] mb-1">Buat Password</label>
-                    <input type="password" id="reg-password" required placeholder="Minimal 6 karakter" class="w-full px-4 py-2.5 rounded-2xl bg-white border-2 border-[#581C47]/40 focus:border-[#0284C7] focus:ring-2 focus:ring-sky-200 outline-none font-medium">
-                </div>
-                <button type="submit" class="w-full py-3.5 rounded-2xl btn-adv-gold font-display font-bold text-lg uppercase tracking-wide">
-                    <i class="fa-solid fa-user-plus mr-1.5"></i> Daftar Akun Peserta
-                </button>
-                <div class="text-center pt-1 text-sm text-[#581C47] font-medium">
-                    Sudah punya akun?
-                    <button type="button" onclick="switchAuthMode('login')" class="text-[#0284C7] font-bold hover:underline">Login di sini</button>
-                </div>
-            </form>
-        </div>
-    </div>
-
-    <!-- ==================== DASHBOARD CONTAINER ==================== -->
-    <div id="section-dashboard" class="hidden min-h-screen dashboard-poster-bg relative">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 relative z-10">
-
-            <!-- Poster Header ala "SMAWA GOES TO" -->
-            <div class="text-center mb-8">
-                <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/15 backdrop-blur border border-white/30 text-[#FEFCE8] text-xs font-bold uppercase tracking-widest mb-3">
-                    <i class="fa-solid fa-location-dot text-orange-400"></i> South Campus University Expo
-                </div>
-                <h1 class="font-display font-bold text-4xl sm:text-5xl text-3d-cream uppercase leading-none">
-                    SOUNIX <span class="text-[#A3E635]">GOES TO</span> 2027
-                </h1>
-            </div>
-
-            <!-- Bar Info Akun (Model Kotak Label Krem Tengah) -->
-            <div class="bg-[#FEFCE8] rounded-[2rem] p-5 sm:p-6 shadow-2xl border-4 border-[#0F766E] flex flex-wrap items-center justify-between gap-4 mb-7 max-w-4xl mx-auto">
-                <div class="flex items-center gap-4">
-                    <div id="dash-avatar" class="w-14 h-14 rounded-2xl bg-[#0F766E] text-[#FEFCE8] flex items-center justify-center font-display font-bold text-2xl shadow-md border-2 border-[#A3E635]">
-                        A
-                    </div>
-                    <div>
-                        <h2 id="dash-user-name" class="font-display font-bold text-2xl text-[#0F766E]">Nama Pengguna</h2>
-                        <span id="dash-user-role" class="inline-block px-3 py-0.5 rounded-full text-xs font-bold bg-teal-100 text-[#0F766E] uppercase tracking-wider">Role</span>
-                    </div>
-                </div>
-                <div class="flex gap-2">
-                    <button onclick="showSection('home')" class="px-5 py-2.5 rounded-full bg-white hover:bg-teal-50 text-[#0F766E] border-2 border-[#0F766E]/30 font-bold text-sm transition">
-                        <i class="fa-solid fa-house mr-1"></i> Homepage
-                    </button>
-                    <button onclick="logout()" class="px-5 py-2.5 rounded-full bg-orange-500 hover:bg-orange-600 text-white font-bold text-sm shadow transition">
-                        <i class="fa-solid fa-right-from-bracket mr-1"></i> Logout
-                    </button>
-                </div>
-            </div>
-
-            <!-- Tabs Navigasi Dashboard -->
-            <div id="dash-tabs" class="flex flex-wrap justify-center gap-2.5 mb-6"></div>
-
-            <!-- Isi Dashboard -->
-            <div id="dash-content" class="bg-[#FEFCE8]/95 backdrop-blur rounded-[2rem] p-6 sm:p-8 shadow-2xl border-4 border-white/80 min-h-[450px]">
-                <!-- Dynamic Content -->
-            </div>
-
-            <!-- Footer Bar Poster ala Referensi -->
-            <div class="mt-8 bg-[#042F2E]/80 backdrop-blur border border-white/30 rounded-2xl px-6 py-4 text-center text-[#FEFCE8] text-xs font-bold tracking-wider flex flex-wrap justify-center items-center gap-6">
-                <span><i class="fa-solid fa-calendar-days text-[#A3E635] mr-1.5"></i> 16 - 17 JANUARI 2027</span>
-                <span><i class="fa-solid fa-map-pin text-orange-400 mr-1.5"></i> Gedung Aula Utama South Campus Hall</span>
-                <span><i class="fa-solid fa-id-card text-[#A3E635] mr-1.5"></i> Portal Resmi SOUNIX 2027</span>
-            </div>
-        </div>
-    </div>
-
-    <!-- Area Khusus Print Kartu 85x55 mm -->
-    <div id="print-area-wrapper" class="hidden">
-        <div id="print-area"></div>
-    </div>
-
-    <!-- ==================== JAVASCRIPT APPLICATION LOGIC ==================== -->
-    <script>
-        // ==================== DATA STATE AWAL ====================
-        const appState = {
-            currentUser: null, // { role: 'admin'|'panitia'|'peserta', data: {...} }
-            currentTab: '',
-            homepageInfo: [
-                {
-                    id: 'ptn-info',
-                    category: 'Perguruan Tinggi di Indonesia',
-                    icon: 'fa-building-columns',
-                    color: 'bg-blue-600',
-                    title: '50+ Kampus PTN & PTS Terbaik',
-                    content: 'Kenali lebih dekat UI, ITB, UGM, ITS, Unpad, Undip, dan berbagai perguruan tinggi unggulan lainnya di Indonesia langsung bersama mahasiswa dan alumninya.'
-                },
-                {
-                    id: 'jalur-masuk',
-                    category: 'Jalur Masuk & Beasiswa',
-                    icon: 'fa-award',
-                    color: 'bg-amber-500',
-                    title: 'Panduan SNBP, SNBT & Beasiswa 2027',
-                    content: 'Informasi lengkap mengenai jalur seleksi masuk kuliah, syarat KIP-Kuliah, Beasiswa Unggulan, LPDP, hingga beasiswa swasta untuk calon mahasiswa baru.'
-                },
-                {
-                    id: 'tips-snbt',
-                    category: 'Tips & Trik SNBP/SNBT',
-                    icon: 'fa-lightbulb',
-                    color: 'bg-emerald-600',
-                    title: 'Strategi Lolos Kampus Impian',
-                    content: 'Pelajari cara menyusun strategi pemilihan jurusan, analisis nilai rapor SNBP, manajemen waktu saat UTBK-SNBT, serta latihan soal terarah.'
-                },
-                {
-                    id: 'alumni',
-                    category: 'Persebaran Alumni',
-                    icon: 'fa-map-location-dot',
-                    color: 'bg-purple-600',
-                    title: 'Jejak Alumni di Seluruh Nusantara',
-                    content: 'Lihat sebaran alumni yang berhasil diterima di berbagai jurusan favorit dan dapatkan inspirasi langsung dari pengalaman perjuangan mereka.'
-                },
-                {
-                    id: 'info-expo',
-                    category: 'Info Expo SOUNIX 2027',
-                    icon: 'fa-calendar-star',
-                    color: 'bg-[#0047AB]',
-                    title: 'Jadwal & Lokasi SOUNIX 2027',
-                    content: 'Catat tanggalnya! 16 - 17 Januari 2027 di Gedung Aula Utama South Campus Hall. Daftar sekarang untuk mendapatkan Kartu Expo ber-Barcode (85x55 mm).'
-                }
-            ],
-            panitiaList: [
-                {
-                    id: 'PAN-001',
-                    username: 'panitia1',
-                    password: '123456',
-                    nama: 'Rizky Pratama',
-                    nim: '2308107010012',
-                    jabatan: 'Koordinator Acara',
-                    foto: 'https://placehold.co/150x180/0047AB/FFFFFF?text=FOTO',
-                    waktuPresensi: '2027-01-01 07:45:10',
-                    hadir: true
-                },
-                {
-                    id: 'PAN-002',
-                    username: 'panitia2',
-                    password: '123456',
-                    nama: 'Siti Aisyah',
-                    nim: '2308107010045',
-                    jabatan: 'Divisi Humas & Registrasi',
-                    foto: 'https://placehold.co/150x180/F59E0B/002D72?text=FOTO',
-                    waktuPresensi: '-',
-                    hadir: false
-                }
-            ],
-            pesertaList: [
-                {
-                    id: 'PST-001',
-                    nama: 'Ahmad Fauzi',
-                    kelas: 'XII IPA 2',
-                    email: 'ahmad@siswa.sch.id',
-                    password: '123456',
-                    expoRegistered: true,
-                    barcode: 'SNX2027-1001',
-                    validated: false,
-                    foto: 'https://placehold.co/150x180/FFC107/0047AB?text=PESERTA'
-                }
-            ],
-            utbkQuestions: [
-                {
-                    q: 'Jika 2x + 5 = 17, maka berapakah nilai dari 3x - 4?',
-                    options: ['10', '14', '16', '18'],
-                    answer: 1
-                },
-                {
-                    q: 'Sinonim dari kata "ABOLISI" adalah...',
-                    options: ['Penghapusan', 'Penambahan', 'Penggabungan', 'Pemisahan'],
-                    answer: 0
-                },
-                {
-                    q: 'Semua siswa kelas XII mengikuti Tryout. Budi adalah siswa kelas XII. Kesimpulan yang tepat adalah...',
-                    options: ['Budi tidak ikut Tryout', 'Budi mengikuti Tryout', 'Sebagian siswa ikut', 'Tidak dapat disimpulkan'],
-                    answer: 1
-                }
-            ]
-        };
-
-        // ==================== UTILITIES ====================
-        function showToast(message, type = 'success') {
-            const container = document.getElementById('toast-container');
-            const colors = {
-                success: 'bg-emerald-600 text-white',
-                error: 'bg-red-600 text-white',
-                info: 'bg-[#0047AB] text-white'
-            };
-            const toast = document.createElement('div');
-            toast.className = `px-5 py-3 rounded-xl shadow-xl font-semibold text-sm flex items-center gap-2 transition transform translate-y-2 ${colors[type] || colors.info}`;
-            toast.innerHTML = `<i class="fa-solid ${type === 'error' ? 'fa-circle-exclamation' : 'fa-circle-check'}"></i> ${message}`;
-            container.appendChild(toast);
-            setTimeout(() => {
-                toast.remove();
-            }, 3500);
-        }
-
-        function showSection(section) {
-            document.getElementById('section-home').classList.toggle('hidden', section !== 'home');
-            document.getElementById('section-dashboard').classList.toggle('hidden', section !== 'dashboard');
-            window.scrollTo({ top: 0, behavior: 'smooth' });
-        }
-
-        // Render Homepage Dynamic Content (Kartu Grid Gaya Petualangan)
-        function renderHomepageInfo() {
-            const container = document.getElementById('homepage-dynamic-content');
-            container.innerHTML = appState.homepageInfo.map((item, idx) => `
-                <div id="${item.id}" class="bg-[#FEFCE8] rounded-3xl p-6 border-4 border-[#581C47] shadow-xl flex flex-col justify-between">
-                    <div>
-                        <div class="flex items-start justify-between gap-3 mb-4">
-                            <div class="w-12 h-12 rounded-2xl ${idx % 2 === 0 ? 'bg-gradient-to-b from-[#38BDF8] to-[#0284C7]' : 'bg-gradient-to-b from-[#A3E635] to-[#16A34A]'} text-white border-2 border-[#581C47] flex items-center justify-center text-xl shadow-md shrink-0">
-                                <i class="fa-solid ${item.icon}"></i>
-                            </div>
-                            <span class="px-3 py-1 rounded-full text-[10px] font-bold uppercase tracking-wide ${idx % 2 === 0 ? 'bg-[#FEF08A] text-[#581C47]' : 'bg-sky-100 text-[#0284C7]'} border border-[#581C47]/20">
-                                ${item.category.split(' ')[0]}
-                            </span>
-                        </div>
-
-                        <h3 class="font-display font-bold text-xl text-[#14532D] leading-snug mb-2">${item.title}</h3>
-                        <p class="text-slate-600 text-sm leading-relaxed mb-5">${item.content}</p>
-                    </div>
-
-                    <div class="pt-4 border-t-2 border-slate-200/70 flex items-center justify-between gap-2">
-                        <span class="text-[11px] font-bold text-[#581C47]">SOUNIX 2027</span>
-                        <button onclick="openAuthModal('login')" class="px-4 py-2 rounded-xl btn-adv-gold font-display font-bold text-xs uppercase">
-                            Akses Detail <i class="fa-solid fa-arrow-right ml-1"></i>
-                        </button>
-                    </div>
-                </div>
-            `).join('');
-        }
-
-        // ==================== AUTHENTICATION LOGIC ====================
-        function handleHamburgerClick() {
-            if (appState.currentUser) {
-                showSection('dashboard');
-            } else {
-                openAuthModal('login');
-            }
-        }
-
-        function openAuthModal(mode = 'login') {
-            document.getElementById('auth-modal').classList.remove('hidden');
-            document.getElementById('auth-modal').classList.add('flex');
-            switchAuthMode(mode);
-        }
-
-        function closeAuthModal() {
-            document.getElementById('auth-modal').classList.add('hidden');
-            document.getElementById('auth-modal').classList.remove('flex');
-        }
-
-        function switchAuthMode(mode) {
-            const isLogin = mode === 'login';
-            document.getElementById('form-login').classList.toggle('hidden', !isLogin);
-            document.getElementById('form-register').classList.toggle('hidden', isLogin);
-            document.getElementById('auth-modal-title').textContent = isLogin ? 'Masuk SOUNIX 2027' : 'Daftar Akun Peserta';
-        }
-
-        function handleLogin(e) {
-            e.preventDefault();
-            const u = document.getElementById('login-username').value.trim();
-            const p = document.getElementById('login-password').value.trim();
-
-            // 1. Cek Admin (farid / faridganteng)
-            if (u === 'farid' && p === 'faridganteng') {
-                appState.currentUser = {
-                    role: 'admin',
-                    data: { nama: 'Farid (Administrator)' }
-                };
-                finishLogin('Berhasil login sebagai Admin!');
-                return;
-            }
-
-            // 2. Cek Panitia
-            const panitia = appState.panitiaList.find(x => x.username === u && x.password === p);
-            if (panitia) {
-                appState.currentUser = { role: 'panitia', data: panitia };
-                finishLogin(`Selamat datang, Panitia ${panitia.nama}!`);
-                return;
-            }
-
-            // 3. Cek Peserta (Login pakai Email & Password)
-            const peserta = appState.pesertaList.find(x => x.email === u && x.password === p);
-            if (peserta) {
-                appState.currentUser = { role: 'peserta', data: peserta };
-                finishLogin(`Selamat datang, ${peserta.nama}!`);
-                return;
-            }
-
-            showToast('Username/Email atau Password salah!', 'error');
-        }
-
-        function handleRegisterPeserta(e) {
-            e.preventDefault();
-            const nama = document.getElementById('reg-nama').value.trim();
-            const kelas = document.getElementById('reg-kelas').value.trim();
-            const email = document.getElementById('reg-email').value.trim();
-            const password = document.getElementById('reg-password').value.trim();
-
-            if (appState.pesertaList.some(x => x.email === email)) {
-                showToast('Email sudah terdaftar!', 'error');
-                return;
-            }
-
-            const newPeserta = {
-                id: 'PST-' + String(appState.pesertaList.length + 1).padStart(3, '0'),
-                nama,
-                kelas,
-                email,
-                password,
-                expoRegistered: false,
-                barcode: 'SNX2027-' + Math.floor(1000 + Math.random() * 9000),
-                validated: false,
-                foto: 'https://placehold.co/150x180/FFC107/0047AB?text=PESERTA'
-            };
-
-            appState.pesertaList.push(newPeserta);
-            showToast('Registrasi berhasil! Silakan login dengan email & password Anda.');
-            switchAuthMode('login');
-            document.getElementById('login-username').value = email;
-            document.getElementById('login-password').value = '';
-        }
-
-        function finishLogin(msg) {
-            closeAuthModal();
-            showToast(msg);
-            document.getElementById('nav-user-label').textContent = 'Dashboard';
-            initDashboard();
-            showSection('dashboard');
-        }
-
-        function logout() {
-            appState.currentUser = null;
-            document.getElementById('nav-user-label').textContent = 'Menu';
-            showToast('Anda telah logout.', 'info');
-            showSection('home');
-        }
-
-        // ==================== DASHBOARD ROUTER ====================
-        function initDashboard() {
-            const { role, data } = appState.currentUser;
-            document.getElementById('dash-user-name').textContent = data.nama;
-            document.getElementById('dash-user-role').textContent = role.toUpperCase();
-            document.getElementById('dash-avatar').textContent = data.nama.charAt(0).toUpperCase();
-
-            let tabs = [];
-            if (role === 'admin') {
-                tabs = [
-                    { id: 'admin-peserta', label: 'Data Peserta', icon: 'fa-users' },
-                    { id: 'admin-panitia', label: 'Data Panitia & PDF', icon: 'fa-user-tie' },
-                    { id: 'admin-info', label: 'Kelola Informasi Homepage', icon: 'fa-pen-to-square' }
-                ];
-            } else if (role === 'panitia') {
-                tabs = [
-                    { id: 'pan-profil', label: 'Profil Panitia', icon: 'fa-user' },
-                    { id: 'pan-idcard', label: 'ID Card (85x55 mm)', icon: 'fa-id-card' },
-                    { id: 'pan-presensi', label: 'Presensi', icon: 'fa-clipboard-check' },
-                    { id: 'pan-scan', label: 'Scan Barcode', icon: 'fa-barcode' }
-                ];
-            } else {
-                tabs = [
-                    { id: 'pes-profil', label: 'Profil', icon: 'fa-user' },
-                    { id: 'pes-expo', label: 'Daftar Expo & Kartu', icon: 'fa-ticket' },
-                    { id: 'pes-snbp', label: 'Rasionalisasi SNBP', icon: 'fa-calculator' },
-                    { id: 'pes-utbk', label: 'Latihan Soal UTBK', icon: 'fa-book-open' },
-                    { id: 'pes-info', label: 'Menu Info', icon: 'fa-circle-info' }
-                ];
-            }
-
-            const tabContainer = document.getElementById('dash-tabs');
-            tabContainer.innerHTML = tabs.map(t => `
-                <button onclick="switchTab('${t.id}')" id="tab-btn-${t.id}" class="px-5 py-2.5 rounded-xl font-bold text-sm transition flex items-center gap-2 bg-white text-slate-600 border border-slate-200 hover:border-[#0047AB]">
-                    <i class="fa-solid ${t.icon}"></i> ${t.label}
-                </button>
-            `).join('');
-
-            switchTab(tabs[0].id);
-        }
-
-        function switchTab(tabId) {
-            appState.currentTab = tabId;
-            document.querySelectorAll('#dash-tabs button').forEach(btn => {
-                btn.classList.remove('bg-[#0047AB]', 'text-white', 'shadow-md');
-                btn.classList.add('bg-white', 'text-slate-600');
-            });
-            const activeBtn = document.getElementById('tab-btn-' + tabId);
-            if (activeBtn) {
-                activeBtn.classList.remove('bg-white', 'text-slate-600');
-                activeBtn.classList.add('bg-[#0047AB]', 'text-white', 'shadow-md');
-            }
-
-            const content = document.getElementById('dash-content');
-            switch (tabId) {
-                // ADMIN TABS
-                case 'admin-peserta': renderAdminPeserta(content); break;
-                case 'admin-panitia': renderAdminPanitia(content); break;
-                case 'admin-info': renderAdminInfo(content); break;
-                // PANITIA TABS
-                case 'pan-profil': renderPanitiaProfil(content); break;
-                case 'pan-idcard': renderPanitiaIDCard(content); break;
-                case 'pan-presensi': renderPanitiaPresensi(content); break;
-                case 'pan-scan': renderPanitiaScan(content); break;
-                // PESERTA TABS
-                case 'pes-profil': renderPesertaProfil(content); break;
-                case 'pes-expo': renderPesertaExpo(content); break;
-                case 'pes-snbp': renderPesertaSNBP(content); break;
-                case 'pes-utbk': renderPesertaUTBK(content); break;
-                case 'pes-info': renderPesertaInfo(content); break;
-            }
-        }
-
-        // ==================== ADMIN VIEWS ====================
-        function renderAdminPeserta(el) {
-            el.innerHTML = `
-                <h3 class="font-display font-bold text-2xl text-[#0047AB] mb-4">Data Peserta Terdaftar</h3>
-                <div class="overflow-x-auto">
-                    <table class="w-full text-sm text-left border-collapse">
-                        <thead>
-                            <tr class="bg-blue-50 text-[#0047AB] border-b-2 border-[#0047AB]">
-                                <th class="p-3">ID</th>
-                                <th class="p-3">Nama</th>
-                                <th class="p-3">Kelas</th>
-                                <th class="p-3">Email</th>
-                                <th class="p-3">Status Expo</th>
-                                <th class="p-3">Barcode</th>
-                                <th class="p-3">Validasi Scan</th>
-                            </tr>
-                        </thead>
-                        <tbody>
-                            ${appState.pesertaList.map(p => `
-                                <tr class="border-b hover:bg-slate-50">
-                                    <td class="p-3 font-mono">${p.id}</td>
-                                    <td class="p-3 font-bold">${p.nama}</td>
-                                    <td class="p-3">${p.kelas}</td>
-                                    <td class="p-3">${p.email}</td>
-                                    <td class="p-3">${p.expoRegistered ? '<span class="px-2 py-1 rounded bg-emerald-100 text-emerald-700 font-bold text-xs">Terdaftar</span>' : '<span class="px-2 py-1 rounded bg-slate-100 text-slate-600 text-xs">Belum</span>'}</td>
-                                    <td class="p-3 font-mono text-xs">${p.barcode}</td>
-                                    <td class="p-3">${p.validated ? '<span class="text-emerald-600 font-bold"><i class="fa-solid fa-check-circle"></i> Valid</span>' : '<span class="text-amber-600">Belum Scan</span>'}</td>
-                                </tr>
-                            `).join('')}
-                        </tbody>
-                    </table>
-                </div>
-            `;
-        }
-
-        function renderAdminPanitia(el) {
-            el.innerHTML = `
-                <div class="flex flex-wrap justify-between items-center gap-4 mb-6">
-                    <div>
-                        <h3 class="font-display font-bold text-2xl text-[#0047AB]">Data Panitia & Presensi</h3>
-                        <p class="text-xs text-slate-500">Unduh presensi dalam format PDF (A4, Margin 3-3-3-3 cm, Times New Roman)</p>
-                    </div>
-                    <button onclick="downloadPresensiPDF()" class="px-5 py-2.5 rounded-xl bg-red-600 hover:bg-red-700 text-white font-bold text-sm shadow flex items-center gap-2">
-                        <i class="fa-solid fa-file-pdf"></i> Unduh PDF Presensi (A4)
-                    </button>
-                </div>
-
-                <!-- Tambah Panitia Form -->
-                <form onsubmit="addPanitia(event)" class="bg-slate-50 p-4 rounded-2xl border mb-6 grid sm:grid-cols-5 gap-3">
-                    <input type="text" id="new-pan-nama" placeholder="Nama Panitia" required class="px-3 py-2 rounded-lg border text-sm">
-                    <input type="text" id="new-pan-nim" placeholder="NIM" required class="px-3 py-2 rounded-lg border text-sm">
-                    <input type="text" id="new-pan-jabatan" placeholder="Jabatan" required class="px-3 py-2 rounded-lg border text-sm">
-                    <input type="text" id="new-pan-user" placeholder="Username" required class="px-3 py-2 rounded-lg border text-sm">
-                    <button type="submit" class="bg-[#0047AB] text-white font-bold rounded-lg text-sm py-2">+ Tambah</button>
-                </form>
-
-                <div class="overflow-x-auto">
-                    <table class="w-full text-sm text-left border-collapse">
-                        <thead>
-                            <tr class="bg-blue-50 text-[#0047AB] border-b-2 border-[#0047AB]">
-                                <th class="p-3">Nama</th>
-                                <th class="p-3">NIM</th>
-                                <th class="p-3">Jabatan</th>
-                                <th class="p-3">Username</th>
-                                <th class="p-3">Waktu Presensi</th>
-                                <th class="p-3 text-center">Kehadiran</th>
-                            </tr>
-                        </thead>
-                        <tbody>
-                            ${appState.panitiaList.map(p => `
-                                <tr class="border-b hover:bg-slate-50">
-                                    <td class="p-3 font-bold">${p.nama}</td>
-                                    <td class="p-3 font-mono">${p.nim}</td>
-                                    <td class="p-3">${p.jabatan}</td>
-                                    <td class="p-3 font-mono">${p.username}</td>
-                                    <td class="p-3 text-xs">${p.waktuPresensi}</td>
-                                    <td class="p-3 text-center text-lg">${p.hadir ? '<span class="text-emerald-600 font-bold">✓</span>' : '<span class="text-slate-300">-</span>'}</td>
-                                </tr>
-                            `).join('')}
-                        </tbody>
-                    </table>
-                </div>
-            `;
-        }
-
-        function addPanitia(e) {
-            e.preventDefault();
-            const nama = document.getElementById('new-pan-nama').value.trim();
-            const nim = document.getElementById('new-pan-nim').value.trim();
-            const jabatan = document.getElementById('new-pan-jabatan').value.trim();
-            const username = document.getElementById('new-pan-user').value.trim();
-            appState.panitiaList.push({
-                id: 'PAN-' + String(appState.panitiaList.length + 1).padStart(3, '0'),
-                username,
-                password: '123456',
-                nama,
-                nim,
-                jabatan,
-                foto: 'https://placehold.co/150x180/0047AB/FFFFFF?text=FOTO',
-                waktuPresensi: '-',
-                hadir: false
-            });
-            showToast('Panitia baru ditambahkan! (Password default: 123456)');
-            renderAdminPanitia(document.getElementById('dash-content'));
-        }
-
-        // PDF EXPORT: A4, Margin 3-3-3-3 cm (30 mm), Font Times New Roman
-        function downloadPresensiPDF() {
-            const { jsPDF } = window.jspdf;
-            const doc = new jsPDF({
-                orientation: 'portrait',
-                unit: 'mm',
-                format: 'a4'
-            });
-
-            // Margin 3-3-3-3 cm = 30 mm
-            const margin = 30;
-
-            doc.setFont('times', 'bold');
-            doc.setFontSize(14);
-            doc.text('DAFTAR PRESENSI PANITIA', 105, margin, { align: 'center' });
-            doc.setFontSize(12);
-            doc.text('SOUTH CAMPUS UNIVERSITY EXPO (SOUNIX) 2027', 105, margin + 7, { align: 'center' });
-
-            doc.setFont('times', 'normal');
-            doc.setFontSize(11);
-            doc.text('Tanggal Cetak: ' + new Date().toLocaleDateString('id-ID'), margin, margin + 16);
-
-            const rows = appState.panitiaList.map(p => [
-                p.nama,
-                p.nim,
-                p.jabatan,
-                p.waktuPresensi,
-                p.hadir ? '✓' : ''
-            ]);
-
-            doc.autoTable({
-                startY: margin + 22,
-                margin: { top: margin, right: margin, bottom: margin, left: margin },
-                head: [['Nama', 'NIM', 'Jabatan', 'Waktu Presensi', 'Kehadiran']],
-                body: rows,
-                theme: 'grid',
-                styles: {
-                    font: 'times',
-                    fontSize: 11,
-                    textColor: [0, 0, 0],
-                    lineColor: [0, 0, 0],
-                    lineWidth: 0.2
-                },
-                headStyles: {
-                    fillColor: [240, 240, 240],
-                    textColor: [0, 0, 0],
-                    fontStyle: 'bold',
-                    halign: 'center'
-                },
-                columnStyles: {
-                    4: { halign: 'center', fontStyle: 'bold' }
-                }
-            });
-
-            doc.save('Presensi_Panitia_SOUNIX_2027.pdf');
-            showToast('PDF Presensi berhasil diunduh (A4, Margin 3-3-3-3 cm, Times New Roman)!');
-        }
-
-        function renderAdminInfo(el) {
-            el.innerHTML = `
-                <h3 class="font-display font-bold text-2xl text-[#0047AB] mb-4">Kelola Informasi Homepage</h3>
-                <div class="space-y-4">
-                    ${appState.homepageInfo.map((info, idx) => `
-                        <div class="p-4 border rounded-2xl bg-slate-50 space-y-2">
-                            <div class="text-xs font-bold text-[#0047AB] uppercase">${info.category}</div>
-                            <input type="text" id="edit-title-${idx}" value="${info.title}" class="w-full px-3 py-2 rounded-lg border font-bold">
-                            <textarea id="edit-content-${idx}" rows="2" class="w-full px-3 py-2 rounded-lg border text-sm">${info.content}</textarea>
-                            <button onclick="saveInfoEdit(${idx})" class="px-4 py-1.5 bg-[#0047AB] text-white rounded-lg text-xs font-bold">Simpan Perubahan</button>
-                        </div>
-                    `).join('')}
-                </div>
-            `;
-        }
-
-        function saveInfoEdit(idx) {
-            appState.homepageInfo[idx].title = document.getElementById(`edit-title-${idx}`).value;
-            appState.homepageInfo[idx].content = document.getElementById(`edit-content-${idx}`).value;
-            renderHomepageInfo();
-            showToast('Informasi homepage berhasil diperbarui!');
-        }
-
-        // ==================== PANITIA VIEWS ====================
-        function renderPanitiaProfil(el) {
-            const p = appState.currentUser.data;
-            el.innerHTML = `
-                <h3 class="font-display font-bold text-2xl text-[#0047AB] mb-6">Profil Panitia</h3>
-                <div class="flex flex-col sm:flex-row gap-6 items-start">
-                    <img src="${p.foto}" alt="Foto Panitia" class="w-32 h-40 object-cover rounded-2xl border-4 border-[#FFC107] shadow">
-                    <div class="space-y-2 text-sm">
-                        <p><span class="font-bold text-slate-500 w-28 inline-block">Nama:</span> <span class="font-bold text-lg">${p.nama}</span></p>
-                        <p><span class="font-bold text-slate-500 w-28 inline-block">NIM:</span> ${p.nim}</p>
-                        <p><span class="font-bold text-slate-500 w-28 inline-block">Jabatan:</span> ${p.jabatan}</p>
-                        <p><span class="font-bold text-slate-500 w-28 inline-block">Username:</span> <span class="font-mono">${p.username}</span></p>
-                    </div>
-                </div>
-            `;
-        }
-
-        function renderPanitiaIDCard(el) {
-            const p = appState.currentUser.data;
-            el.innerHTML = `
-                <div class="flex justify-between items-center mb-6">
-                    <div>
-                        <h3 class="font-display font-bold text-2xl text-[#0047AB]">ID Card Panitia (85 x 55 mm)</h3>
-                        <p class="text-xs text-slate-500">Desain standar kartu CR80 siap cetak dengan foto</p>
-                    </div>
-                    <button onclick="printCard('panitia')" class="px-5 py-2.5 rounded-xl bg-[#0047AB] text-white font-bold text-sm shadow">
-                        <i class="fa-solid fa-print mr-1"></i> Cetak ID Card
-                    </button>
-                </div>
-
-                <div class="flex justify-center py-6 bg-slate-100 rounded-2xl border">
-                    <div id="preview-panitia-card" class="id-card-85x55 p-3 flex items-center gap-3 text-[#002D72]">
-                        <div class="w-18 h-24 shrink-0 bg-white rounded-lg border-2 border-[#0047AB] overflow-hidden" style="width:20mm;height:26mm;">
-                            <img src="${p.foto}" class="w-full h-full object-cover">
-                        </div>
-                        <div class="flex-1 min-w-0">
-                            <div class="text-[8px] font-bold bg-[#0047AB] text-[#FFC107] px-2 py-0.5 rounded inline-block mb-1">PANITIA SOUNIX 2027</div>
-                            <h4 class="font-display font-bold text-sm leading-tight truncate">${p.nama}</h4>
-                            <p class="text-[9px] font-bold text-[#0047AB]">${p.jabatan}</p>
-                            <p class="text-[8px] font-mono mt-1">NIM: ${p.nim}</p>
-                            <p class="text-[7px] mt-2 font-semibold opacity-75">South Campus University Expo</p>
-                        </div>
-                    </div>
-                </div>
-            `;
-        }
-
-        function renderPanitiaPresensi(el) {
-            const p = appState.currentUser.data;
-            el.innerHTML = `
-                <h3 class="font-display font-bold text-2xl text-[#0047AB] mb-4">Presensi Kehadiran Panitia</h3>
-                <div class="p-6 rounded-2xl bg-blue-50 border-2 border-[#0047AB]/20 max-w-md">
-                    <p class="text-sm mb-2">Status Saat Ini:
-                        ${p.hadir ? '<span class="font-bold text-emerald-600">✓ Sudah Hadir</span>' : '<span class="font-bold text-amber-600">Belum Presensi</span>'}
-                    </p>
-                    <p class="text-xs text-slate-600 mb-4">Waktu: ${p.waktuPresensi}</p>
-                    ${!p.hadir ? `<button onclick="doPresensiPanitia()" class="w-full py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold shadow">Isi Presensi Sekarang</button>` : '<p class="text-xs font-bold text-emerald-700">Terima kasih, kehadiran Anda sudah tercatat di sistem & PDF Admin.</p>'}
-                </div>
-            `;
-        }
-
-        function doPresensiPanitia() {
-            const p = appState.currentUser.data;
-            p.hadir = true;
-            p.waktuPresensi = new Date().toLocaleString('id-ID');
-            showToast('Presensi berhasil dicatat!');
-            renderPanitiaPresensi(document.getElementById('dash-content'));
-        }
-
-        function renderPanitiaScan(el) {
-            el.innerHTML = `
-                <h3 class="font-display font-bold text-2xl text-[#0047AB] mb-4">Scan Barcode Validasi Peserta</h3>
-                <p class="text-sm text-slate-600 mb-4">Masukkan kode barcode dari Kartu Expo Peserta (Contoh demo: <code class="bg-slate-100 px-2 py-0.5 rounded font-bold">SNX2027-1001</code>).</p>
-                <div class="max-w-md space-y-4">
-                    <div class="flex gap-2">
-                        <input type="text" id="scan-input" placeholder="Scan / Ketik Kode Barcode" class="flex-1 px-4 py-3 rounded-xl border-2 border-slate-300 font-mono">
-                        <button onclick="validateBarcode()" class="px-6 py-3 rounded-xl bg-[#0047AB] text-white font-bold">Validasi</button>
-                    </div>
-                    <div id="scan-result" class="hidden p-4 rounded-2xl border"></div>
-                </div>
-            `;
-        }
-
-        function validateBarcode() {
-            const code = document.getElementById('scan-input').value.trim();
-            const res = document.getElementById('scan-result');
-            const peserta = appState.pesertaList.find(x => x.barcode === code && x.expoRegistered);
-            res.classList.remove('hidden');
-            if (peserta) {
-                peserta.validated = true;
-                res.className = 'p-4 rounded-2xl border-2 border-emerald-500 bg-emerald-50 text-emerald-800';
-                res.innerHTML = `<h4 class="font-bold text-lg"><i class="fa-solid fa-circle-check"></i> KARTU VALID!</h4><p class="text-sm mt-1">Nama: <b>${peserta.nama}</b><br>Kelas: ${peserta.kelas}</p>`;
-                showToast(`Peserta ${peserta.nama} tervalidasi!`);
-            } else {
-                res.className = 'p-4 rounded-2xl border-2 border-red-500 bg-red-50 text-red-800';
-                res.innerHTML = `<h4 class="font-bold"><i class="fa-solid fa-circle-xmark"></i> BARCODE TIDAK DITEMUKAN</h4>`;
-            }
-        }
-
-        // ==================== PESERTA VIEWS ====================
-        function renderPesertaProfil(el) {
-            const p = appState.currentUser.data;
-            el.innerHTML = `
-                <h3 class="font-display font-bold text-2xl text-[#0047AB] mb-4">Profil Peserta</h3>
-                <div class="space-y-2 text-sm">
-                    <p><span class="font-bold text-slate-500 w-24 inline-block">Nama:</span> <b>${p.nama}</b></p>
-                    <p><span class="font-bold text-slate-500 w-24 inline-block">Kelas:</span> ${p.kelas}</p>
-                    <p><span class="font-bold text-slate-500 w-24 inline-block">Email:</span> ${p.email}</p>
-                </div>
-            `;
-        }
-
-        function renderPesertaExpo(el) {
-            const p = appState.currentUser.data;
-            if (!p.expoRegistered) {
-                el.innerHTML = `
-                    <div class="text-center py-10 max-w-md mx-auto">
-                        <i class="fa-solid fa-ticket text-6xl text-[#FFC107] mb-4"></i>
-                        <h3 class="font-display font-bold text-2xl text-[#0047AB] mb-2">Daftar Expo SOUNIX 2027</h3>
-                        <p class="text-sm text-slate-600 mb-6">Klik tombol di bawah untuk mengonfirmasi pendaftaran dan mendapatkan Kartu Expo ber-Barcode (85x55 mm).</p>
-                        <button onclick="registerExpoPeserta()" class="px-8 py-3.5 rounded-xl bg-[#0047AB] text-white font-bold shadow-lg">Konfirmasi Daftar Expo</button>
-                    </div>
-                `;
-                return;
-            }
-
-            el.innerHTML = `
-                <div class="flex justify-between items-center mb-6">
-                    <div>
-                        <h3 class="font-display font-bold text-2xl text-[#0047AB]">Kartu Expo Ber-Barcode (85 x 55 mm)</h3>
-                        <p class="text-xs text-emerald-600 font-bold"><i class="fa-solid fa-check-circle"></i> Anda sudah terdaftar di SOUNIX 2027</p>
-                    </div>
-                    <button onclick="printCard('peserta')" class="px-5 py-2.5 rounded-xl bg-[#0047AB] text-white font-bold text-sm shadow">
-                        <i class="fa-solid fa-print mr-1"></i> Cetak Kartu Expo
-                    </button>
-                </div>
-
-                <div class="flex justify-center py-6 bg-slate-100 rounded-2xl border">
-                    <div id="preview-peserta-card" class="id-card-85x55 p-3 flex flex-col justify-between text-[#002D72]">
-                        <div class="flex items-center gap-3">
-                            <img src="${p.foto}" class="rounded-lg border-2 border-[#0047AB] object-cover" style="width:16mm;height:20mm;">
-                            <div>
-                                <div class="text-[8px] font-bold bg-[#0047AB] text-[#FFC107] px-2 py-0.5 rounded inline-block">PESERTA SOUNIX 2027</div>
-                                <h4 class="font-display font-bold text-sm leading-tight mt-0.5">${p.nama}</h4>
-                                <p class="text-[9px] font-bold">${p.kelas}</p>
-                            </div>
-                        </div>
-                        <div class="bg-white rounded-md p-1 flex flex-col items-center">
-                            <svg id="peserta-barcode-svg" class="w-full h-9"></svg>
-                        </div>
-                    </div>
-                </div>
-            `;
-
-            setTimeout(() => {
-                JsBarcode("#peserta-barcode-svg", p.barcode, {
-                    format: "CODE128",
-                    width: 1.5,
-                    height: 28,
-                    displayValue: true,
-                    fontSize: 10,
-                    margin: 0
-                });
-            }, 50);
-        }
-
-        function registerExpoPeserta() {
-            appState.currentUser.data.expoRegistered = true;
-            showToast('Pendaftaran Expo SOUNIX 2027 berhasil! Kartu ber-barcode siap dicetak.');
-            renderPesertaExpo(document.getElementById('dash-content'));
-        }
-
-        function renderPesertaSNBP(el) {
-            el.innerHTML = `
-                <h3 class="font-display font-bold text-2xl text-[#0047AB] mb-4">Rasionalisasi SNBP Sederhana</h3>
-                <div class="max-w-md space-y-4">
-                    <div>
-                        <label class="block text-sm font-bold mb-1">Rata-rata Nilai Rapor (0-100)</label>
-                        <input type="number" id="snbp-nilai" value="88" min="0" max="100" class="w-full px-4 py-2.5 rounded-xl border-2">
-                    </div>
-                    <div>
-                        <label class="block text-sm font-bold mb-1">Akreditasi Sekolah</label>
-                        <select id="snbp-akred" class="w-full px-4 py-2.5 rounded-xl border-2">
-                            <option value="10">Akreditasi A</option>
-                            <option value="5">Akreditasi B</option>
-                            <option value="0">Akreditasi C</option>
-                        </select>
-                    </div>
-                    <button onclick="hitungSNBP()" class="w-full py-3 rounded-xl bg-[#0047AB] text-white font-bold">Hitung Peluang</button>
-                    <div id="snbp-result" class="hidden p-4 rounded-xl bg-blue-50 border font-bold text-center"></div>
-                </div>
-            `;
-        }
-
-        function hitungSNBP() {
-            const nilai = parseFloat(document.getElementById('snbp-nilai').value) || 0;
-            const bonus = parseFloat(document.getElementById('snbp-akred').value) || 0;
-            const skor = Math.min(98, Math.round((nilai * 0.85) + bonus + 5));
-            const res = document.getElementById('snbp-result');
-            res.classList.remove('hidden');
-            res.innerHTML = `Estimasi Peluang Lolos SNBP: <span class="text-2xl text-[#0047AB]">${skor}%</span>`;
-        }
-
-        function renderPesertaUTBK(el) {
-            el.innerHTML = `
-                <h3 class="font-display font-bold text-2xl text-[#0047AB] mb-4">Latihan Soal UTBK Mini</h3>
-                <div class="space-y-6">
-                    ${appState.utbkQuestions.map((q, idx) => `
-                        <div class="p-4 rounded-2xl border bg-slate-50">
-                            <p class="font-bold text-sm mb-3">${idx + 1}. ${q.q}</p>
-                            <div class="grid sm:grid-cols-2 gap-2">
-                                ${q.options.map((opt, oIdx) => `
-                                    <button onclick="checkUTBK(${idx}, ${oIdx})" class="px-4 py-2 rounded-xl border bg-white hover:bg-blue-50 text-left text-sm font-semibold">
-                                        ${String.fromCharCode(65 + oIdx)}. ${opt}
-                                    </button>
-                                `).join('')}
-                            </div>
-                        </div>
-                    `).join('')}
-                </div>
-            `;
-        }
-
-        function checkUTBK(qIdx, oIdx) {
-            const isCorrect = appState.utbkQuestions[qIdx].answer === oIdx;
-            showToast(isCorrect ? 'Jawaban BENAR! Hebat!' : 'Jawaban kurang tepat, coba lagi!', isCorrect ? 'success' : 'error');
-        }
-
-        function renderPesertaInfo(el) {
-            el.innerHTML = `
-                <h3 class="font-display font-bold text-2xl text-[#0047AB] mb-4">Menu Informasi SOUNIX 2027</h3>
-                <div class="grid md:grid-cols-2 gap-4">
-                    ${appState.homepageInfo.map(info => `
-                        <div class="p-4 rounded-2xl border bg-slate-50">
-                            <span class="text-xs font-bold text-[#0047AB]">${info.category}</span>
-                            <h4 class="font-bold text-lg mt-1">${info.title}</h4>
-                            <p class="text-sm text-slate-600 mt-1">${info.content}</p>
-                        </div>
-                    `).join('')}
-                </div>
-            `;
-        }
-
-        // Fungsi Cetak Kartu 85x55 mm
-        function printCard(type) {
-            const src = document.getElementById(type === 'panitia' ? 'preview-panitia-card' : 'preview-peserta-card');
-            const printArea = document.getElementById('print-area');
-            printArea.innerHTML = src.outerHTML;
-            document.getElementById('print-area-wrapper').classList.remove('hidden');
-            window.print();
-            document.getElementById('print-area-wrapper').classList.add('hidden');
-        }
-
-        // Init
-        window.onload = function() {
-            renderHomepageInfo();
-        };
-    </script>
-</body>
-</html>
+<!doctype html>
+<html lang="id"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>SOUNIX 2027 — South Campus University Expo</title>
+<meta name="claude:search" content="Website South Campus University Expo 2027 (SOUNIX): info kuliah, jalur masuk, beasiswa, SNBP/SNBT, dan login peserta, panitia, admin. Ada kartu expo berbarcode, pemindai, dan presensi.">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#f3f7fb;--card:#fff;--ink:#0d2340;--line:#c5d5e8;--blue:#1247a6;--sun:#ffc531;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#08172c;--card:#102543;--ink:#eaf2ff;--line:#2b4a75;--blue:#8db5ff}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#08172c;--card:#102543;--ink:#eaf2ff;--line:#2b4a75;--blue:#8db5ff}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 'Bricolage Grotesque',system-ui,sans-serif}
+header{display:flex;justify-content:space-between;align-items:center;padding:12px 5%;border-bottom:1px solid var(--line)}
+main{max-width:900px;margin:auto;padding:20px 5% 60px}
+.hero{background:#1247a6;color:#fff;padding:40px 24px;border-radius:4px 4px 70px 4px;border-bottom:10px solid var(--sun)}
+h1{font-size:clamp(2.6rem,11vw,6rem);line-height:.95;margin:0 0 12px}h2{color:var(--blue);margin:32px 0 8px}
+section,.box{border-top:2px solid var(--line)}.box{padding:12px 0}
+p.t{white-space:pre-line;margin:0}
+input,textarea,select,button{font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:6px;padding:9px 12px;margin:4px 0;max-width:100%}
+input:not([type=file]),textarea{width:100%}button{cursor:pointer}button.p{background:var(--sun);color:#0d2340;border-color:var(--sun);font-weight:800}
+nav{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}nav button[aria-current=true]{background:var(--blue);color:var(--bg)}
+.scroll{overflow-x:auto}table{border-collapse:collapse;width:100%}td,th{border:1px solid var(--line);padding:6px;text-align:left}
+.kartu{width:85mm;max-width:100%;aspect-ratio:85/55;background:#fff;color:#0d2340;border:1px solid #c5d5e8;border-radius:8px;overflow:hidden}
+.kartu img{width:100%;height:100%;display:block}#reader{max-width:360px}
+body{overflow-x:hidden}
+.bar{display:flex;flex-wrap:wrap;gap:4px;padding:8px;border-radius:18px;background:var(--card);box-shadow:0 4px 18px #1247a622}.bar button{border:0;font-size:.85rem}
+button.biru,.bar .biru{background:#1e6bf0;color:#fff;border:0;border-radius:99px}.bar .biru{margin-left:auto}
+.depan{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:24px;align-items:center;padding:36px 0}.depan h1{font-size:clamp(2.2rem,6vw,3.4rem);line-height:1.05}
+.pil{border-radius:99px}.pil b{background:#1e6bf0;color:#fff;border-radius:50%;padding:2px 8px}
+.foto{position:relative;min-height:270px;display:grid;place-items:center}.foto::before{content:'';position:absolute;inset:25% -4% 20%;background:#ffd52e;border-radius:60px;rotate:-24deg}
+.foto div{position:relative;width:200px;height:240px;display:grid;place-items:center;font-size:6rem;background:linear-gradient(#35c4ff,#1247a6);border-radius:20px;rotate:8deg}.foto p{position:absolute;left:0;bottom:0;max-width:210px;background:#fff;color:#0d2340;padding:10px 14px;border-radius:14px;box-shadow:0 6px 16px #0003}
+.blok{background:#1e6bf0;border-radius:24px;padding:20px;color:#fff}.blok h2{color:#fff;margin:0 0 20px}
+.deret{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;align-items:start}
+.klip{position:relative;background:#fff;color:#0d2340;border-radius:18px;padding:16px;font-size:.9rem}.klip:nth-child(odd){margin-top:24px}.klip::after{content:'📎';position:absolute;top:-16px;right:12px;font-size:1.8rem}
+.klip summary{list-style:none;cursor:pointer;font-weight:800;min-height:130px;display:flex;flex-direction:column;justify-content:space-between}.klip summary span{font-size:3.5rem;align-self:end}.klip small{background:#0d2340;color:#fff;border-radius:99px;padding:0 10px;align-self:start}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+.kursus{background:var(--card);border-radius:20px;padding:8px 8px 12px;display:flex;flex-direction:column;box-shadow:0 4px 18px #1247a622}.kursus h3{margin:10px 6px 4px}.kursus>p,.kursus .box{margin:0 6px 12px;font-size:.9rem}.kursus>button{margin-top:auto;align-self:end}
+.gbr{position:relative;height:130px;border-radius:14px;display:grid;place-items:center;font-size:4rem;background:#ffd52e}.kursus:nth-child(2) .gbr{background:#35c4ff}.gbr em{position:absolute;top:8px;left:8px;font:800 .75rem/1.8 sans-serif;background:#fff;color:#0d2340;border-radius:99px;padding:0 10px}
+.sky{position:relative;padding:44px 16px 0;background:radial-gradient(120% 45% at 20% 55%,#35c4ff 60%,transparent 61%),#1e6bf0;overflow:hidden}
+.plak{position:relative;display:inline-block;background:#fff;border:4px double #0d2340;border-radius:18px;padding:10px 28px;box-shadow:0 10px 0 #0b47a8}
+.plak h1{font-size:clamp(2.4rem,9vw,5rem);color:#1e6bf0;margin:0}.plak h1+b{display:block}
+.sky i{position:absolute;font:800 clamp(2.5rem,9vw,6rem)/1 'Bricolage Grotesque',sans-serif;color:#ffd52e;text-shadow:5px 6px 0 #0b47a855}
+.amplop{position:relative;max-width:520px;margin:44px auto 0}
+.surat{background:#fff;margin:0 24px;padding:28px 20px 90px;border:8px solid #fff;outline:1px solid #ffc531;outline-offset:-1px}
+.flap{height:150px;margin-top:-70px;position:relative;background:linear-gradient(165deg,transparent 49.6%,#ffe14a 50%) left/50% 100% no-repeat,linear-gradient(195deg,transparent 49.6%,#ffd52e 50%) right/50% 100% no-repeat}
+.bawah{height:60px;background:#ffd52e}
+.pesta{background:radial-gradient(circle,#1e6bf0 9px,transparent 10px) 4% 12%/230px 310px,radial-gradient(circle,#ef3f63 7px,transparent 8px) 96% 40%/270px 250px,#ffe640;padding:30px 16px 50px}
+.kotak{max-width:620px;margin:0 auto 24px;padding:22px;text-align:left;border-radius:32px;background:#1e6bf0;color:#fff;box-shadow:6px 8px 0 #172a75}
+.kotak:nth-child(even){background:#fff6a8;color:#0d2340;box-shadow:6px 8px 0 #b98200;transform:translateX(3%)}
+.kotak h2{color:inherit;margin:0 0 8px}
+.cta{font:800 1.6rem 'Bricolage Grotesque',sans-serif;background:#fff;color:#1247a6;border:3px solid #172a75;border-radius:99px;padding:16px 40px;box-shadow:6px 8px 0 #172a75}
+.malam{background:radial-gradient(circle,#ffe640 3px,transparent 4px) 0 0/140px 110px,#0757b8;color:#fff;padding:30px 20px}
+</style></head><body>
+<header><b>SOUNIX 2027</b><button id="menu" aria-label="Menu login">☰</button></header>
+<main id="app"></main>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.8.2/jspdf.plugin.autotable.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jsbarcode/3.11.5/JsBarcode.all.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html5-qrcode/2.3.8/html5-qrcode.min.js"></script>
+<script>
+const K='sounix27';
+let D={peserta:[],panitia:[],presensi:[],info:[],home:[
+['Perguruan tinggi di Indonesia','PTN akademik (universitas, institut), politeknik negeri (vokasi), PTKIN di bawah Kemenag, sekolah kedinasan, dan PTS. Cek akreditasi kampus dan prodi di BAN-PT atau LAM, serta data di PDDikti.'],
+['Jalur masuk kuliah','SNBP: seleksi prestasi, daftar 2–16 Februari 2027, hasil 30 Maret 2027.\nUTBK-SNBT: daftar 29 Maret – 5 April 2027.\nMandiri: diatur tiap PTN.\nLolos SNBP tidak bisa ikut SNBT maupun mandiri PTN. Selalu cek snpmb.id.'],
+['Beasiswa','KIP Kuliah (keluarga kurang mampu), Beasiswa Unggulan, Djarum Beasiswa Plus, Bank Indonesia, dan beasiswa daerah. Syarat dan jadwal cek di laman resmi masing-masing.'],
+['Tips dan trik SNBP/SNBT','SNBP: jaga nilai rapor, siapkan sertifikat dan portofolio, pilih prodi realistis, pastikan data PDSS benar.\nSNBT: latihan rutin penalaran, literasi, dan matematika; simulasi dengan waktu; evaluasi salahmu.'],
+['Persebaran alumni','Contoh data, ganti lewat admin:\nUSK: 0 alumni\nUI: 0 alumni\nUGM: 0 alumni\nITB: 0 alumni'],
+['Expo SOUNIX 2027','South Campus University Expo: booth kampus, talkshow alumni, dan konsultasi jurusan. Tanggal dan lokasi: segera diumumkan.']]};
+try{D=JSON.parse(localStorage.getItem(K))||D}catch(e){}
+const save=()=>{try{localStorage.setItem(K,JSON.stringify(D))}catch(e){alertMsg='Penyimpanan penuh atau diblokir.'}};
+let me=null,tab='',reg=false,alertMsg='',cam=null,quiz='';
+const $=i=>document.getElementById(i),v=i=>$(i).value.trim(),esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const inp=(i,l,t='text')=>`<label>${l}<input id="${i}" type="${t}"></label>`;
+const btn=(a,l,c='p')=>`<button class="${c}" data-a="${a}">${l}</button>`;
+const tbl=(h,r)=>`<div class="scroll"><table><tr>${h.map(x=>`<th>${x}</th>`).join('')}</tr>${r.map(x=>`<tr>${x.map(y=>`<td>${y}</td>`).join('')}</tr>`).join('')}</table></div>`;
+const infos=()=>D.info.map((x,i)=>`<div class="box"><b>${esc(x.j)}</b><p class="t">${esc(x.i)}</p>${me?.role=='admin'?btn('delinfo:'+i,'Hapus',''):''}</div>`).join('')||'<p>Belum ada informasi.</p>';
+const soal=[['Semua siswa rajin membaca. Dina siswa. Maka…',['Dina rajin membaca','Dina jarang membaca','Tidak dapat disimpulkan'],0],['2, 6, 12, 20, 30, …',['40','42','44'],1],['Jika 3x + 5 = 20, nilai 2x adalah…',['5','8','10'],2],['Sinonim “akurat”:',['cermat','cepat','luas'],0],['Harga Rp80.000 diskon 25% menjadi…',['Rp55.000','Rp60.000','Rp65.000'],1]];
+const menus={admin:['Peserta','Panitia','Presensi','Informasi','Edit Homepage'],panitia:['Profil','ID Card','Presensi','Scan Barcode'],peserta:['Profil','Daftar Expo','Rasionalisasi SNBP','Latihan UTBK','Info']};
+
+function home(){
+ const H=D.home,link=(i,l)=>`<button data-a="ke:s${i}">${l}</button>`;
+ const arah=(i,ikon)=>`<details class="klip" id="s${i}"><summary>${esc(H[i][0])}<span aria-hidden="true">${ikon}</span><small>Baca</small></summary><p class="t">${esc(H[i][1])}</p></details>`;
+ const kartuInfo=(id,ikon,tag,judul,isi)=>`<article class="kursus" id="${id}"><div class="gbr"><em>${tag}</em><span aria-hidden="true">${ikon}</span></div><h3>${esc(judul)}</h3>${isi}<button class="biru" data-a="go:login">Daftar expo ↗</button></article>`;
+ return `<div class="bar">${link(0,'Kampus')}${link(1,'Jalur masuk')}${link(2,'Beasiswa')}${link(3,'Tips')}${link(4,'Alumni')}${link(5,'Expo')}<button class="biru" data-a="go:login">Masuk</button></div>
+ <div class="depan"><div><h1>South Campus University Expo 2027</h1><button class="pil" data-a="ke:s5">Lihat expo <b>↗</b></button></div><div class="foto"><div aria-hidden="true">🎓</div><p>Daftar dan dapatkan kartu expo berbarcode</p></div></div>
+ <div class="blok"><h2>Mulai kenali kuliahmu</h2><div class="deret">${arah(0,'🏛️')}${arah(1,'🧭')}${arah(2,'💰')}${arah(4,'🗺️')}</div></div>
+ <h2>Persiapan dan expo</h2><div class="grid">${kartuInfo('s3','📝','SNBP / SNBT',H[3][0],`<p class="t">${esc(H[3][1])}</p>`)}${kartuInfo('s5','🎪','SOUNIX 2027',H[5][0],`<p class="t">${esc(H[5][1])}</p>`)}${kartuInfo('info','📣','Terbaru','Informasi dari panitia',infos())}</div>`;
+}
+function view(){
+ if(tab=='login')return reg?`<h2>Daftar akun peserta</h2>${inp('nama','Nama lengkap')}${inp('kelas','Kelas')}${inp('email','Email','email')}${inp('user','Username')}${inp('pass','Password (min. 6)','password')}${btn('register','Daftar')} ${btn('toggle','Sudah punya akun','')}`
+  :`<h2>Masuk</h2>${inp('user','Username atau email')}${inp('pass','Password','password')}${btn('login','Masuk')} ${btn('toggle','Daftar sebagai peserta','')}`;
+ if(!me)return home();
+ const u=me.u;let h='';
+ if(tab=='Peserta')h=tbl(['Nama','Kelas','Email','Expo',''],D.peserta.map((p,i)=>[esc(p.nama),esc(p.kelas),esc(p.email),p.kode?(p.valid?'Tervalidasi':'Terdaftar'):'-',btn('delp:'+i,'Hapus','')]));
+ if(tab=='Panitia')h=inp('nama','Nama')+inp('nim','NIM')+inp('jab','Jabatan')+inp('user','Username')+inp('pass','Password')+'<label>Foto <input id="foto" type="file" accept="image/*"></label><br>'+btn('addpan','Tambah panitia')+tbl(['Nama','NIM','Jabatan','Username',''],D.panitia.map((p,i)=>[esc(p.nama),esc(p.nim),esc(p.jab),esc(p.user),btn('delpan:'+i,'Hapus','')]));
+ if(tab=='Presensi'){const r=D.presensi.filter(x=>me.role=='admin'||x.nim==u.nim);h=(me.role=='admin'?btn('pdf','Unduh PDF presensi'):btn('hadir','Saya hadir'))+tbl(['Nama','NIM','Jabatan','Waktu','Hadir'],r.map(x=>[esc(x.nama),esc(x.nim),esc(x.jab),esc(x.waktu),'✓']))}
+ if(tab=='Informasi')h=inp('judul','Judul')+'<textarea id="isi" rows="4" aria-label="Isi"></textarea>'+btn('addinfo','Terbitkan')+infos();
+ if(tab=='Edit Homepage')h=D.home.map((x,i)=>`<div class="box"><input id="hj${i}" value="${esc(x[0])}"><textarea id="hi${i}" rows="5">${esc(x[1])}</textarea></div>`).join('')+btn('edit','Simpan perubahan');
+ if(tab=='Profil')h=`<p>Nama: ${esc(u.nama)}<br>${me.role=='panitia'?'NIM: '+esc(u.nim)+'<br>Jabatan: '+esc(u.jab):'Kelas: '+esc(u.kelas)+'<br>Email: '+esc(u.email)}</p>${u.foto?`<img src="${esc(u.foto)}" alt="Foto profil" width="120">`:''}<p><label>Ganti foto <input id="foto" type="file" accept="image/*"></label></p>${btn('foto','Simpan foto')}`;
+ if(tab=='ID Card'||tab=='Daftar Expo')h=me.role=='peserta'&&!u.kode?`<p>Daftar untuk mendapat kartu expo berbarcode. Unggah foto di menu Profil dulu.</p>${btn('expo','Daftar SOUNIX 2027')}`:`<div class="kartu"><img id="kimg" alt="Kartu"></div><p>Kode: <b>${esc(u.kode)}</b></p>${btn('kartu','Unduh kartu (PDF 85×55 mm)')}`;
+ if(tab=='Scan Barcode')h=`${btn('cam','Nyalakan kamera')}<div id="reader"></div>${inp('kode','Atau ketik kode / pakai alat scanner USB')}${btn('cek','Validasi')}`;
+ if(tab=='Rasionalisasi SNBP')h=inp('rata','Rata-rata rapor (0–100)','number')+inp('pres','Prestasi: 0 tidak ada, 1 kota, 2 provinsi, 3 nasional','number')+inp('dt','Daya tampung SNBP prodi','number')+inp('pm','Jumlah peminat tahun lalu','number')+btn('rasio','Hitung');
+ if(tab=='Latihan UTBK')h=soal.map((s,i)=>`<div class="box">${i+1}. ${s[0]}<br><select id="q${i}" aria-label="Jawaban ${i+1}"><option value="">Pilih jawaban</option>${s[1].map((o,j)=>`<option value="${j}">${o}</option>`).join('')}</select></div>`).join('')+btn('nilai','Nilai jawaban');
+ if(tab=='Info')h=infos();
+ return `<h2>Dashboard ${me.role}</h2><nav>${menus[me.role].map(m=>`<button data-a="go:${m}" aria-current="${m==tab}">${m}</button>`).join('')}${btn('out','Keluar','')}</nav>${h}`;
+}
+function render(){
+ if(cam){cam.stop().catch(()=>{});cam=null}
+ $('app').innerHTML=`<p id="msg" role="status"><b>${esc(alertMsg)}</b></p>`+view();alertMsg='';
+ if($('kimg'))$('kimg').src=kartu(me.u).toDataURL();
+}
+const msg=t=>{$('msg').innerHTML=`<b>${esc(t)}</b>`;$('msg').scrollIntoView({block:'nearest'})};
+const done=t=>{save();alertMsg=alertMsg||t;render()};
+const imgs={};
+const load=s=>new Promise(r=>{const i=new Image();i.onload=()=>r(i);i.src=s});
+async function foto(){const f=$('foto').files[0];if(!f)return '';const u=URL.createObjectURL(f),i=await load(u),c=document.createElement('canvas');c.width=240;c.height=300;const s=Math.max(240/i.width,300/i.height);c.getContext('2d').drawImage(i,(240-i.width*s)/2,(300-i.height*s)/2,i.width*s,i.height*s);const d=c.toDataURL('image/jpeg',.8);imgs[d]=await load(d);return d}
+function kartu(u){
+ const c=document.createElement('canvas');c.width=1004;c.height=650;const x=c.getContext('2d');
+ const f=(s,y,t,col='#0d2340',w=600)=>{x.fillStyle=col;x.font=`bold ${s}px sans-serif`;x.fillText(t,330,y,w)};
+ x.fillStyle='#fff';x.fillRect(0,0,1004,650);x.fillStyle='#1247a6';x.fillRect(0,0,1004,150);x.fillStyle='#ffc531';x.fillRect(0,150,1004,16);
+ x.fillStyle='#fff';x.font='bold 64px sans-serif';x.fillText('SOUNIX 2027',40,75);x.font='32px sans-serif';x.fillText('South Campus University Expo',40,125);
+ x.fillStyle='#c5d5e8';x.fillRect(40,200,240,300);if(imgs[u.foto])x.drawImage(imgs[u.foto],40,200);
+ f(46,245,u.nama);f(32,300,u.nim?u.jab+' | '+u.nim:'Kelas '+u.kelas);f(34,355,u.nim?'PANITIA':'PESERTA','#1247a6');
+ const b=document.createElement('canvas');JsBarcode(b,u.kode,{format:'CODE128',width:4,height:120,fontSize:30});x.drawImage(b,(1004-b.width)/2,650-b.height);
+ return c;
+}
+let dl=null;window.claude?.use('downloads').then(d=>dl=d);
+async function unduh(doc,name){try{if(dl)await dl.save({filename:name,data:doc.output('blob')});else doc.save(name)}catch(e){msg('Unduhan dibatalkan atau gagal.')}}
+function presensi(p){const hari=new Date().toLocaleDateString('id-ID');if(D.presensi.some(x=>x.nim==p.nim&&x.hari==hari))return p.nama+' sudah presensi hari ini.';D.presensi.push({nama:p.nama,nim:p.nim,jab:p.jab,hari,waktu:new Date().toLocaleString('id-ID')});save();return 'Presensi tercatat: '+p.nama}
+function cek(k){k=k.trim().toUpperCase();const p=D.peserta.find(x=>x.kode==k),n=D.panitia.find(x=>x.kode==k);
+ if(p){if(p.valid)return msg(p.nama+' sudah divalidasi pada '+p.valid);p.valid=new Date().toLocaleString('id-ID');save();return msg('VALID: peserta '+p.nama+' ('+p.kelas+')')}
+ msg(n?presensi(n):'TIDAK VALID: kode tidak ditemukan.')}
+const act={
+ ke:i=>{const e=$(i);if(e.tagName=='DETAILS')e.open=true;e.scrollIntoView({behavior:'smooth'})},
+ go:t=>{tab=t;reg=false;render()},toggle:()=>{reg=!reg;render()},out:()=>{me=null;tab='';render()},
+ register(){const p={nama:v('nama'),kelas:v('kelas'),email:v('email').toLowerCase(),user:v('user').toLowerCase(),pass:v('pass'),foto:''};
+  if(!p.nama||!p.kelas||!/.+@.+\..+/.test(p.email)||!p.user||p.pass.length<6)return msg('Lengkapi semua isian dengan benar (password minimal 6).');
+  if(p.user=='farid'||[...D.peserta,...D.panitia].some(x=>x.user==p.user||x.email==p.email))return msg('Username atau email sudah dipakai.');
+  D.peserta.push(p);reg=false;done('Akun dibuat. Silakan masuk.')},
+ login(){const id=v('user').toLowerCase(),pw=v('pass');
+  if(id=='farid'&&pw=='faridganteng')me={role:'admin',u:{}};else for(const role of ['panitia','peserta']){const u=D[role].find(x=>(x.user==id||x.email==id)&&x.pass==pw);if(u)me={role,u}}
+  if(!me)return msg('Username/email atau password salah.');tab=menus[me.role][0];render()},
+ async addpan(){const p={nama:v('nama'),nim:v('nim'),jab:v('jab'),user:v('user').toLowerCase(),pass:v('pass')};
+  if(Object.values(p).some(x=>!x))return msg('Semua isian wajib.');
+  if(p.user=='farid'||[...D.peserta,...D.panitia].some(x=>x.user==p.user))return msg('Username sudah dipakai.');
+  p.foto=await foto();p.kode='PAN-'+Date.now().toString(36).toUpperCase();D.panitia.push(p);done('Panitia ditambahkan.')},
+ async foto(){const d=await foto();if(!d)return msg('Pilih foto dulu.');me.u.foto=d;done('Foto disimpan.')},
+ delp:i=>{D.peserta.splice(i,1);done('Peserta dihapus.')},delpan:i=>{D.panitia.splice(i,1);done('Panitia dihapus.')},delinfo:i=>{D.info.splice(i,1);done('Informasi dihapus.')},
+ addinfo(){if(!v('judul')||!v('isi'))return msg('Isi judul dan isi informasi.');D.info.unshift({j:v('judul'),i:v('isi')});done('Informasi terbit.')},
+ edit(){D.home=D.home.map((x,i)=>[v('hj'+i),v('hi'+i)]);done('Homepage diperbarui.')},
+ hadir:()=>done(presensi(me.u)),
+ expo(){me.u.kode='EXP-'+Date.now().toString(36).toUpperCase();done('Pendaftaran berhasil.')},
+ kartu(){const d=new jspdf.jsPDF({unit:'mm',format:[85,55],orientation:'l'});d.addImage(kartu(me.u),'PNG',0,0,85,55);unduh(d,'kartu-'+me.u.kode+'.pdf')},
+ pdf(){const d=new jspdf.jsPDF({unit:'mm',format:'a4'});d.setFont('times','bold');d.setFontSize(14);d.text('DAFTAR PRESENSI PANITIA SOUNIX 2027',105,35,{align:'center'});
+  d.autoTable({startY:42,margin:30,theme:'grid',styles:{font:'times',fontSize:10,textColor:0,lineColor:0,lineWidth:.2},headStyles:{fillColor:255},columnStyles:{4:{cellWidth:20}},
+   head:[['Nama','NIM','Jabatan','Waktu presensi','Kehadiran']],body:D.presensi.map(x=>[x.nama,x.nim,x.jab,x.waktu,'']),
+   didDrawCell:c=>{if(c.section=='body'&&c.column.index==4){const X=c.cell.x+c.cell.width/2,Y=c.cell.y+c.cell.height/2;d.setLineWidth(.6);d.line(X-2,Y,X-.5,Y+1.5);d.line(X-.5,Y+1.5,X+2.5,Y-2)}}});
+  unduh(d,'presensi-panitia.pdf')},
+ cek:()=>cek(v('kode')),
+ async cam(){if(cam)return;try{cam=new Html5Qrcode('reader');let last='';await cam.start({facingMode:'environment'},{fps:10,qrbox:{width:300,height:120}},k=>{if(k!=last){last=k;cek(k)}})}catch(e){cam=null;msg('Kamera tidak bisa dibuka di sini. Ketik kode atau pakai scanner USB.')}},
+ rasio(){const r=+v('rata'),p=Math.min(3,+v('pres')),dt=+v('dt'),pm=+v('pm');if(!(r>0&&r<=100&&dt>0&&pm>0))return msg('Isi nilai, daya tampung, dan peminat.');
+  const s=r+p*2,k=dt/pm*100,t=k<5?92:k<10?89:k<20?86:83;
+  msg(`Keketatan ${k.toFixed(1)}%. Kategori: ${s>=t+3?'cukup aman':s>=t-2?'kompetitif':'berisiko'}. Ini simulasi kasar, bukan prediksi resmi.`)},
+ nilai(){msg('Benar '+soal.filter((s,i)=>v('q'+i)===String(s[2])).length+' dari '+soal.length)}
+};
+$('menu').onclick=()=>{if(me){act.out()}tab='login';reg=false;render()};
+document.addEventListener('click',e=>{const a=e.target.closest('[data-a]');if(!a)return;const[n,p]=a.dataset.a.split(':');act[n](p)});
+Promise.all([...D.peserta,...D.panitia].filter(u=>u.foto).map(async u=>imgs[u.foto]=await load(u.foto))).then(render);
+</script></body></html>
